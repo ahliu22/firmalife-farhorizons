@@ -1,0 +1,33 @@
+{
+  "ingredient": [
+    {
+      "item": "firmalife:bismuth_bronze_mallet_head"
+    },
+    {
+      "item": "firmalife:black_bronze_mallet_head"
+    },
+    {
+      "item": "firmalife:bronze_mallet_head"
+    },
+    {
+      "item": "firmalife:copper_mallet_head"
+    },
+    {
+      "item": "firmalife:wrought_iron_mallet_head"
+    },
+    {
+      "item": "firmalife:steel_mallet_head"
+    },
+    {
+      "item": "firmalife:black_steel_mallet_head"
+    },
+    {
+      "item": "firmalife:blue_steel_mallet_head"
+    },
+    {
+      "item": "firmalife:red_steel_mallet_head"
+    }
+  ],
+  "size": "normal",
+  "weight": "medium"
+}

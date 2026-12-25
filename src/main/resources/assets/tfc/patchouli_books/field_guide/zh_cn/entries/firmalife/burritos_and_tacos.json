@@ -1,16 +1,16 @@
 {
   "__comment__": "This file was automatically created by mcresources",
-  "name": "墨西哥卷饼与墨西哥煎饼",
+  "name": "墨西哥玉米卷饼与墨西哥玉米煎饼",
   "category": "tfc:firmalife",
   "icon": "firmalife:textures/item/food/burrito.png",
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "制作$(thing)玉米薄饼$()的过程虽漫长，但回报丰厚。首先从$(thing)玉米粒$()开始：将其放入$(thing)石灰水$()中煮沸，再密封于水桶中浸泡，即可制成$(thing)碱水玉米$()。随后用$(thing)手推磨$()研磨成$(thing)湿玉米粉$()。"
+      "text": "制作$(thing)墨西哥玉米薄饼$()的过程漫长但很有收获。首先准备$(thing)玉米粒$()：把它和$(thing)石灰水$()一起在锅中煮成$(thing)腌玉米$()，再密封在装有水的大桶中制成$(thing)碱玉米$()。然后用手推磨将其磨成$(thing)马萨玉米面粉$()。"
     },
     {
       "type": "patchouli:text",
-      "text": "将马萨玉米面粉与一桶水合成即可得到制作薄饼的面团——$(thing)马萨玉米面团$()。加热该面团可制成$(thing)墨西哥薄饼$()，而将薄饼放入烤炉烘烤则会变成$(thing)墨西哥煎饼壳$()。"
+      "text": "把马萨玉米面粉和一桶水合成，可以得到$(thing)马萨玉米面团$()，也就是薄饼的面团。加热面团可以制成$(thing)墨西哥玉米薄饼$()；把墨西哥玉米薄饼放入烤炉烘烤，则会制成$(thing)墨西哥煎饼壳$()。"
     },
     {
       "type": "patchouli:crafting",
@@ -20,17 +20,17 @@
     {
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/food/salsa",
-      "text": "将番茄、香菜、盐与刀组合即可制成$(thing)莎莎酱$()。"
+      "text": "用刀处理番茄、香菜和盐，即可制成$(thing)莎莎酱$()。"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/food/burrito",
-      "text": "$(thing)墨西哥卷饼$()需用熟肉、$(l:firmalife/pizza#shredded_cheese)奶酪丝$()、$(l:firmalife/pizza#tomato_sauce)番茄酱$()、蔬菜与莎莎酱共同制作。"
+      "text": "$(thing)墨西哥玉米卷饼$()由熟肉、$(l:firmalife/pizza#shredded_cheese)奶酪碎$()、$(l:firmalife/pizza#tomato_sauce)番茄酱$()、一种蔬菜和莎莎酱制作而成。"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/food/taco",
-      "text": "$(thing)墨西哥煎饼$()原料与之相同，但需使用$(thing)墨西哥煎饼壳$()作为基底。"
+      "text": "$(thing)墨西哥玉米煎饼$()的原料与墨西哥玉米卷饼相同，只是要用$(thing)墨西哥煎饼壳$()代替薄饼。"
     }
   ],
   "read_by_default": true,

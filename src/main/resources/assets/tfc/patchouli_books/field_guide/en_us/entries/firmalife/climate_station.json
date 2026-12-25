@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "The $(thing)Climate Station$() is a block that manages the $(l:firmalife/greenhouse)Greenhouse$() and the $(l:firmalife/cellar)Cellar$(). When its corresponding multiblock is built correctly, it will show water on its sides. When it is invalid, it will show ice. The Climate Station must be placed on the first level of the multiblock, touching a part of the greenhouse structure. If it is not touching the structure, you may $(item)$(k:key.use)$() it with a block from that greenhouse type to tell it what to look for."
+      "text": "The $(thing)Climate Station$() manages the $(l:firmalife/greenhouse)Greenhouse$() and the $(l:firmalife/cellar)Cellar$(). When its multiblock is built correctly it shows water on its sides; when invalid, it shows ice. Place it on the first level, touching the structure. If it is not touching the structure, use a block from that type on it to tell it what to look for."
     },
     {
       "type": "tfc:multimultiblock",
@@ -42,7 +42,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)It updates periodically on its own, or when placed/broken.$()$(li)When a climate station updates, it tells all the blocks inside the multiblock that they can operate. For example, it lets $(l:firmalife/cheese#cheesecloth)Cheese$() begin aging.$()$(li)Press $(item)$(k:key.use)$() to force update the Climate Station and the blocks inside the multiblock.",
+      "text": "$(li)It updates periodically, when placed or broken, or when used.$()$(li)When a climate station updates, it enables the blocks inside its multiblock: cheese aging, cellar food preservation, and greenhouse temperature boosts.$()$(li)Press $(item)$(k:key.use)$() to force an update of the Climate Station and the blocks inside.$()",
       "title": "Climate Station Tips"
     },
     {
@@ -52,7 +52,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "A note about greenhouse construction: The largest greenhouse is $(flcfg:greenhouseSize)x$(flcfg:greenhouseSize)x$(flcfg:greenhouseSize), centered on the climate station, or $(flcfg:greenhouseRadius) blocks in each direction. Centering the climate station in the greenhouse will allow you to take advantage of the full size range. You can also internally subdivide a greenhouse into multiple by using walls and multiple climate stations to make it larger."
+      "text": "A note about greenhouse construction: The largest greenhouse is $(flcfg:greenhouseSize)x$(flcfg:greenhouseSize)x$(flcfg:greenhouseSize), centered on the climate station, or $(flcfg:greenhouseRadius) blocks in each direction. Centering the climate station in the greenhouse will allow you to take advantage of the full size range. You can also internally subdivide a greenhouse into multiple by using walls and multiple climate stations."
     }
   ],
   "read_by_default": true,

@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(thing)蜜蜂$()是一种可以像家畜一样养殖的野生昆虫。它们因能生产蜂蜜、蜂蜡和其他产品的能力而备受重视。所有蜜蜂都需要生活在某种形式的蜂巢中。本节将为你讲解照料和饲养蜜蜂所需的一切知识。"
+      "text": "蜜蜂是一种可以饲养的野生昆虫，因能生产蜂蜜、蜂蜡等产品而备受珍视。所有蜜蜂都需要住在某种蜂巢中。本节将介绍照料和饲养蜜蜂所需的全部知识。"
     },
     {
       "type": "patchouli:multiblock",
@@ -27,34 +27,26 @@
           "Y": "firmalife:wild_beehive[facing=north,honey=true]"
         }
       },
-      "name": "野生蜂巢",
-      "text": "Wild beehives spawn in forests between $(cfg:temperature:5) and $(cfg:temperature:30), and 150-450mm of groundwater.",
+      "name": "野生蜂窝",
+      "text": "野生蜂窝生成在森林中，温度为 $(cfg:temperature:5) 到 $(cfg:temperature:30)，地下水 150-450mm。",
       "enable_visualize": false
     },
     {
       "type": "patchouli:text",
-      "text": "Bees, in general, are active above $(cfg:temperature:7), though hardier species tolerate colder temperatures. A $(thing)Wild Beehive$() will always contain bees upon world generation, and will not lose the bees unless disturbed. If time has passed and the bees are active, the wild beehive will show that it is dripping with honey."
+      "text": "蜜蜂通常在 7°C 以上活动，耐寒的物种能忍受更低的温度。$(thing)野生蜂窝$()中始终有蜜蜂，除非受到干扰，否则不会失去蜂群。经过一段时间且蜜蜂活跃时，野生蜂窝会显示正在滴蜜。"
     },
     {
       "type": "patchouli:text",
-      "text": "破坏一个野生蜂巢或其附着的树，会导致蜜蜂攻击附近的玩家。这会以$(thing)蜂群$()攻击效果的形式出现。穿着全套$(thing)蜜蜂护甲$()或潜入水下可以减轻蜂群攻击的效果。野生蜂巢会掉落$(thing)蜂蜜$()、$(thing)蜂蜡$()和有用的$(thing)野生蜂巢脾$()。"
+      "text": "破坏野生蜂窝或它所附着的树，会使附近玩家获得$(thing)蜂群$()效果。穿上全套$(thing)养蜂人护甲$()或潜入水下可以减轻该效果。野生蜂窝会掉落$(thing)生蜂蜜$()、$(thing)蜂蜡$()和$(thing)野生蜂巢$()物品。"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/skep",
-      "text": "$(thing)蜂篮$()是最小的人造蜂巢。"
+      "text": "$(thing)蜂篮$()是最小的人造蜂巢，可以拿起并移动；但一次只能携带一个，否则会$(thing)超重$()。"
     },
     {
       "type": "patchouli:text",
-      "text": "蜂篮最有用的特点是它可以被玩家拾起并移动。但是，玩家一次只能携带一个蜂篮，否则会$(thing)超重$()。如果15格范围内有$(thing)活跃$()的野生蜂巢，一天之内它就会开始$(thing)分蜂$()。分蜂现象会以两个蜂巢之间出现粒子连线为标志。"
-    },
-    {
-      "type": "patchouli:text",
-      "text": "当一次分蜂完成后，蜂篮中将包含一只$(thing)蜂王$()。手持锄头查看蜂巢将显示此信息。蜂王代表一个蜜蜂群落的存在，它有许多属性：年龄、物种、性状，以及群落可能患有的任何疾病或感染。"
-    },
-    {
-      "type": "patchouli:text",
-      "text": "单靠蜂篮来维持蜜蜂的效用有限。这是因为蜂篮一次只能容纳1份蜂蜜。可以通过$(item)$(k:key.use)$()向蜂篮添加或取出$(thing)原蜜$()。注意，为了避免激怒蜜蜂，你最好只在天黑时进行收获。"
+      "text": "$(thing)蜂篮$()只能存放一份蜂蜜，也不能放入巢脾。如果 15 格内有活跃的野生蜂窝，它可能会向蜂篮分蜂。分蜂完成后，蜂篮中会出现一只$(thing)蜂王$()。手持锄头查看蜂箱或蜂篮，可以显示蜂王、物种、年龄和性状。手持 $(item)$(k:key.use)$() 可向蜂篮添加或取出$(thing)生蜂蜜$()；为避免激怒蜜蜂，最好只在夜间收获。"
     },
     {
       "type": "patchouli:crafting",
@@ -63,70 +55,55 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(thing)木质蜂箱$()是用于养蜂的主要设备。它们最多可容纳四个$(thing)巢脾$()。一个巢脾可以容纳1份$(thing)原蜜$()。要想让你的蜜蜂进入木质蜂箱，请将包含蜂王的$(thing)蜂篮$()放在蜂箱5格范围内，并确保蜂箱至少有一个巢脾，且温度足够温暖。分蜂过程随后会开始，并持续一天。"
+      "text": "$(thing)木头蜂箱$()是养蜂的主要设备，最多可放入四个$(thing)巢脾$()：$(thing)巢脾$()、$(thing)满的巢脾$()、$(thing)刮过的巢脾$()和$(thing)保温的巢脾$()。要把蜂群移入空的木头蜂箱，只需把装有蜂王的蜂篮放在它 5 格范围内，然后等待分蜂。"
     },
     {
       "type": "patchouli:text",
-      "text": "蜂箱能感知周围5格方形区域内的环境。为了生产蜂蜜，此区域内必须至少有10朵花。产蜜的概率随花朵数量增加而提高，最多可达60朵。蜜蜂的性状也会影响产蜜几率。蜂蜜只能被储存在$(thing)空巢脾$()中。"
+      "text": "蜂蜜只会装入$(thing)巢脾$()。木头蜂箱会检查周围 5 格半径内的花朵，至少需要 10 朵花才能产蜜；产量随花朵数量提高，最多计算 60 朵。蜜蜂的性状也会影响产蜜。蜂箱必须足够温暖且未被遮挡：除底面外，任意侧面被实心碰撞方块挡住时都不会产蜜。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "寒冷天气只会暂停产蜜；蜜蜂不会消耗蜂蜜，也不会因寒冷死亡。蜜蜂不再有疾病或寄生虫。当蜂箱恢复温暖且有空巢脾时，产蜜会继续。",
+      "title": "寒冷天气"
     },
     {
       "type": "patchouli:crafting",
-      "anchor": "beeswax",
       "recipe": "firmalife:crafting/beeswax",
-      "text": "$(thing)刮取$()巢脾（手持刀右击它也行）可以获得$(thing)蜂蜡$()。"
-    },
-    {
-      "type": "patchouli:crafting",
-      "recipe": "firmalife:crafting/centrifuge",
-      "text": "$(thing)离心机$()用于将$(thing)刮过的巢脾$()加工成$(thing)原蜜$()。"
-    },
-    {
-      "type": "patchouli:text",
-      "text": "$(thing)离心机$()可以通过$(item)$(k:key.use)$()操作，也可以通过方块上方的传动轴机械动力驱动。$(item)$(k:key.use)$()来放入刮过的巢脾。完成后$(thing)原蜜$()会出现在离心机外。剩余的巢脾可以在蜂箱中重复使用。"
-    },
-    {
-      "type": "patchouli:crafting",
-      "recipe": "firmalife:crafting/sugared_beehive_frame",
-      "recipe2": "firmalife:crafting/honeyed_beehive_frame"
-    },
-    {
-      "type": "patchouli:text",
-      "text": "Bees don't just produce honey for you, they produce it to survive! When bees have no frames available, or if it is too cold (read the hoe tooltip to see) they will consume honey every $(flcfg:beeUseHoneyDays). When they are out of honey, they have a chance every day to $(thing)die$()."
-    },
-    {
-      "type": "patchouli:text",
-      "text": "你可以手动把$(thing)加糖的巢脾$()或$(thing)充满的巢脾$()添加到蜂箱中，以帮助蜜蜂度过冬季。这就是为什么蜂篮难以过冬——它们只能容纳一份蜂蜜，而且没有巢脾。"
+      "text": "手持小刀对$(thing)满的巢脾$()按右键，即可刮下$(thing)蜂蜡$()，并留下$(thing)刮过的巢脾$()。",
+      "anchor": "beeswax"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/insulating_beehive_frame",
-      "text": "添加一个$(thing)保温的巢脾$()可以为蜂箱增加2°C的抗寒能力。添加多个没有额外效果。"
+      "text": "巢脾和羊毛可以做成$(thing)保温的巢脾$()，使蜂箱的最低产蜜温度降低 2°C。放入多个不会叠加效果，保温的巢脾也不会被蜂蜜填满。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "firmalife:crafting/centrifuge",
+      "text": "$(thing)摇蜜机$()可以把$(thing)刮过的巢脾$()加工成$(thing)生蜂蜜$()，并留下一个空巢脾。可以用 $(item)$(k:key.use)$() 操作，也可以由上方传动轴提供机械动力。用 $(item)$(k:key.use)$() 放入刮过的巢脾；完成后生蜂蜜会出现在摇蜜机外。"
     },
     {
       "type": "patchouli:text",
-      "text": "群落仍然可以从木质蜂箱$(thing)分蜂$()。有益的分蜂类型涉及$(thing)分裂$()蜂箱。如果一个蜂箱至少有24天龄（默认）、温暖、充满蜂蜜且没有$(thing)遗传病$()，并且附近有可用的蜂箱，它可以分裂成两个新的群落。这也会导致$(thing)基因突变$()。"
+      "text": "蜂群可以从木头蜂箱中$(thing)分蜂$()。当蜂箱装满蜂蜜、足够温暖且至少 24 天未分蜂（繁殖力会缩短该时间）时，如果 5 格内有另一个无王木头蜂箱，它就会分裂成两个蜂群。分裂会使性状发生变异，并重置蜂箱年龄。被遮挡的蜂箱，或寒冷且没有蜂蜜的蜂箱，也可能尝试向另一个无王蜂箱分蜂。蜂篮永远不会分裂，并且分蜂后总会失去蜂王。",
+      "title": "分蜂"
     },
     {
       "type": "patchouli:text",
-      "text": "分蜂也可能是由于蜂箱内食物短缺引起的。如果一个蜂箱发现另一个蜂箱有蜂蜜而自己没有，在某些情况下它会试图分蜂到那个蜂箱。感染了$(thing)瓦螨$()寄生虫的蜜蜂也会试图入侵并接管其他蜂箱。"
-    },
-    {
-      "type": "patchouli:text",
-      "text": "如果没有野生蜜蜂可用，也可以通过$(thing)蜜蜂诱饵$()吸引蜜蜂到蜂篮中。诱饵的形式是$(thing)野生蜂巢脾$()和$(thing)芳香蜂巢脾$()。用$(item)$(k:key.use)$()将它们添加到$(thing)蜂篮$()中，并在蜂篮周围放置至少30朵花。在这种情况下，每天有1/8的几率吸引到蜜蜂。"
+      "text": "如果没有野生蜜蜂，可以用$(thing)蜂饵$()把蜜蜂吸引到空的$(thing)蜂篮$()：$(thing)野生蜂巢$()或$(thing)芳香蜂巢$()。用 $(item)$(k:key.use)$() 把蜂巢加入蜂篮，并在周围放置至少 30 朵花。每天有 1/8 的概率吸引来一只蜜蜂。"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/aromatic_honeycomb",
-      "text": "$(thing)芳香蜂巢脾$()是由草药制成的野生蜂巢脾的替代品。"
+      "text": "$(thing)芳香蜂巢$()是用香草制作的野生蜂巢替代品。"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/jarring_food/raw_honey",
-      "text": "如果储存在$(thing)罐子$()中，蜂蜜可以永久保存。"
+      "text": "蜂蜜装在$(thing)罐头$()里可以永久保存。"
     },
     {
       "type": "patchouli:text",
-      "text": "本章涵盖了养蜂的主要方面。有关物种、性状、遗传病和寄生虫感染的信息，请参阅下一章：$(l:firmalife/beekeeping_reference)养蜂参考$()。"
+      "text": "本章介绍了养蜂的主要方面。关于物种和性状的信息，请参阅下一章$(l:firmalife/beekeeping_reference)养蜂指南$()。"
     }
   ],
   "read_by_default": true,

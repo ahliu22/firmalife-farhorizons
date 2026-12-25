@@ -49,7 +49,6 @@ public class FLJEIPlugin implements IModPlugin
     public static final RecipeType<RecipeHolder<OvenRecipe>> OVEN = type("oven", OvenRecipe.class);
     public static final RecipeType<RecipeHolder<VatRecipe>> VAT = type("vat", VatRecipe.class);
     public static final RecipeType<RecipeHolder<PotRecipe>> BOWL_POT = type("bowl_pot", PotRecipe.class);
-    public static final RecipeType<RecipeHolder<PotRecipe>> STINKY_SOUP = type("stinky_soup", PotRecipe.class);
 
     @Override
     public ResourceLocation getPluginUid()
@@ -69,7 +68,6 @@ public class FLJEIPlugin implements IModPlugin
         r.addRecipeCategories(new MixingCategory(MIXING_BOWL, gui));
         r.addRecipeCategories(new OvenCategory(OVEN, gui));
         r.addRecipeCategories(new VatCategory(VAT, gui));
-        r.addRecipeCategories(new StinkySoupCategory(STINKY_SOUP, gui));
         r.addRecipeCategories(new BowlPotCategory(BOWL_POT, gui));
     }
 
@@ -85,7 +83,6 @@ public class FLJEIPlugin implements IModPlugin
         r.addRecipes(OVEN, recipes(FLRecipeTypes.OVEN));
         r.addRecipes(VAT, recipes(FLRecipeTypes.VAT));
         r.addRecipes(BOWL_POT, recipes(TFCRecipeTypes.POT, recipe -> recipe.getSerializer() == FLRecipeSerializers.BOWL_POT.get()));
-        r.addRecipes(STINKY_SOUP, recipes(TFCRecipeTypes.POT, recipe -> recipe.getSerializer() == FLRecipeSerializers.STINKY_SOUP.get()));
     }
 
     @Override
@@ -100,7 +97,6 @@ public class FLJEIPlugin implements IModPlugin
         cat(r, FLBlocks.VAT, VAT);
         cat(r, FLBlocks.CENTRIFUGE, CENTRIFUGE);
         cat(r, TFCItems.POT.get(), BOWL_POT);
-        cat(r, TFCItems.POT.get(), STINKY_SOUP);
         FLBlocks.STOMPING_BARRELS.values().forEach(barrel -> cat(r, barrel, STOMPING));
         FLBlocks.BARREL_PRESSES.values().forEach(barrel -> cat(r, barrel, PRESS));
     }

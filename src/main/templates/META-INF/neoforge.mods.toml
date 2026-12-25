@@ -8,9 +8,9 @@ issueTrackerURL = "https://github.com/eerussianguy/firmalife/issues"
 [[mods]]
     modId = "${modId}"
     version = "${modVersion}"
-    displayName = "Firmalife"
-    credits = "EERussianguy, Charnuz, Dodo, Indi, Peffern, Lumintorious"
-    authors = "EERussianguy, Charnuz, Dodo, Indi, Peffern, Lumintorious"
+    displayName = "Firmalife-Far Horizons Edition"
+    credits = "原作者: EERussianguy, Charnuz, Dodo, Indi, Peffern, Lumintorious"
+    authors = "ah_liu22"
     description = '''A cooking and farming addon for TFC.'''
 
 # Dependencies
@@ -55,4 +55,3 @@ issueTrackerURL = "https://github.com/eerussianguy/firmalife/issues"
 
 [[mixins]]
     config = "${modId}.mixins.json"
-

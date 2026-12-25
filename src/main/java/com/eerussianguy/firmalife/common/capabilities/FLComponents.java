@@ -45,6 +45,9 @@ public final class FLComponents
         );
 
         event.registerItem(ItemCapabilities.FLUID, ItemCapabilities::forBucket, FLItems.HOLLOW_SHELL, FLItems.WINE_GLASS);
+        event.registerItem(ItemCapabilities.MOLD, ItemCapabilities::forMold, FLItems.MALLET_MOLD);
+        event.registerItem(ItemCapabilities.HEAT, ItemCapabilities::forMold, FLItems.MALLET_MOLD);
+        event.registerItem(ItemCapabilities.FLUID, ItemCapabilities::forMold, FLItems.MALLET_MOLD);
 
         registerInventory(event, FLBlockEntities.ASHTRAY);
         registerInventory(event, FLBlockEntities.BARREL_PRESS);
@@ -54,16 +57,12 @@ public final class FLComponents
         event.registerBlockEntity(BlockCapabilities.FLUID, FLBlockEntities.KEG.get(), KegBlockEntity::getSidedFluidInventory);
         event.registerBlockEntity(BlockCapabilities.ITEM, FLBlockEntities.KEG_SUB.get(), KegSubBlockEntity::getSidedInventory);
         event.registerBlockEntity(BlockCapabilities.FLUID, FLBlockEntities.KEG_SUB.get(), KegSubBlockEntity::getSidedFluidInventory);
-        registerInventory(event, FLBlockEntities.BONSAI_PLANTER);
         registerInventory(event, FLBlockEntities.COMPOST_TUMBLER);
         registerInventory(event, FLBlockEntities.DRYING_MAT);
         registerInventory(event, FLBlockEntities.FOOD_SHELF);
         registerInventory(event, FLBlockEntities.HANGER);
-        registerInventory(event, FLBlockEntities.HANGING_PLANTER);
-        registerInventory(event, FLBlockEntities.HYDROPONIC_PLANTER);
         registerInventory(event, FLBlockEntities.JARBNET);
         registerInventory(event, FLBlockEntities.JARRING_STATION);
-        registerInventory(event, FLBlockEntities.LARGE_PLANTER);
         registerInventory(event, FLBlockEntities.MIXING_BOWL);
         event.registerBlockEntity(BlockCapabilities.FLUID, FLBlockEntities.MIXING_BOWL.get(), MixingBowlBlockEntity::getSidedFluidInventory);
         registerInventory(event, FLBlockEntities.OVEN_BOTTOM);
@@ -71,7 +70,6 @@ public final class FLComponents
         registerInventory(event, FLBlockEntities.OVEN_TOP);
         event.registerBlockEntity(BlockCapabilities.HEAT, FLBlockEntities.OVEN_TOP.get(), (be, ctx) -> be.getInventory());
         registerInventory(event, FLBlockEntities.PLATE);
-        registerInventory(event, FLBlockEntities.QUAD_PLANTER);
         registerInventory(event, FLBlockEntities.SOLAR_DRIER);
         registerInventory(event, FLBlockEntities.STOMPING_BARREL);
         registerInventory(event, FLBlockEntities.STOVETOP_GRILL);
@@ -80,7 +78,6 @@ public final class FLComponents
         event.registerBlockEntity(BlockCapabilities.FLUID, FLBlockEntities.STOVETOP_POT.get(), StovetopPotBlockEntity::getSidedFluidInventory);
         event.registerBlockEntity(BlockCapabilities.HEAT, FLBlockEntities.STOVETOP_POT.get(), (be, ctx) -> be.getInventory());
         registerInventory(event, FLBlockEntities.STRING);
-        registerInventory(event, FLBlockEntities.TRELLIS_PLANTER);
         registerInventory(event, FLBlockEntities.VAT);
         event.registerBlockEntity(BlockCapabilities.FLUID, FLBlockEntities.VAT.get(), VatBlockEntity::getSidedFluidInventory);
         event.registerBlockEntity(BlockCapabilities.HEAT, FLBlockEntities.VAT.get(), (be, ctx) -> be.getInventory());

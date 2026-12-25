@@ -12,18 +12,18 @@
       "type": "patchouli:spotlight",
       "item": "firmalife:food/nightshade_berry",
       "link_recipes": false,
-      "text": "Nightshade is a poisonous berry. When put into soup, it makes poisonous $(thing)Stinky Soup$(). It is found between 200-400mm of rain and temperatures of $(cfg:temperature:7) to $(cfg:temperature:24) in forests. It bears fruit in the month of $(thing)August$(), flowering the month prior.$(br2)Growth Conditions:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(flcfg:climate.nightshade.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(flcfg:climate.nightshade.hydration)%"
+      "text": "Nightshade is a normal fruit that is no longer poisonous. Its berries have 1.0 fruit nutrition and can be eaten, dried, made into jam and jars, or used in fruit bread and trail mix. It is found between 200-400mm of rain and temperatures of $(cfg:temperature:7) to $(cfg:temperature:24) in forests. It bears fruit in the month of $(thing)August$(), flowering the month prior.$(br2)Growth Conditions:$(br)$(bold)Temperature$(): 7-24°C$(br)$(bold)Hydration$(): 50-100%$(br2)Greenhouse temperature boosts apply to nightshade bushes."
     },
     {
       "type": "patchouli:spotlight",
       "item": "firmalife:food/pineapple",
       "link_recipes": false,
-      "text": "Pineapple bushes are found 250-500mm of rainfall and temperatures of $(cfg:temperature:20) to $(cfg:temperature:32) in forests. They bear fruit in $(thing)September$(), flowering for two months prior.$(br2)Growth Conditions:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(flcfg:climate.pineapple.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(flcfg:climate.pineapple.hydration)% Pineapples can be made into $(thing)Pineapple Leather$()."
+      "text": "Pineapple bushes are found 250-500mm of rainfall and temperatures of $(cfg:temperature:20) to $(cfg:temperature:32) in forests. They bear fruit in $(thing)September$(), flowering for two months prior.$(br2)Growth Conditions:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(flcfg:climate.pineapple.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(flcfg:climate.pineapple.hydration)% Pineapples can be made into $(thing)Pineapple Leather$(). Pineapples can be cut into $(thing)Pineapple Chunks$() and $(thing)Pineapple Fiber$() with a knife; Pineapple Chunks can be soaked in 100mB of $(thing)Coconut Milk$() in a Barrel to make $(thing)Coconut Milk Pineapple Chunks$()."
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "firmalife:crafting/pineapple_fiber",
-      "text": "Pineapples that have been $(l:firmalife/drying)Dried$() can be crafted into pineapple fiber."
+      "recipe": "firmalife:crafting/food/pineapple_chunks",
+      "text": "Use a knife on a fresh Pineapple to cut it into 2 Pineapple Chunks and 1 Pineapple Fiber. Pineapples no longer need to be dried first."
     },
     {
       "type": "patchouli:crafting",
@@ -33,7 +33,7 @@
     {
       "type": "tfc:loom_recipe",
       "recipe": "firmalife:loom/pineapple_leather",
-      "text": "Finally, pineapple yarn can be me woven in a $(l:tfc:mechanics/weaving)Loom$(). It is a plant substitute for regular leather than can be used for knapping, crafting, and other uses!"
+      "text": "Finally, pineapple yarn can be me woven in a $(l:tfc:crafting/weaving)Loom$(). It is a plant substitute for regular leather than can be used for knapping, crafting, and other uses!"
     }
   ],
   "read_by_default": true,

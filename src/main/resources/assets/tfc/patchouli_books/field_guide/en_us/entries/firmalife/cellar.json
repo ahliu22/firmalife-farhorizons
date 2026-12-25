@@ -22,11 +22,17 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(thing)Beeswax$() is obtained from $(l:firmalife/beekeeping)Beekeeping$().$(br)Cellars are used for $(l:firmalife/cheese#aging)Aging Cheese$()."
+      "text": "Food stored in a valid cellar receives the $(thing)In a Cellar$() trait, reducing decay to 0.5x (double shelf life). This applies to food shelves, hangers, TFC barrels, TFC large vessels, Firmalife kegs, and item barrels from the TFC Wooden Item Barrels addon. The trait is removed when the food leaves the cellar. There are no temperature-based bonuses: a cellar works the same in every climate.",
+      "title": "Cellar Preservation"
     },
     {
       "type": "patchouli:text",
-      "text": "The cellar is used for food preservation, for example by using $(l:firmalife/food_shelves)Food Shelves$() and $(l:firmalife/hangers)Hangers$(). The cellar performs better in environments with cooler average temperatures for food preservation. Below $(flcfg:cellarLevel2Temperature), decay modifiers work slightly better. Below $(flcfg:cellarLevel3Temperature), they perform much better."
+      "text": "Food shelves and hangers are the best way to store food in a cellar. In a valid cellar, food receives both the shelf/hung trait (0.4x) and the cellar trait (0.5x), for a combined 0.2x decay rate. Outside a valid cellar they provide no preservation bonus, and temperature does not affect them.",
+      "title": "Food Shelves and Hangers"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)Beeswax$() is obtained from $(l:firmalife/beekeeping)Beekeeping$().$(br)Cellars are used for $(l:firmalife/cheese#aging)Aging Cheese$(), and for preserving food with $(l:firmalife/food_shelves)Food Shelves$() and $(l:firmalife/hangers)Hangers$()."
     }
   ],
   "read_by_default": true,

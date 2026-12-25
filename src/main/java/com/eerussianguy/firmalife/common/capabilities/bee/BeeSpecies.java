@@ -23,8 +23,8 @@ public enum BeeSpecies implements StringRepresentable
     KOSCHEVNIKOV(Map.of(BeeAbility.HARDINESS, 2, BeeAbility.PRODUCTION, 1, BeeAbility.NATURE_RESTORATION, 1), 12f, 16f, 200f, 375f, 2, false),
     HIMALAYAN_GIANT(Map.of(BeeAbility.HARDINESS, 3, BeeAbility.MUTANT, 1, BeeAbility.PRODUCTION, 1), 10f, 19f, 150f, 250f, 5, true),
     PHILIPPINE(Map.of(BeeAbility.CALMNESS, 1, BeeAbility.CROP_AFFINITY, 1), 15f, 20f, 350f, 450f, 2, false),
-    BORNEO_MOUNTAIN(Map.of(BeeAbility.HARDINESS, 3, BeeAbility.INFECTION_RESISTANCE, 1), 13f, 22f, 150f, 400f, 10, true),
-    INDONESIAN_GIANT(Map.of(BeeAbility.NATURE_RESTORATION, 1, BeeAbility.FERTILITY, 1, BeeAbility.INFECTION_RESISTANCE, 1), 16f, 20f, 350f, 420f, 5, false),
+    BORNEO_MOUNTAIN(Map.of(BeeAbility.HARDINESS, 3), 13f, 22f, 150f, 400f, 10, true),
+    INDONESIAN_GIANT(Map.of(BeeAbility.NATURE_RESTORATION, 1, BeeAbility.FERTILITY, 1), 16f, 20f, 350f, 420f, 5, false),
     AFRICANIZED(Map.of(BeeAbility.HARDINESS, 2), 10f, 25f, 100f, 320f, 15, false),
     ;
 

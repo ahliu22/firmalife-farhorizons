@@ -1,12 +1,12 @@
 {
   "__comment__": "This file was automatically created by mcresources",
-  "name": "熏制",
+  "name": "烟熏",
   "category": "tfc:firmalife",
   "icon": "tfc:textures/item/food/venison.png",
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "羊毛纱用于悬挂物品以进行$(thing)熏制$()。按$(item)$(k:key.use)$()即可放置羊毛纱。"
+      "text": "羊毛线用于悬挂需要$(thing)烟熏$()的物品。直接按 $(item)$(k:key.use)$() 放置。"
     },
     {
       "type": "patchouli:multiblock",
@@ -27,21 +27,21 @@
           "Y": "tfc:firepit[lit=true]"
         }
       },
-      "name": "熏制",
-      "text": "篝火上方的一根线。",
+      "name": "烟熏",
+      "text": "篝火上方的一根羊毛线。",
       "enable_visualize": false
     },
     {
       "type": "patchouli:text",
-      "text": "熏制用于保存$(thing)肉类$()和$(l:mechanics/dairy)奶酪$()。熏制肉类前，必须先用$(thing)卤水$()将其密封在$(thing)大桶$()中进行$(thing)卤制$()。你也可以先将其用盐腌制。奶酪在熏制之前没有这些要求。"
+      "text": "烟熏用于保存$(thing)生肉$()、$(thing)生鱼$()和$(l:firmalife/cheese)奶酪$()。肉类和鱼不再需要先用盐水腌制或抹盐，可以直接挂到绳子上。奶酪同样不需要任何预处理。"
     },
     {
       "type": "patchouli:text",
-      "text": "To start the smoking process, add the item to the string above a firepit. The firepit must be within $(flcfg:smokingFirepitRange) blocks, directly underneath the string. The string should begin to generate some smoke if it is working. It is important to note that the firepit must only be burned with $(thing)Logs$(). Using something like $(thing)Peat$() will instantly give your food the $(thing)Disgusting$() trait!"
+      "text": "把物品放到篝火上方的绳子上即可开始烟熏。篝火必须在绳子正下方 $(flcfg:smokingFirepitRange) 格范围内；正常工作时绳子会冒烟。篝火只能燃烧$(thing)原木$()，使用$(thing)泥炭$()等其他燃料会让食物获得$(thing)熏臭了$()词条！"
     },
     {
       "type": "patchouli:text",
-      "text": "The smoking process takes $(flcfg:smokingTicks). Happy smoking!"
+      "text": "烟熏过程需要 $(flcfg:smokingTicks)。祝你烟熏愉快！"
     }
   ],
   "read_by_default": true,

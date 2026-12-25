@@ -1,6 +1,8 @@
 package com.eerussianguy.firmalife.common.blockentities;
 
 import com.eerussianguy.firmalife.common.blocks.greenhouse.ClimateStationBlock;
+import com.eerussianguy.firmalife.common.cellar.CellarReceiver;
+import com.eerussianguy.firmalife.common.cellar.CellarStorage;
 import com.eerussianguy.firmalife.common.misc.FLPOIs;
 import com.eerussianguy.firmalife.config.FLConfig;
 import net.minecraft.core.BlockPos;
@@ -8,6 +10,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import org.jetbrains.annotations.Nullable;
 
 public interface ClimateReceiver
@@ -15,9 +18,14 @@ public interface ClimateReceiver
     @Nullable
     static ClimateReceiver get(Level level, BlockPos pos)
     {
-        if (level.getBlockEntity(pos) instanceof ClimateReceiver receiver)
+        final BlockEntity blockEntity = level.getBlockEntity(pos);
+        if (blockEntity instanceof ClimateReceiver receiver)
         {
             return receiver;
+        }
+        else if (blockEntity instanceof CellarStorage storage)
+        {
+            return new CellarReceiver(storage);
         }
         else if (level.getBlockState(pos).getBlock() instanceof ClimateReceiver receiver)
         {

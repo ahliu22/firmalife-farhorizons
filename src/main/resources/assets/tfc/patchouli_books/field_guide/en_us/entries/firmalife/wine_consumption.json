@@ -6,11 +6,11 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "The discerning sommelier will be able to detect subtleties in the wine that is produced under different conditions. Indeed, this is possible in the world of Firmalife as well. It starts in the fields in which those grapes were grown -- a row of grapes is deeply affected by the ambient environment and soil."
+      "text": "The discerning sommelier will be able to detect subtleties in the wine that is produced under different conditions. Indeed, this is possible in the world of Firmalife as well. The Koppen Climate Classification of the place where the wine is bottled is recorded, and grapes grown near bees carry a special trait."
     },
     {
       "type": "patchouli:text",
-      "text": "Grapes can have three terrain related traits -- 'Gravel Grown', 'Slope Grown', and 'Dirt Grown', based on the environment nearby. Wine also records the Koppen Climate Classification of the area in which it is bottled. Grapes grown near bees have the 'Bee Pollinated' trait."
+      "text": "Wine records the $(thing)Koppen Climate Classification$() of the area in which it is bottled. Grapes grown near a beehive containing a queen receive the $(thing)Bee Pollinated$() trait. Terrain-based traits are no longer used."
     },
     {
       "type": "patchouli:text",

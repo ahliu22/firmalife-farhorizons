@@ -20,7 +20,6 @@ public enum BeeAbility implements StringRepresentable
     CROP_AFFINITY, // increases fertilization of crops
     NATURE_RESTORATION, // rejuvenates the world around the hive
     CALMNESS, // willingness of bees to not attack the keeper
-    INFECTION_RESISTANCE, // ability of bees to resist infection
     ;
 
     public static final Codec<BeeAbility> CODEC = StringRepresentable.fromEnum(BeeAbility::values);

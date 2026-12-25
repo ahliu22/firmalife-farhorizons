@@ -4,23 +4,14 @@
     "type": "tfc:and",
     "children": [
       {
-        "type": "tfc:and",
-        "children": [
-          {
-            "tag": "c:foods/raw_meat"
-          },
-          {
-            "type": "tfc:lacks_trait",
-            "trait": "firmalife:smoked"
-          }
-        ]
+        "tag": "c:foods/raw_meat"
       },
       {
         "type": "tfc:not_rotten"
       },
       {
-        "type": "tfc:has_trait",
-        "trait": "tfc:brined"
+        "type": "tfc:lacks_trait",
+        "trait": "firmalife:smoked"
       }
     ]
   },

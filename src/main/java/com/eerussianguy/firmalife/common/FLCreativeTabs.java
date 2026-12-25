@@ -11,6 +11,7 @@ import com.eerussianguy.firmalife.common.blocks.greenhouse.Greenhouse;
 import com.eerussianguy.firmalife.common.blocks.plant.FLFruitBlocks;
 import com.eerussianguy.firmalife.common.items.FLItems;
 import com.eerussianguy.firmalife.common.util.Carving;
+import com.eerussianguy.firmalife.common.util.ExtraFluid;
 import com.eerussianguy.firmalife.common.util.FLFruit;
 import com.eerussianguy.firmalife.common.util.FLMetal;
 import com.eerussianguy.firmalife.common.util.FLSelfTests;
@@ -58,15 +59,12 @@ public final class FLCreativeTabs
         accept(out, FLItems.FRUIT_LEAF);
         accept(out, FLItems.ICE_SHAVINGS);
         accept(out, FLItems.PEEL);
-        accept(out, FLItems.PIE_PAN);
         accept(out, FLItems.PINEAPPLE_YARN);
         accept(out, FLItems.PINEAPPLE_LEATHER);
         accept(out, FLItems.PINEAPPLE_FIBER);
         accept(out, FLItems.POTTERY_SHERD);
         accept(out, FLItems.BEEHIVE_FRAME);
         accept(out, FLItems.FILLED_BEEHIVE_FRAME);
-        accept(out, FLItems.HONEYED_BEEHIVE_FRAME);
-        accept(out, FLItems.SUGARED_BEEHIVE_FRAME);
         accept(out, FLItems.SCRAPED_BEEHIVE_FRAME);
         accept(out, FLItems.INSULATING_BEEHIVE_FRAME);
         accept(out, FLItems.BEESWAX);
@@ -75,7 +73,6 @@ public final class FLCreativeTabs
         accept(out, FLItems.STAINLESS_STEEL_JAR_LID);
         accept(out, FLItems.EMPTY_JAR_WITH_STAINLESS_STEEL_LID);
         accept(out, FLItems.RENNET);
-        accept(out, FLItems.WATERING_CAN);
         accept(out, FLItems.BEEKEEPER_HELMET);
         accept(out, FLItems.BEEKEEPER_CHESTPLATE);
         accept(out, FLItems.BEEKEEPER_LEGGINGS);
@@ -92,6 +89,14 @@ public final class FLCreativeTabs
         accept(out, FLItems.BARREL_STAVE);
         accept(out, FLItems.RED_GRAPE_SEEDS);
         accept(out, FLItems.WHITE_GRAPE_SEEDS);
+        accept(out, FLItems.COCONUT);
+        accept(out, FLItems.CRACKED_COCONUT);
+        accept(out, FLItems.CRACKED_COCONUT_EMPTY);
+        accept(out, FLItems.EXTRA_FLUID_BUCKETS.get(ExtraFluid.COCONUT_WATER));
+        accept(out, FLItems.UNFIRED_MALLET_MOLD);
+        accept(out, FLItems.MALLET_MOLD);
+        FLItems.MALLET_HEADS.values().forEach(reg -> accept(out, reg));
+        FLItems.MALLETS.values().forEach(reg -> accept(out, reg));
 
         FLItems.SPICES.values().forEach(reg -> accept(out, reg));
 
@@ -137,14 +142,6 @@ public final class FLCreativeTabs
         accept(out, FLBlocks.JARRING_STATION);
         accept(out, FLBlocks.PLATE);
         accept(out, FLBlocks.CLIMATE_STATION);
-        accept(out, FLBlocks.LARGE_PLANTER);
-        accept(out, FLBlocks.QUAD_PLANTER);
-        accept(out, FLBlocks.HYDROPONIC_PLANTER);
-        accept(out, FLBlocks.BONSAI_PLANTER);
-        accept(out, FLBlocks.HANGING_PLANTER);
-        accept(out, FLBlocks.TRELLIS_PLANTER);
-        accept(out, FLBlocks.PICKER);
-        accept(out, FLBlocks.SWEEPER);
         accept(out, FLBlocks.GRAPE_TRELLIS_POST);
         accept(out, FLBlocks.SEALED_BRICKS);
         accept(out, FLBlocks.CHISELED_SEALED_BRICKS);
@@ -175,11 +172,6 @@ public final class FLCreativeTabs
         }
 
         accept(out, FLItems.REINFORCED_GLASS);
-        accept(out, FLBlocks.COPPER_PIPE);
-        accept(out, FLBlocks.OXIDIZED_COPPER_PIPE);
-        accept(out, FLBlocks.IRRIGATION_TANK);
-        accept(out, FLBlocks.PUMPING_STATION);
-        accept(out, FLItems.SPRINKLER);
         for (Greenhouse greenhouse : Greenhouse.values())
         {
             for (Greenhouse.BlockType blockType : Greenhouse.BlockType.values())
@@ -209,8 +201,6 @@ public final class FLCreativeTabs
             accept(out, FLItems.FILLED_PIE);
             accept(out, FLItems.RAW_PIZZA);
             accept(out, FLItems.RAW_PUMPKIN_PIE);
-            accept(out, FLItems.STINKY_SOUP);
-            accept(out, FLItems.NIGHTSHADE_BERRY);
             accept(out, FLBlocks.CHEDDAR_WHEEL);
             accept(out, FLBlocks.CHEVRE_WHEEL);
             accept(out, FLBlocks.RAJYA_METOK_WHEEL);

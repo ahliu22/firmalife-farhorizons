@@ -23,7 +23,6 @@
     "firmalife:treated_wood_greenhouse_roof_top",
     "firmalife:treated_wood_greenhouse_trapdoor",
     "firmalife:treated_wood_greenhouse_door",
-    "firmalife:treated_wood_greenhouse_port",
     "firmalife:weathered_treated_wood_greenhouse_wall",
     "firmalife:weathered_treated_wood_greenhouse_panel_wall",
     "firmalife:weathered_treated_wood_greenhouse_panel_roof",
@@ -31,14 +30,12 @@
     "firmalife:weathered_treated_wood_greenhouse_roof_top",
     "firmalife:weathered_treated_wood_greenhouse_trapdoor",
     "firmalife:weathered_treated_wood_greenhouse_door",
-    "firmalife:weathered_treated_wood_greenhouse_port",
     "#firmalife:food_shelves",
     "#firmalife:hangers",
     "#firmalife:jarbnets",
     "#firmalife:kegs",
     "#firmalife:stomping_barrels",
     "#firmalife:barrel_presses",
-    "#firmalife:wine_shelves",
-    "#firmalife:planters"
+    "#firmalife:wine_shelves"
   ]
 }

@@ -77,11 +77,6 @@ def generate(rm: ResourceManager):
     rm.blockstate('hollow_shell', model='firmalife:block/hollow_shell').with_lang(lang('hollow shell'))
     block = rm.blockstate('mixing_bowl', model='firmalife:block/mixing_bowl').with_item_model().with_lang(lang('mixing bowl'))
 
-    rm.blockstate('picker', model='firmalife:block/picker_base').with_lang(lang('picker'))
-    rm.item_model('picker', parent='firmalife:block/picker', no_textures=True)
-    rm.blockstate('sweeper', model='tfc:block/empty').with_lang(lang('sweeper'))
-    rm.item_model('sweeper', parent='firmalife:block/sweeper_item', no_textures=True)
-
     for fruit in TFC_FRUITS:
         rm.item_model(('not_dried', fruit), 'tfc:item/food/%s' % fruit)
         rm.item_model(('dried', fruit), 'firmalife:item/dried/dried_%s' % fruit)
@@ -98,26 +93,10 @@ def generate(rm: ResourceManager):
         greenhouse_slab(rm, greenhouse, 'firmalife:block/greenhouse/%s' % greenhouse, 'firmalife:block/greenhouse/%s_glass' % greenhouse)
         greenhouse_stairs(rm, greenhouse, 'firmalife:block/greenhouse/%s' % greenhouse, 'firmalife:block/greenhouse/%s_glass' % greenhouse)
         greenhouse_wall(rm, greenhouse, 'firmalife:block/greenhouse/%s' % greenhouse, 'firmalife:block/greenhouse/%s_glass' % greenhouse)
-        greenhouse_port(rm, greenhouse, 'firmalife:block/greenhouse/%s' % greenhouse, 'firmalife:block/greenhouse/%s_glass' % greenhouse)
         greenhouse_panel_wall(rm, greenhouse, 'firmalife:block/greenhouse/%s' % greenhouse, 'firmalife:block/greenhouse/%s_glass' % greenhouse)
         greenhouse_panel_roof(rm, greenhouse, 'firmalife:block/greenhouse/%s' % greenhouse, 'firmalife:block/greenhouse/%s_glass' % greenhouse)
         greenhouse_trapdoor(rm, greenhouse, 'firmalife:block/greenhouse/%s_glass' % greenhouse)
         greenhouse_door(rm, greenhouse, 'firmalife:block/greenhouse/%s_door_bottom' % greenhouse, 'firmalife:block/greenhouse/%s_door_top' % greenhouse)
-
-    for planter in ('quad_planter', 'large_planter', 'bonsai_planter', 'hanging_planter'):
-        for state in ('wet', 'dry'):
-            rm.block_model('%s_%s' % (planter, state), parent='firmalife:block/%s' % planter, textures={'soil': 'firmalife:block/potting_soil_%s' % state})
-            rm.custom_block_model('%s_%s_dynamic' % (planter, state), 'firmalife:%s' % planter, {'base': {'parent': 'firmalife:block/%s_%s' % (planter, state)}})
-        rm.blockstate(planter, variants={
-            'watered=true': {'model': 'firmalife:block/%s_wet_dynamic' % planter},
-            'watered=false': {'model': 'firmalife:block/%s_dry_dynamic' % planter}
-        }).with_lang(lang(planter))
-        rm.item_model(planter, parent='firmalife:block/%s_dry' % planter, no_textures=True)
-
-    for planter in ('trellis_planter', 'hydroponic_planter'):
-        rm.custom_block_model('%s_dynamic' % planter, 'firmalife:%s' % planter, {'base': {'parent': 'firmalife:block/%s' % planter}})
-    rm.blockstate('trellis_planter', model='firmalife:block/trellis_planter_dynamic').with_lang(lang('trellis planter')).with_item_model()
-    rm.blockstate('hydroponic_planter', model='firmalife:block/hydroponic_planter_dynamic').with_lang(lang('hydroponic planter')).with_item_model()
 
     rm.blockstate('vat', variants={
         'sealed=false': {'model': 'firmalife:block/vat'},
@@ -300,40 +279,6 @@ def generate(rm: ResourceManager):
     rm.blockstate('reinforced_poured_glass').with_block_model({'all': 'firmalife:block/reinforced_glass'}, parent='tfc:block/template_poured_glass').with_lang(lang('reinforced poured glass'))
     rm.item_model('reinforced_poured_glass', 'firmalife:item/reinforced_glass')
 
-    block = rm.blockstate('pumping_station', variants=four_rotations('firmalife:block/pumping_station', (90, None, 180, 270)))
-    block.with_lang(lang('pumping station')).with_item_model()
-
-    rm.blockstate('irrigation_tank').with_lang(lang('irrigation tank')).with_item_model()
-
-    rm.blockstate('sprinkler', variants={'axis=x': {'model': 'firmalife:block/sprinkler'}, 'axis=z': {'model': 'firmalife:block/sprinkler', 'y': 90}}).with_lang(lang('sprinkler')).with_item_model()
-    rm.blockstate('floor_sprinkler').with_lang(lang('floor sprinkler'))
-
-    for pref in ('center', 'inventory', 'on', 'off'):
-        rm.block_model('oxidized_pipe_%s' % pref, {'0': 'firmalife:block/greenhouse/oxidized_copper'}, parent='firmalife:block/pipe_%s' % pref)
-
-    for pref in ('oxidized_', ''):
-        pipe_on = 'firmalife:block/%spipe_on' % pref
-        pipe_off = 'firmalife:block/%spipe_off' % pref
-
-        block = rm.blockstate_multipart(
-            '%scopper_pipe' % pref,
-            {'model': 'firmalife:block/%spipe_center' % pref},
-            ({'north': True}, {'model': pipe_on, 'x': 270}),
-            ({'north': False}, {'model': pipe_off, 'x': 270}),
-            ({'south': True}, {'model': pipe_on, 'x': 90}),
-            ({'south': False}, {'model': pipe_off, 'x': 90}),
-            ({'east': True}, {'model': pipe_on, 'x': 90, 'y': 270}),
-            ({'east': False}, {'model': pipe_off, 'x': 90, 'y': 270}),
-            ({'west': True}, {'model': pipe_on, 'x': 90, 'y': 90}),
-            ({'west': False}, {'model': pipe_off, 'x': 90, 'y': 90}),
-            ({'down': True}, {'model': pipe_on}),
-            ({'down': False}, {'model': pipe_off}),
-            ({'up': True}, {'model': pipe_on, 'x': 180}),
-            ({'up': False}, {'model': pipe_off, 'x': 180}),
-        )
-        block.with_lang(lang('%scopper_pipe', pref))
-        rm.item_model('%scopper_pipe' % pref, parent='firmalife:block/%spipe_inventory' % pref, no_textures=True)
-
     for cheese in CHEESE_WHEELS:
         states = [({'rack': True}, {'model': 'tfc:block/barrel_rack'})]
         for age in ('fresh', 'aged', 'vintage'):
@@ -393,8 +338,8 @@ def generate(rm: ResourceManager):
         for stage in ('0', '1'):
             rm.block_model('plant/%s_%s' % (herb, stage), parent='minecraft:block/cross', textures={'cross': 'firmalife:block/plant/%s/%s' % (herb, stage)})
         rm.blockstate('plant/%s' % herb, variants={'age=0': {'model': 'firmalife:block/plant/%s_0' % herb}, 'age=1': {'model': 'firmalife:block/plant/%s_1' % herb}}).with_lang(lang(herb))
-        # rm.blockstate('plant/%s' % herb, variants=dict((f'age={i}', {'model': f'firmalife:block/plant/{herb}_{j}'}) for (i, j) in ((0, 0), (1, 1), (2, 1), (3, 1)))).with_lang(lang(herb))
-        rm.item_model('plant/%s' % herb, 'firmalife:block/plant/%s/1' % herb)
+        rm.blockstate('crop/%s' % herb, variants={'age=0': {'model': 'firmalife:block/plant/%s_0' % herb}, 'age=1': {'model': 'firmalife:block/plant/%s_1' % herb}}).with_lang(lang('%s crop', herb))
+        rm.item_model('plant/%s' % herb, 'firmalife:block/plant/%s/1' % herb).with_lang(lang(herb))
         flower_pot_cross(rm, herb, 'firmalife:plant/potted/%s' % herb, 'plant/flowerpot/%s' % herb, 'firmalife:block/plant/%s/1' % herb)
 
     for wood in TFC_WOODS.keys():
@@ -497,6 +442,12 @@ def generate(rm: ResourceManager):
     contained_fluid(rm, 'wine_glass', 'firmalife:item/wine_glass', 'firmalife:item/wine_glass_overlay').with_lang(lang('wine glass'))
 
     peel(rm, 'peel', 'firmalife:item/peel')
+
+    for metal in MALLET_METALS:
+        rm.item_model('%s_mallet' % metal, 'firmalife:item/mallet/%s_mallet' % metal).with_lang(lang('%s mallet', metal))
+        rm.item_model('%s_mallet_head' % metal, 'firmalife:item/mallet/%s_mallet_head' % metal).with_lang(lang('%s mallet head', metal))
+    for mold in MALLET_MOLDS:
+        rm.item_model(mold, 'firmalife:item/mallet/%s' % mold).with_lang(lang(mold))
 
     for name in JARS:
         rm.block_model('jar/%s' % name, textures={'1': 'firmalife:block/jar/%s' % name}, parent='tfc:block/jar')
@@ -644,19 +595,6 @@ def greenhouse_wall(rm: ResourceManager, name: str, frame: str, glass: str) -> '
     rm.item_model('%s_greenhouse_wall' % name, parent='firmalife:block/greenhouse/%s_wall_both' % name, no_textures=True)
     return block
 
-
-def greenhouse_port(rm: ResourceManager, name: str, frame: str, glass: str) -> 'BlockContext':
-    rm.block_model('greenhouse/%s_port_inv' % name, {'glass': glass + '_both', 'steel': frame}, parent='firmalife:block/greenhouse_port_inv')
-    block = rm.blockstate_multipart('%s_greenhouse_port' % name,
-        ({'axis': 'x'}, {'model': 'firmalife:block/pipe_inventory', 'x': 90, 'y': 90}),
-        ({'axis': 'z'}, {'model': 'firmalife:block/pipe_inventory', 'x': 90}),
-        ({'down': False, 'up': False}, {'model': 'firmalife:block/greenhouse/%s_wall' % name}),
-        ({'down': True, 'up': False}, {'model': 'firmalife:block/greenhouse/%s_wall_down' % name}),
-        ({'down': False, 'up': True}, {'model': 'firmalife:block/greenhouse/%s_wall_up' % name}),
-        ({'down': True, 'up': True}, {'model': 'firmalife:block/greenhouse/%s_wall_both' % name})
-    ).with_lang(lang('%s greenhouse port', name))
-    rm.item_model('%s_greenhouse_port' % name, parent='firmalife:block/greenhouse/%s_port_inv' % name, no_textures=True)
-    return block
 
 def greenhouse_panel_wall(rm: ResourceManager, name: str, frame: str, glass: str) -> 'BlockContext':
     model_name = f'greenhouse/{name}/panel_wall'

@@ -6,28 +6,28 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(thing)酿酒$()是一门将葡萄转化为酒精的科学。这其中包含花费时间收集资源、将资源合成为原料，以及$(thing)享用$()最终产品的时间。请注意，群峦生活模组中的葡萄酒（就其本身而言）除了群峦传说常规的酒精用途外，并无特殊作用。你应该只在想要获得$(thing)乐趣$()时才去酿造它。"
+      "text": "$(thing)酿酒$()是将葡萄转化为酒精的技艺。这需要花时间采集资源、将资源加工成原料，也需要花时间$(thing)享用$()成品。请注意，Firmalife中的葡萄酒本身除了作为群峦传说常规酒精饮料外并无特殊用途，只有在想$(thing)享受乐趣$()时才值得酿造。"
     },
     {
       "type": "patchouli:spotlight",
       "item": "firmalife:plant/wild_red_grapes",
       "link_recipes": false,
-      "text": "Red grapes spawn from $(cfg:temperature:0) to $(cfg:temperature:30), and 125-500 rainfall, or almost the entire habitable area."
+      "text": "红葡萄生成在温度 $(cfg:temperature:0) 到 $(cfg:temperature:30)、降雨量 125-500mm 的地区，几乎覆盖整个宜居区域。"
     },
     {
       "type": "patchouli:spotlight",
       "item": "firmalife:plant/wild_white_grapes",
       "link_recipes": false,
-      "text": "White grapes spawn from $(cfg:temperature:0) to $(cfg:temperature:30), and 125-500 rainfall, or almost the entire habitable area."
+      "text": "白葡萄生成在温度 $(cfg:temperature:0) 到 $(cfg:temperature:30)、降雨量 125-500mm 的地区，几乎覆盖整个宜居区域。"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/grape_trellis_post",
-      "text": "葡萄必须生长在由这些特殊柱子和黄麻纤维搭建的葡萄架上。"
+      "text": "葡萄必须种在由这些$(thing)葡萄架$()和$(thing)黄麻纤维$()搭成的架子上。"
     },
     {
       "type": "patchouli:text",
-      "text": "要搭建一个葡萄架，先将两根柱子上下叠放。向左或向右移动两格，重复此操作。然后，手持$(thing)黄麻纤维$()对着其中一根顶部或底部柱子的侧面$(item)$(k:key.use)$()，以便在柱子之间拉线。葡萄架可以水平连接，形成成排的葡萄。"
+      "text": "要搭建葡萄架，先将两个$(thing)葡萄架$()上下叠放，然后向左或向右移动两格并重复。接着，手持$(thing)黄麻纤维$()，对顶部或底部葡萄架的侧面按 $(item)$(k:key.use)$()，即可在葡萄架之间拉线。葡萄架可以水平连接，形成成排的葡萄。"
     },
     {
       "type": "tfc:multimultiblock",
@@ -68,25 +68,25 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Provided the climate requirements are satisfied ($(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(flcfg:climate.grapes.temperature), $(bold)$(l:food/hydration)Hydration$(): $(flcfg:climate.grapes.hydration)%), the grape will grow up and over the trellis over the course of a few months. It will fruit in the month of July, flowering the month prior. Grapes can the be harvested. Grapes can also be grown in greenhouses on trellises."
+      "text": "只要满足气候要求（$(bold)$(l:core_mechanics/climate#temperature)温度$()：$(flcfg:climate.grapes.temperature)，$(bold)$(l:food/hydration)水分$()：$(flcfg:climate.grapes.hydration)%），葡萄就会在几个月内沿葡萄架向上生长。它会在七月结果，前一个月开花，届时即可采摘。葡萄也可以在温室中种在葡萄架上。"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/wood/stomping_barrel/acacia",
-      "text": "踩踏桶用于捣碎葡萄。手推磨也可用于此目的。"
+      "text": "$(thing)踩踏盆$()用于压碎葡萄，也可以使用$(thing)手推磨$()。"
     },
     {
       "type": "patchouli:text",
-      "text": "使用踩踏桶时，手持新鲜葡萄对其$(item)$(k:key.use)$()。然后，在桶上跳上跳下16次。空手$(item)$(k:key.use)$()桶以取出物品。$(br2)接着，将葡萄在桶中密封5天以使其$(thing)发酵$()。"
+      "text": "使用$(thing)踩踏盆$()时，手持新鲜葡萄按 $(item)$(k:key.use)$()，然后在踩踏盆上跳 16 次。空手按 $(item)$(k:key.use)$() 可取出物品。$(br2)接着，把压碎的葡萄密封在装有水的大桶中 5 天，使其$(thing)发酵$()。"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/wood/barrel_press/acacia",
-      "text": "压榨是葡萄加工的最后一步。"
+      "text": "$(thing)压酒盆$()是葡萄加工的最后一步。"
     },
     {
       "type": "patchouli:text",
-      "text": "最左侧的槽最多可放入16个葡萄。酿造一瓶葡萄酒需要4个葡萄。中间的四个槽用于将葡萄与其他原料混合，但这是可选的。仅使用红葡萄或白葡萄会产出红葡萄酒或白葡萄酒。在白葡萄酒中加入至少一个红葡萄会制成桃红葡萄酒。在白葡萄酒中加入糖会制成甜酒。加入二次发酵混合剂（在桶中混合酵母和甜味剂）会制成起泡酒。"
+      "text": "最左侧的槽位最多可放入 16 个葡萄。每瓶葡萄酒需要 4 个葡萄。中间的四个槽位用于把葡萄与其他原料混合，但这是可选的。仅使用红葡萄或白葡萄，会产出红葡萄酒或白葡萄酒。往白葡萄酒中加入至少一个红葡萄，会制成$(thing)玫瑰葡萄酒$()；往白葡萄酒中加糖，会制成$(thing)甜酒$()；加入$(thing)含糖酵母$()（在大桶中混合酵母和甜味剂），则会制成$(thing)起泡酒$()。"
     },
     {
       "type": "tfc:glassworking_recipe",
@@ -96,11 +96,11 @@
     {
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/bottle_label",
-      "text": "$(thing)瓶子标签$()可在抄写台中重命名，其名称将添加到葡萄酒的物品提示信息中。"
+      "text": "$(thing)瓶贴$()可以在抄写台中重命名，其名称会添加到葡萄酒的物品提示中。"
     },
     {
       "type": "patchouli:text",
-      "text": "Wine must be provided with a $(thing)Cork$(), made by soaking $(l:mechanics/greenhouse#treated_lumber)Treated Lumber$() in $(thing)Limewater$() for a day. When all is complete, use the bottle slot to fill the wine, or by pressing $(item)$(k:key.use)$() with a bottle in hand."
+      "text": "葡萄酒需要$(thing)软木塞$()，它由$(l:firmalife/greenhouse#treated_lumber)防腐木材$()在$(thing)石灰水$()中浸泡一天制成。准备就绪后，把酒瓶放入瓶槽灌装，或手持酒瓶按 $(item)$(k:key.use)$()。"
     }
   ],
   "read_by_default": true,

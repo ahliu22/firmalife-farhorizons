@@ -6,53 +6,39 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "The $(thing)Greenhouse$() is a multiblock device controlled by a $(l:firmalife/climate_station)Climate Station$(). It allows growing crops year round. The Greenhouse has an array of types and blocks to choose from. However, building a greenhouse is quite simple. Like the $(l:firmalife/cellar)Cellar$(), it should be an enclosed area of blocks belonging to the same $(thing)Greenhouse Type$(). The floor of the greenhouse may be non-air block."
+      "text": "The $(thing)Greenhouse$() is an enclosed multiblock controlled by a $(l:firmalife/climate_station)Climate Station$(). It lets you grow crops, fruit trees, berry bushes, grapes, and herbs outside their normal temperature range. Every block of the shell must belong to the same $(thing)Greenhouse Type$(). The floor may be made of any solid non-replaceable block, or even water."
     },
     {
       "type": "patchouli:text",
-      "text": "The walls of greenhouses must be solid faces. Panel walls should be placed so that the face that is on the exterior of the block (eg. the face you can place a torch on) faces into the greenhouse. The same applies for roofs, except that slabs are always considered valid roof blocks. Trapdoors and doors are also always valid and require no special placement."
+      "text": "Inside a greenhouse, plants are grown directly in $(thing)farmland$() or soil, just like outside. No special blocks are required inside: the greenhouse only changes the $(thing)temperature$() that plants experience. The minimum and maximum temperatures of a plant's climate range are widened by the greenhouse's temperature boost, while its hydration and nutrient requirements stay the same.",
+      "title": "Growing in a Greenhouse"
     },
     {
       "type": "patchouli:text",
-      "text": "$(thing)Greenhouse Types$() are families of greenhouse blocks that can be used interchangeably in a greenhouse. Most greenhouse blocks $(thing)age$(). For example, $(thing)Treated Wood$() greenhouse blocks become $(thing)Weathered Treated Wood$() blocks. Since both of those block types belong to the same greenhouse type, your greenhouse will continue to function. Stainless steel greenhouses do not age."
-    },
-    {
-      "type": "patchouli:crafting",
-      "anchor": "treated_lumber",
-      "recipe": "firmalife:crafting/treated_lumber",
-      "text": "$(thing)Treated Lumber$() can be made with $(l:firmalife/beekeeping#beeswax)Beeswax$() and $(thing)Lumber$()."
-    },
-    {
-      "type": "patchouli:text",
-      "text": "Upgrading your greenhouse type allows using more planter types. Each tier grants more planters. $(br)$(br)$(li)Treated Wood: Quad Planters. $()$(li)Copper: Large and Hydroponic Planters.$()$(li)Iron: Rusted, Trellis$() $(li)Stainless Steel (no further upgrade)$()",
+      "text": "Each greenhouse material gives a different temperature boost:$(br)$(li)$(thing)Treated Wood$(): ±5°C$()$(li)$(thing)Copper$(): ±10°C$()$(li)$(thing)Iron$(): ±20°C$()$(li)$(thing)Stainless Steel$(): ±35°C$()$(br2)Greenhouse blocks age into their weathered or oxidized variants, which belong to the same type. Stainless steel does not age. Higher tiers are not required to grow anything; they simply provide a wider temperature range.",
       "title": "Greenhouse Types"
     },
     {
-      "type": "patchouli:text",
-      "text": "There are four types of regular $(thing)Greenhouse Blocks$(): Walls, Doors, Roofs, and Roof Tops. Roofs and Roof Tops are stairs and slabs, respectively. There are also thinner versions of these blocks, also known as panel walls, trapdoors, and panel roofs. These can be combined however you choose to form the structure of the greenhouse."
-    },
-    {
-      "type": "tfc:multimultiblock",
-      "text": "An example greenhouse, in each main type.",
-      "multiblocks": [
-        "firmalife:treated_wood_greenhouse",
-        "firmalife:copper_greenhouse",
-        "firmalife:iron_greenhouse",
-        "firmalife:stainless_steel_greenhouse"
-      ]
+      "type": "patchouli:crafting",
+      "recipe": "firmalife:crafting/treated_lumber",
+      "text": "$(thing)Treated Lumber$() can be made with $(l:firmalife/beekeeping#beeswax)Beeswax$() and $(thing)Lumber$().",
+      "anchor": "treated_lumber"
     },
     {
       "type": "patchouli:text",
-      "text": "There are many blocks that operate inside Greenhouses:$(br)$(li)$(l:firmalife/planters)Planters$(), for growing crops$(), and $(br)$(li)$(l:firmalife/irrigation)Sprinklers$(), various devices that add water to planters."
+      "text": "The shell is built from walls, roofs (stairs), roof tops (slabs), doors, trapdoors, and the thinner panel walls and panel roofs. Panel walls and roofs should be placed so their solid face points inward. Roof slabs, doors, and trapdoors are always valid. The Climate Station must touch the structure; if it does not, use a greenhouse block on it to choose the type.",
+      "title": "Building a Greenhouse"
     },
     {
       "type": "patchouli:text",
-      "text": "The next four pages contain recipes for the main greenhouse block types. While they are only shown for Iron greenhouses, the iron rods in the recipe can be replaced with $(thing)Treated Lumber$(), $(thing)Copper Rods$(), or $(thing)Stainless Steel Rods$(). For information on Stainless Steel, see $(l:firmalife/stainless_steel)this linked page$()."
+      "text": "Crops, fruit trees, berry bushes, grape trellises, and herbs all benefit from the temperature boost. Water farmland and apply fertilizer as usual. A greenhouse may be at most $(flcfg:greenhouseSize) blocks across (or $(flcfg:greenhouseRadius) blocks in each direction from the climate station), and it can be subdivided with walls and multiple climate stations."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/iron_greenhouse_wall",
-      "recipe2": "firmalife:crafting/iron_greenhouse_roof"
+      "recipe2": "firmalife:crafting/iron_greenhouse_roof",
+      "text": "Greenhouse recipes are shown for Iron. Replace iron rods with Treated Lumber, Copper Rods, or Stainless Steel Rods for the other types.",
+      "title": "Greenhouse Blocks"
     },
     {
       "type": "patchouli:crafting",
@@ -66,8 +52,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "firmalife:crafting/iron_greenhouse_panel_wall",
-      "recipe2": "firmalife:crafting/iron_greenhouse_port"
+      "recipe": "firmalife:crafting/iron_greenhouse_panel_wall"
     }
   ],
   "read_by_default": true,

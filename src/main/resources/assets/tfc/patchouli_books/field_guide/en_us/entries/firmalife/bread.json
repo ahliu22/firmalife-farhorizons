@@ -17,13 +17,18 @@
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/food/barley_slice",
       "title": "Sliced Bread",
-      "text": "Once baked, you can use a $(thing)knife$() to cut bread into $(thing)slices$(). These can then either be used for $(l:tfc:mechanics/sandwiches)sandwich making$(), or cooked into $(thing)toast$() which can be spread with $(thing)butter$() or preserves."
+      "text": "Once baked, you can use a $(thing)knife$() to cut bread into $(thing)slices$(). These can then either be used for $(l:tfc:food/sandwiches)sandwich making$(), or cooked into $(thing)toast$() which can be spread with $(thing)butter$() or preserves."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/food/toast_with_butter",
       "recipe2": "firmalife:crafting/food/toast_with_jam",
       "title": "Toast"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Fruit and Chestnut Breads",
+      "text": "Firmalife also adds $(l:firmalife/chestnut_and_fruit_bread)Chestnut Breads and Fruit Bread$(). Fruit Bread is made from any Fermented Dough and any Fruit and can be sliced. Chestnut Flour is milled from Roasted Chestnuts and is used for Chestnut Flatbread, Chestnut Bread, and Chestnut Sandwiches."
     }
   ],
   "read_by_default": true,

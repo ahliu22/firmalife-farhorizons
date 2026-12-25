@@ -11,12 +11,10 @@ import com.eerussianguy.firmalife.common.blocks.bee.WildBeehiveBlock;
 import com.eerussianguy.firmalife.common.blocks.bee.WoodenBeehiveBlock;
 import com.eerussianguy.firmalife.common.capabilities.bee.BeeAbility;
 import com.eerussianguy.firmalife.common.capabilities.bee.BeeComponent;
-import com.eerussianguy.firmalife.common.capabilities.bee.ParasiticInfection;
 import com.eerussianguy.firmalife.common.entities.FLBee;
 import com.eerussianguy.firmalife.common.entities.FLEntities;
 import com.eerussianguy.firmalife.common.items.FLItems;
 import com.eerussianguy.firmalife.common.misc.FLPOIs;
-import com.eerussianguy.firmalife.config.FLConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -27,7 +25,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -85,7 +82,7 @@ public class FLBeehiveBlockEntity extends TickableInventoryBlockEntity<ItemStack
     private long lastPlayerTick, lastAreaTick;
     @Nullable protected BlockPos linkedHive = null;
     protected long linkedHiveTick = 0L;
-    protected int lastWarmEnough = 0;
+    protected int lastWarmEnough = 0; // retained for save compatibility
 
     protected BeeComponent beeData = BeeComponent.DEFAULT;
 
@@ -212,31 +209,6 @@ public class FLBeehiveBlockEntity extends TickableInventoryBlockEntity<ItemStack
             {
                 addHoney(1);
             }
-            if (warmNow || lastWarmEnough == 0)
-            {
-                lastWarmEnough = beeData.age(); // if too cold or not initialized
-            }
-            else if (beeData.age() - lastWarmEnough > FLConfig.SERVER.beeUseHoneyDays.get())
-            {
-                final int honey = getHoney();
-                if (honey == 0)
-                {
-                    if (level.random.nextInt(8) == 0)
-                        beeData = BeeComponent.DEFAULT; // rip
-                }
-                else
-                {
-                    // if too cold, and it's been long enough, eat a honey.
-                    takeHoney(1);
-                    lastWarmEnough = beeData.age();
-                }
-
-            }
-            checkInfections(temperature, occluded);
-        }
-        else
-        {
-            lastWarmEnough = 0;
         }
 
         markForSync();
@@ -258,7 +230,7 @@ public class FLBeehiveBlockEntity extends TickableInventoryBlockEntity<ItemStack
 
     public boolean canSwarm(boolean occluded)
     {
-        if (linkedHive == null && getBee().hasQueen() && !getBee().hasGeneticDisease())
+        if (linkedHive == null && getBee().hasQueen())
         {
             if (occluded) // if the hive is uncomfortable
                 return true;
@@ -281,43 +253,13 @@ public class FLBeehiveBlockEntity extends TickableInventoryBlockEntity<ItemStack
         assert level != null;
         if (canSwarm(occluded) && !level.isClientSide)
         {
-            final boolean varroa = beeData.parasiticInfection() == ParasiticInfection.VARROA;
-            final BlockPos hivePos = FLHelpers.getPoint(level, worldPosition, varroa ? 10 : 5, FLPOIs.BEEHIVES, (level, pos) -> {
-                return level.getBlockEntity(pos) instanceof FLBeehiveBlockEntity hive && (!hive.getBee().hasQueen() || varroa) && !hive.isSkep();
+            final BlockPos hivePos = FLHelpers.getPoint(level, worldPosition, 5, FLPOIs.BEEHIVES, (level, pos) -> {
+                return level.getBlockEntity(pos) instanceof FLBeehiveBlockEntity hive && !hive.getBee().hasQueen() && !hive.isSkep();
             });
             if (hivePos != null && level.getBlockEntity(hivePos) instanceof FLBeehiveBlockEntity hive)
             {
                 hive.linkSwarmFrom(worldPosition);
             }
-        }
-    }
-
-    public void checkInfections(float temp, boolean isOccluded)
-    {
-        if (beeData.hasParasiticInfection())
-            return;
-        assert level != null;
-        final RandomSource random = level.random;
-
-        final int resistance = beeData.getAbility(BeeAbility.INFECTION_RESISTANCE);
-        if (random.nextFloat() * 10f < resistance)
-            return;
-        final float rain = Climate.get(level).getInstantRainfall(level, worldPosition);
-        if (rain > 470 && random.nextInt(80) == 0)
-        {
-            beeData = BeeComponent.withDiseases(beeData, beeData.geneticDisease(), temp > 16 ? ParasiticInfection.STONEBROOD : ParasiticInfection.CHALKBROOD);
-        }
-        else if ((rain < 50 || temp < -18) && random.nextInt(400) == 0)
-        {
-            beeData = BeeComponent.withDiseases(beeData, beeData.geneticDisease(), temp > 16 ? ParasiticInfection.FOULBROOD : ParasiticInfection.WAX_MOTHS);
-        }
-        else if (temp > 27 && random.nextInt(80) == 0)
-        {
-            beeData = BeeComponent.withDiseases(beeData, beeData.geneticDisease(), ParasiticInfection.HIVE_BEETLES);
-        }
-        else if (isOccluded && random.nextInt(10) == 0)
-        {
-            beeData = BeeComponent.withDiseases(beeData, beeData.geneticDisease(), ParasiticInfection.VARROA);
         }
     }
 
@@ -472,8 +414,6 @@ public class FLBeehiveBlockEntity extends TickableInventoryBlockEntity<ItemStack
     {
         if (flowers < MIN_FLOWERS)
             return Integer.MAX_VALUE;
-        if (bee.hasParasiticInfection())
-            return Integer.MAX_VALUE;
         final float geneticChance = bee.getAbility(BeeAbility.PRODUCTION) / 10f * 0.7f;
         final float flowersChance = Mth.clamp(Mth.sqrt(flowers / 60f), 0f, 0.3f);
         return Mth.ceil(4f / (geneticChance + flowersChance));
@@ -601,9 +541,7 @@ public class FLBeehiveBlockEntity extends TickableInventoryBlockEntity<ItemStack
             {
                 if (linkedHiveTick > 0 && Calendars.SERVER.getTicks() - linkedHiveTick > ICalendar.CALENDAR_TICKS_IN_DAY)
                 {
-                    if (level.getBlockEntity(linkedHive) instanceof FLBeehiveBlockEntity hive &&
-                        (!beeData.hasQueen() || hive.beeData.parasiticInfection() == ParasiticInfection.VARROA)
-                    )
+                    if (level.getBlockEntity(linkedHive) instanceof FLBeehiveBlockEntity hive && !beeData.hasQueen())
                     {
                         Helpers.playSound(level, worldPosition, SoundEvents.BEEHIVE_EXIT);
                         if (hive.isSplitting())

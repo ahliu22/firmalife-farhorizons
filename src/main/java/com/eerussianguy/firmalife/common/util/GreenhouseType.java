@@ -18,17 +18,17 @@ import net.dries007.tfc.world.Codecs;
 
 import org.jetbrains.annotations.Nullable;
 
-public record GreenhouseType(BlockIngredient ingredient, int tier, Component translationKey)
+public record GreenhouseType(BlockIngredient ingredient, int temperatureBoost, Component translationKey)
 {
     public static final Codec<GreenhouseType> CODEC = RecordCodecBuilder.create(instance -> instance.group(
         BlockIngredient.CODEC.fieldOf("ingredient").forGetter(c -> c.ingredient),
-        Codecs.POSITIVE_INT.fieldOf("tier").forGetter(c -> c.tier),
+        Codecs.POSITIVE_INT.fieldOf("temperature_boost").forGetter(c -> c.temperatureBoost),
         ComponentSerialization.CODEC.fieldOf("translation_key").forGetter(c -> c.translationKey)
     ).apply(instance, GreenhouseType::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, GreenhouseType> STREAM_CODEC = StreamCodec.composite(
         BlockIngredient.STREAM_CODEC, GreenhouseType::ingredient,
-        ByteBufCodecs.VAR_INT, GreenhouseType::tier,
+        ByteBufCodecs.VAR_INT, GreenhouseType::temperatureBoost,
         ComponentSerialization.STREAM_CODEC, GreenhouseType::translationKey,
         GreenhouseType::new
     );

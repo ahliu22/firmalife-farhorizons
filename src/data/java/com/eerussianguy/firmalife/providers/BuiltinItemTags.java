@@ -66,8 +66,7 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
             FLItems.FILLED_PIE.get(),
             itemOf(FLFood.COOKED_PIE).asItem(),
             itemOf(FLFood.BURRITO).asItem(),
-            itemOf(FLFood.TACO).asItem(),
-            FLItems.STINKY_SOUP.get()
+            itemOf(FLFood.TACO).asItem()
         );
         var anyBronzeSheets = tagOf(Registries.ITEM, Helpers.identifier("sheets/any_bronze"));
         tag(anyBronzeSheets)
@@ -98,6 +97,12 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
             .add(FLBlocks.SKEP.get().asItem());
         tag(TFCTags.Items.PLANTS)
             .add(FLBlocks.HERBS.values().stream().map(block -> block::asItem));
+        tag(TFCTags.Items.UNFIRED_MOLDS).add(FLItems.UNFIRED_MALLET_MOLD);
+        tag(TFCTags.Items.FIRED_MOLDS).add(FLItems.MALLET_MOLD);
+        tag(TFCTags.Items.MOLDS).add(FLItems.UNFIRED_MALLET_MOLD, FLItems.MALLET_MOLD);
+        tag(TFCTags.Items.USABLE_IN_MOLD_TABLE).add(FLItems.MALLET_MOLD);
+        tag(TFCTags.Items.TOOL_RACK_TOOLS).add(FLItems.SPOON, FLItems.PEEL);
+        tag(TFCTags.Items.TOOL_RACK_TOOLS).add(FLItems.MALLETS.values().stream());
         tag(TFCTags.Items.JAM)
             .add(FLItems.JAM);
         tag(FLTags.Items.FOOD_SHELVES).add(FLBlocks.FOOD_SHELVES.values().stream().map(block -> block::asItem));
@@ -126,13 +131,15 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         tag(FLTags.Items.USABLE_ON_OVEN).add(FLItems.PEEL);
         tag(TFCTags.Items.SWEETENERS).add(FLItems.FOODS.get(FLFood.RAW_HONEY));
         tag(FLTags.Items.FEEDS_YEAST).addTag(TFCTags.Items.FLOUR).add(FLItems.FOODS.get(FLFood.MASA_FLOUR));
+        tag(TFCTags.Items.FLOUR).add(itemOf(FLFood.CHESTNUT_FLOUR).asItem());
         tag(FLTags.Items.BREAD_SLICES).add(
             itemOf(FLFood.WHEAT_SLICE).asItem(),
             itemOf(FLFood.RYE_SLICE).asItem(),
             itemOf(FLFood.BARLEY_SLICE).asItem(),
             itemOf(FLFood.RICE_SLICE).asItem(),
             itemOf(FLFood.MAIZE_SLICE).asItem(),
-            itemOf(FLFood.OAT_SLICE).asItem()
+            itemOf(FLFood.OAT_SLICE).asItem(),
+            itemOf(FLFood.CHESTNUT_SLICE).asItem()
         );
         tag(FLTags.Items.FLATBREADS).add(
             itemOf(FLFood.WHEAT_FLATBREAD).asItem(),
@@ -150,14 +157,94 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
             itemOf(FLFood.BARLEY_DOUGH).asItem(),
             itemOf(FLFood.RICE_DOUGH).asItem(),
             itemOf(FLFood.MAIZE_DOUGH).asItem(),
-            itemOf(FLFood.OAT_DOUGH).asItem()
+            itemOf(FLFood.OAT_DOUGH).asItem(),
+            itemOf(FLFood.CHESTNUT_FLATBREAD_DOUGH).asItem(),
+            itemOf(FLFood.CHESTNUT_DOUGH).asItem()
         );
+        tag(FLTags.Items.FERMENTED_DOUGHS).add(
+            itemOf(FLFood.WHEAT_DOUGH).asItem(),
+            itemOf(FLFood.RYE_DOUGH).asItem(),
+            itemOf(FLFood.BARLEY_DOUGH).asItem(),
+            itemOf(FLFood.RICE_DOUGH).asItem(),
+            itemOf(FLFood.MAIZE_DOUGH).asItem(),
+            itemOf(FLFood.OAT_DOUGH).asItem(),
+            itemOf(FLFood.CHESTNUT_DOUGH).asItem()
+        );
+        tag(TFCTags.Items.BREAD).add(
+            itemOf(FLFood.FRUIT_BREAD).asItem(),
+            itemOf(FLFood.CHESTNUT_BREAD).asItem(),
+            itemOf(FLFood.CHESTNUT_FLATBREAD).asItem()
+        );
+        tag(FLTags.Items.SANDWICH_BREADS)
+            .addTags(FLTags.Items.FLATBREADS, TFCTags.Items.BREAD, FLTags.Items.BREAD_SLICES)
+            .add(
+                itemOf(FLFood.CHESTNUT_FLATBREAD).asItem(),
+                itemOf(FLFood.FRUIT_BREAD_SLICE).asItem(),
+                itemOf(FLFood.TOAST).asItem(),
+                itemOf(FLFood.TOAST_WITH_JAM).asItem(),
+                itemOf(FLFood.TOAST_WITH_BUTTER).asItem(),
+                itemOf(FLFood.GARLIC_BREAD).asItem(),
+                itemOf(FLFood.FRUIT_BREAD).asItem()
+            );
+        tag(TFCTags.Items.SANDWICHES).add(
+            itemOf(FLFood.CHESTNUT_SANDWICH).asItem(),
+            itemOf(FLFood.CHESTNUT_JAM_SANDWICH).asItem(),
+            itemOf(FLFood.SANDWICH).asItem()
+        );
+        tag(FLTags.Items.NUTS).add(
+            itemOf(FLFood.ACORNS).asItem(),
+            itemOf(FLFood.CHESTNUTS).asItem(),
+            itemOf(FLFood.PECANS).asItem(),
+            itemOf(FLFood.PINE_NUTS).asItem()
+        );
+        tag(FLTags.Items.ROASTED_NUTS).add(
+            itemOf(FLFood.ROASTED_ACORNS).asItem(),
+            itemOf(FLFood.ROASTED_CHESTNUTS).asItem(),
+            itemOf(FLFood.ROASTED_PECANS).asItem(),
+            itemOf(FLFood.ROASTED_PINE_NUTS).asItem()
+        );
+        tag(TFCTags.Items.USABLE_IN_SANDWICH)
+            .addTags(FLTags.Items.NUTS, FLTags.Items.ROASTED_NUTS)
+            .add(
+                itemOf(FLFood.SUNFLOWER_SEEDS).asItem(),
+                itemOf(FLFood.ROASTED_SUNFLOWER_SEEDS).asItem(),
+                itemOf(FLFood.ROASTED_MELON_SEEDS).asItem(),
+                itemOf(FLFood.ROASTED_PUMPKIN_SEEDS).asItem()
+            );
+        tag(TFCTags.Items.USABLE_IN_JAM_SANDWICH)
+            .addTags(FLTags.Items.NUTS, FLTags.Items.ROASTED_NUTS)
+            .add(
+                itemOf(FLFood.SUNFLOWER_SEEDS).asItem(),
+                itemOf(FLFood.ROASTED_SUNFLOWER_SEEDS).asItem(),
+                itemOf(FLFood.ROASTED_MELON_SEEDS).asItem(),
+                itemOf(FLFood.ROASTED_PUMPKIN_SEEDS).asItem()
+            );
+        tag(TFCTags.Items.USABLE_IN_SALAD)
+            .addTags(FLTags.Items.NUTS, FLTags.Items.ROASTED_NUTS)
+            .add(
+                itemOf(FLFood.SUNFLOWER_SEEDS).asItem(),
+                itemOf(FLFood.ROASTED_SUNFLOWER_SEEDS).asItem(),
+                itemOf(FLFood.ROASTED_MELON_SEEDS).asItem(),
+                itemOf(FLFood.ROASTED_PUMPKIN_SEEDS).asItem()
+            );
+        tag(TFCTags.Items.USABLE_IN_SOUP)
+            .addTags(FLTags.Items.NUTS, FLTags.Items.ROASTED_NUTS)
+            .add(
+                itemOf(FLFood.SUNFLOWER_SEEDS).asItem(),
+                itemOf(FLFood.ROASTED_SUNFLOWER_SEEDS).asItem(),
+                itemOf(FLFood.ROASTED_MELON_SEEDS).asItem(),
+                itemOf(FLFood.ROASTED_PUMPKIN_SEEDS).asItem()
+            );
         tag(FLTags.Items.PIZZA_INGREDIENTS).addTags(
             TFCTags.Items.VEGETABLES,
             TFCTags.Items.FRUITS,
             TFCTags.Items.COOKED_MEATS
         );
-        tag(TFCTags.Items.FRUITS).add(FLItems.FRUITS);
+        tag(TFCTags.Items.FRUITS).add(FLItems.FRUITS).add(
+            itemOf(FLFood.SHREDDED_COCONUT).asItem(),
+            itemOf(FLFood.PINEAPPLE_CHUNKS).asItem(),
+            itemOf(FLFood.COCONUT_MILK_PINEAPPLE_CHUNKS).asItem()
+        );
         tag(FLTags.Items.AGED_CHEESES).add(
             itemOf(FLFood.GOUDA).asItem(),
             itemOf(FLFood.CHEVRE).asItem(),
@@ -184,20 +271,15 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
             itemOf(FLFood.DARK_CHOCOLATE).asItem(),
             itemOf(FLFood.WHITE_CHOCOLATE).asItem()
         );
-        tag(FLTags.Items.FILLED_BEEHIVE_FRAMES).add(FLItems.FILLED_BEEHIVE_FRAME, FLItems.SUGARED_BEEHIVE_FRAME, FLItems.HONEYED_BEEHIVE_FRAME);
+        tag(FLTags.Items.FILLED_BEEHIVE_FRAMES).add(FLItems.FILLED_BEEHIVE_FRAME);
         tag(FLTags.Items.BEEHIVE_FRAMES).addTag(FLTags.Items.FILLED_BEEHIVE_FRAMES).add(FLItems.SCRAPED_BEEHIVE_FRAME, FLItems.INSULATING_BEEHIVE_FRAME, FLItems.BEEHIVE_FRAME);
         tag(FLTags.Items.BEE_BAIT).add(FLItems.WILD_HONEYCOMB, FLItems.AROMATIC_HONEYCOMB);
         tag(TFCTags.Items.CAN_BE_SALTED).add(itemOf(FLFood.BUTTER).asItem());
-        tag(TFCTags.Items.TOOL_RACK_TOOLS).add(FLItems.SPOON, FLItems.PEEL);
         tag(FLTags.Items.PUMPKIN_KNAPPING).add(TFCBlocks.PUMPKIN.asItem());
         tag(TFCTags.Items.LEATHER_KNAPPING).add(FLItems.PINEAPPLE_LEATHER);
-        tag(FLTags.Items.WASHABLE_FOODS)
-            .add(FLItems.FILLED_PIE, FLItems.RAW_PUMPKIN_PIE, FLItems.STINKY_SOUP)
-            .add(itemOf(FLFood.COOKED_PIE).asItem(), Items.PUMPKIN_PIE);
-        tag(FLTags.Items.PIE_PANS).add(FLItems.PIE_PAN);
         tag(FLTags.Items.CAN_BE_HUNG).addTag(TFCTags.Items.MEATS).add(itemOf(Food.GARLIC).asItem());
         tag(TFCTags.Items.COMPOST_GREENS_LOW).add(FLItems.FRUIT_LEAF);
-        tag(TFCTags.Items.COMPOST_GREENS).add(FLItems.NIGHTSHADE_BERRY).add(FLItems.BLUE_MOLD);
+        tag(TFCTags.Items.COMPOST_GREENS).add(itemOf(FLFruit.NIGHTSHADE_BERRY).asItem()).add(FLItems.BLUE_MOLD);
         tag(FLTags.Items.COOKED_MEATS_AND_SUBSTITUTES).addTag(TFCTags.Items.COOKED_MEATS).add(itemOf(FLFood.TOFU).asItem()).add(itemOf(FLFood.CARNE_ASADA).asItem());
         tag(TFCTags.Items.COOKED_MEATS).add(FLItems.FOODS.get(FLFood.COOKED_BACON));
         tag(TFCTags.Items.RAW_MEATS).add(FLItems.FOODS.get(FLFood.BACON));

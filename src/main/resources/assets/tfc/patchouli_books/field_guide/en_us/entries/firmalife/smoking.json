@@ -33,11 +33,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Smoking is used to preserve $(thing)Meat$() and $(l:mechanics/dairy)Cheese$(). To smoke meat, it must have first been $(thing)Brined$() by sealing it in a $(thing)Barrel$() with $(thing)Brine$(). You may also salt it first. Cheese does not have this requirement."
+      "text": "Smoking is used to preserve $(thing)raw meat$(), $(thing)raw fish$(), and $(l:firmalife/cheese)Cheese$(). Meat and fish no longer need to be brined or salted first: hang them on the string directly. Cheese does not need any preparation either."
     },
     {
       "type": "patchouli:text",
-      "text": "To start the smoking process, add the item to the string above a firepit. The firepit must be within $(flcfg:smokingFirepitRange) blocks, directly underneath the string. The string should begin to generate some smoke if it is working. It is important to note that the firepit must only be burned with $(thing)Logs$(). Using something like $(thing)Peat$() will instantly give your food the $(thing)Disgusting$() trait!"
+      "text": "To start the smoking process, add the item to the string above a firepit. The firepit must be within $(flcfg:smokingFirepitRange) blocks, directly underneath the string. The string should begin to generate smoke if it is working. The firepit must burn $(thing)Logs$(); other fuels such as $(thing)Peat$() will give your food the $(thing)Rancid Smoked$() trait!"
     },
     {
       "type": "patchouli:text",

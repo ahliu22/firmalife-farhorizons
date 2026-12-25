@@ -55,7 +55,7 @@ public class ClimateStationBlock extends DeviceBlock
             final Set<BlockPos> positions = info.positions();
             level.getBlockEntity(pos, FLBlockEntities.CLIMATE_STATION.get()).ifPresent(station -> {
                 station.setPositions(positions, ClimateType.GREENHOUSE);
-                station.updateValidity(true, info.type().tier());
+                station.updateValidity(true, info.type().temperatureBoost());
                 station.setStructureInfo(info.type(), positions.size());
             });
             updateState(level, pos, state, true);

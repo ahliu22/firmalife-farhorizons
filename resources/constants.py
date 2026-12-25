@@ -10,17 +10,23 @@ class Wood(NamedTuple):
     temp: float
     duration: int
 
-SIMPLE_ITEMS = ('fruit_leaf', 'beeswax', 'pineapple_fiber', 'pineapple_leather', 'pineapple_yarn', 'rennet', 'watering_can', 'treated_lumber', 'cheesecloth', 'blue_mold', 'spoon',
-                'pie_pan', 'rustic_finish', 'stone_finish', 'tile_finish', 'oven_insulation', 'ice_shavings', 'beekeeper_helmet', 'beekeeper_chestplate', 'beekeeper_leggings', 'beekeeper_boots', 'reinforced_glass', 'pottery_sherd',
+SIMPLE_ITEMS = ('fruit_leaf', 'beeswax', 'pineapple_fiber', 'pineapple_leather', 'pineapple_yarn', 'rennet', 'treated_lumber', 'cheesecloth', 'blue_mold', 'spoon',
+                'rustic_finish', 'stone_finish', 'tile_finish', 'oven_insulation', 'ice_shavings', 'beekeeper_helmet', 'beekeeper_chestplate', 'beekeeper_leggings', 'beekeeper_boots', 'reinforced_glass', 'pottery_sherd',
                 'hematitic_wine_bottle', 'olivine_wine_bottle', 'volcanic_wine_bottle', 'empty_hematitic_wine_bottle', 'empty_olivine_wine_bottle', 'empty_volcanic_wine_bottle', 'cork', 'bottle_label', 'barrel_stave', 'stainless_steel_jar_lid',
-                'empty_jar_with_stainless_steel_lid', 'tirage_mixture', 'filled_beehive_frame', 'honeyed_beehive_frame', 'beehive_frame', 'sugared_beehive_frame', 'scraped_beehive_frame', 'insulating_beehive_frame', 'wild_honeycomb', 'aromatic_honeycomb', 'tile_brick')
+                'empty_jar_with_stainless_steel_lid', 'tirage_mixture', 'filled_beehive_frame', 'beehive_frame', 'scraped_beehive_frame', 'insulating_beehive_frame', 'wild_honeycomb', 'aromatic_honeycomb', 'tile_brick',
+                'coconut', 'cracked_coconut', 'cracked_coconut_empty')
+MALLET_METALS = ('bismuth_bronze', 'black_bronze', 'bronze', 'copper', 'wrought_iron', 'steel', 'black_steel', 'blue_steel', 'red_steel')
+MALLET_MOLDS = ('mallet_mold', 'unfired_mallet_mold')
 SIMPLE_FOODS = ('frothy_coconut', 'white_chocolate_blend', 'dark_chocolate_blend', 'milk_chocolate_blend', 'tofu', 'soy_mixture', 'yak_curd', 'goat_curd', 'milk_curd', 'ricotta', 'mozzarella', 'cheddar', 'chevre', 'rajya_metok', 'gouda', 'feta', 'shosha', 'blue_cheese', 'butter',
                 'pie_dough', 'filled_pie', 'cooked_pie', 'pizza_dough', 'raw_pizza', 'cooked_pizza', 'shredded_cheese', 'pickled_egg', 'pumpkin_pie_dough', 'raw_pumpkin_pie', 'cooked_pumpkin_pie', 'cocoa_beans', 'roasted_cocoa_beans',
                 'cocoa_butter', 'cocoa_powder', 'toast', 'dark_chocolate', 'milk_chocolate', 'white_chocolate', 'garlic_bread', 'cured_maize', 'nixtamal', 'masa', 'masa_flour', 'corn_tortilla', 'taco_shell', 'burrito', 'taco', 'salsa',
-                'tomato_sauce', 'nightshade_berry', 'stinky_soup', 'toast_with_jam', 'toast_with_butter', 'bacon', 'cooked_bacon', 'tomato_sauce_mix', 'vanilla_ice_cream', 'strawberry_ice_cream', 'chocolate_ice_cream', 'banana_split',
+                'tomato_sauce', 'toast_with_jam', 'toast_with_butter', 'bacon', 'cooked_bacon', 'tomato_sauce_mix', 'vanilla_ice_cream', 'strawberry_ice_cream', 'chocolate_ice_cream', 'banana_split',
                 'cookie_dough', 'sugar_cookie', 'chocolate_chip_cookie_dough', 'chocolate_chip_cookie', 'cookie_dough_ice_cream', 'maki_roll', 'futo_maki_roll', 'hardtack', 'hardtack_dough', 'cooked_lasagna', 'cooked_pasta',
                 'cooked_rice_noodles', 'nachos', 'pasta_with_tomato_sauce', 'raw_egg_noodles', 'raw_lasagna', 'raw_rice_noodles', 'tortilla_chips', 'smashed_red_grapes', 'smashed_white_grapes', 'dehydrated_soybeans', 'soybean_paste', 'raw_honey',
-                'spiced_flour', 'flavorful_cooked_rice', 'rice_pilaf', 'carne_asada', 'roasted_pumpkin_seeds', 'caramel_apple')
+                'spiced_flour', 'flavorful_cooked_rice', 'rice_pilaf', 'carne_asada', 'roasted_pumpkin_seeds', 'caramel_apple',
+                'sunflower_seeds', 'roasted_sunflower_seeds', 'roasted_melon_seeds', 'acorns', 'roasted_acorns', 'chestnuts', 'roasted_chestnuts', 'pecans', 'roasted_pecans', 'pine_nuts', 'roasted_pine_nuts', 'trail_mix',
+                'shredded_coconut', 'chestnut_flour', 'chestnut_flatbread_dough', 'chestnut_dough', 'chestnut_flatbread', 'chestnut_bread', 'chestnut_slice', 'chestnut_sandwich', 'chestnut_jam_sandwich',
+                'fruit_bread', 'fruit_bread_dough', 'fruit_bread_slice', 'sandwich', 'pineapple_chunks', 'coconut_milk_pineapple_chunks')
 SIMPLE_SPICES = ('basil_leaves', 'vanilla', 'chopped_cilantro', 'allspice', 'bay_leaves', 'ground_cardamom', 'ground_cumin')
 SIMPLE_BLOCKS: Dict[str, str] = {
     'sealed_bricks': 'minecraft:mineable/pickaxe',
@@ -32,12 +38,12 @@ SIMPLE_BLOCKS: Dict[str, str] = {
     'rustic_bricks': 'minecraft:mineable/pickaxe',
 }
 COLORS = ('white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray', 'light_gray', 'cyan', 'purple', 'blue', 'brown', 'green', 'red', 'black')
-BLOCK_ENTITIES = ('oven_bottom', 'oven_top', 'drying_mat', 'beehive', 'solar_drier', 'mixing_bowl', 'string', 'berry_bush', 'large_planter', 'bonsai_planter', 'trellis_planter', 'hanging_planter', 'quad_planter', 'climate_station', 'hydroponic_planter', 'vat', 'oven_hopper', 'ashtray', 'stovetop_grill', 'stovetop_pot', 'jarbnet', 'plate', 'keg', 'keg_sub', 'jarring_station', 'barrel_press', 'stomping_barrel', 'skep', 'centrifuge')
-EXTRA_FLUIDS = ('yeast_starter', 'coconut_milk', 'yak_milk', 'goat_milk', 'curdled_yak_milk', 'curdled_goat_milk', 'pina_colada', 'cream', 'chocolate', 'sugar_water', 'mead', 'soybean_oil', 'whey', 'caramel')
+BLOCK_ENTITIES = ('tick_counter', 'ticking_plant', 'oven_bottom', 'oven_top', 'oven_hopper', 'drying_mat', 'solar_drier', 'beehive', 'centrifuge', 'skep', 'compost_tumbler', 'string', 'mixing_bowl', 'berry_bush', 'food_shelf', 'hanger', 'jarbnet', 'keg', 'keg_sub', 'wine_shelf', 'stomping_barrel', 'barrel_press', 'vat', 'ashtray', 'stovetop_grill', 'stovetop_pot', 'jarring_station', 'plate', 'grape_plant', 'herb_crop', 'climate_station')
+EXTRA_FLUIDS = ('yeast_starter', 'coconut_milk', 'coconut_water', 'yak_milk', 'goat_milk', 'curdled_yak_milk', 'curdled_goat_milk', 'pina_colada', 'cream', 'chocolate', 'sugar_water', 'mead', 'soybean_oil', 'whey', 'caramel')
 WINES = ('red', 'white', 'rose', 'sparkling', 'dessert')
 JARS = ('honey', 'compost', 'rotten_compost', 'guano')
 CHEESE_WHEELS = ('rajya_metok', 'cheddar', 'gouda', 'feta', 'chevre', 'shosha', 'blue')
-FL_FRUITS = ('fig', 'pineapple', 'red_grapes', 'white_grapes')
+FL_FRUITS = ('fig', 'pineapple', 'red_grapes', 'white_grapes', 'nightshade_berry')
 DEFAULT_FORGE_ORE_TAGS: Tuple[str, ...] = ('coal', 'diamond', 'emerald', 'gold', 'iron', 'lapis', 'netherite_scrap', 'quartz', 'redstone')
 STILL_BUSHES = {
     'nightshade': (200, 400, 7, 24),
@@ -141,7 +147,6 @@ CLEANING_PAIRS: Dict[str, str] = {
     'exposed_copper': 'copper',
     'weathered_treated_wood': 'treated_wood'
 }
-PLANTERS = ('hanging', 'bonsai', 'quad', 'large', 'trellis', 'hydroponic')
 
 CARVINGS = {
     'none': ['XXXXX', 'XXXXX', 'XXXXX', 'X   X', 'XXXXX'],
@@ -172,9 +177,6 @@ FRUITS: Dict[str, Fruit] = {
 
 DISABLED_TFC_RECIPES = ('barrel/curdling', 'barrel/cheese', 'barrel/milk_vinegar', 'crafting/pumpkin_pie')
 
-GENETIC_DISEASES = ['None', 'Malformed Rectum', 'Malphigian Tubule Iridescence', 'Rectal Stones', 'Poor Osmoregulation', 'Nosemosis', 'Broken Wings']
-PARASITIC_INFECTIONS = ['None', 'Chalkbrood', 'Stonebrood', 'Foulbrood', 'Wax Moths', 'Hive Beetles', 'Varroa']
-
 DEFAULT_LANG = {
     'firmalife.creative_tab.firmalife': 'Firmalife Items',
     'effect.firmalife.swarm': 'Swarm',
@@ -183,6 +185,7 @@ DEFAULT_LANG = {
     'firmalife.tooltip.food_trait.aged': 'Aged',
     'firmalife.tooltip.food_trait.vintage': 'Vintage',
     'firmalife.tooltip.food_trait.fresh': 'Fresh',
+    'firmalife.tooltip.food_trait.cellar': 'In a Cellar',
     'firmalife.tooltip.food_trait.oven_baked': 'Oven Baked',
     'firmalife.tooltip.food_trait.hung': 'Hung in a Cellar',
     'firmalife.tooltip.food_trait.hung_2': 'Hung in a Cellar II',
@@ -209,16 +212,9 @@ DEFAULT_LANG = {
     'firmalife.greenhouse.invalid_block': '§4Not Growing',
     'firmalife.greenhouse.valid_generic': '§aIn a valid greenhouse',
     'firmalife.greenhouse.invalid_generic': '§cInvalid greenhouse',
-    'firmalife.greenhouse.valid_sprinkler': '§aSprinkling',
-    'firmalife.greenhouse.invalid_sprinkler': '§cNot sprinkling',
     'firmalife.greenhouse.no_sky': 'There is not enough sky light to grow',
     'firmalife.greenhouse.climate_invalid': 'This block is not in a valid greenhouse. Try clicking your climate station.',
-    'firmalife.greenhouse.air_needed': 'Planters need a block of air to grow into.',
-    'firmalife.greenhouse.dehydrated': 'This planter needs to be watered with a Watering Can',
-    'firmalife.greenhouse.wrong_tier': 'To grow this crop, upgrade to a better greenhouse',
-    'firmalife.greenhouse.wrong_type': 'This crop does not grow in this planter. It grows in a ',
     'firmalife.greenhouse.found': 'Found a %s greenhouse of %s blocks',
-    'firmalife.greenhouse.needs_pipe': 'Needs to be attached to a greenhouse pipe with flowing water.',
     'firmalife.greenhouse.expects': 'Expects %s greenhouse',
     'firmalife.cellar.expects': 'Expects cellar',
     'firmalife.climate_station.active': 'Providing climate control',
@@ -226,8 +222,6 @@ DEFAULT_LANG = {
     'firmalife.climate_station.structure_greenhouse': '%s Greenhouse: %s blocks',
     'firmalife.climate_station.structure_cellar': 'Cellar: %s blocks',
     'firmalife.climate_station.click_me': 'Right click to update.',
-    'firmalife.planter.growth_water': 'Growth: %s, Water: %s',
-    'firmalife.planter.yield': 'Yield: %s',
     'firmalife.tumbler.almost_ready': 'Compost almost ready!',
     'firmalife.tumbler.rotten': 'Rotten!',
     'firmalife.tumbler.ready': 'Ready',
@@ -270,16 +264,10 @@ DEFAULT_LANG = {
     'firmalife.bee.ability.crop_affinity': 'Crop Affinity %s',
     'firmalife.bee.ability.nature_restoration': 'Nature Restoration %s',
     'firmalife.bee.ability.calmness': 'Calmness %s',
-    'firmalife.bee.ability.infection_resistance': 'Infection Resistance %s',
-    'firmalife.bee.genetic_disease': 'Genetic Disease: %s',
-    'firmalife.bee.parasitic_infection': 'Parasitic Infection: %s',
-    **{'firmalife.bee.disease%s' % i: d for i, d in enumerate(GENETIC_DISEASES)},
-    **{'firmalife.bee.infection%s' % i: d for i, d in enumerate(PARASITIC_INFECTIONS)},
     'firmalife.beehive.honey': 'Honey: %s Frames',
     'firmalife.beehive.honey_1': 'Honey: %s Frame',
     'firmalife.beehive.bee_cold': 'Hibernating. %s C < %s C',
     'firmalife.beehive.bee_warm': 'Warm enough to produce. %s C > %s C',
-    'firmalife.beehive.starving': 'The colony is starving! It will die if not provided honey to survive.',
     'firmalife.beehive.has_queen': 'Has Queen.',
     'firmalife.beehive.no_queen': 'Empty',
     'firmalife.beehive.flowers': 'Flowers: %s',
@@ -371,7 +359,6 @@ DEFAULT_LANG = {
     'config.jade.plugin_firmalife.tumbler': 'Tumbler',
     'config.jade.plugin_firmalife.climate_station': 'Climate Station',
     'config.jade.plugin_firmalife.jarbnet': 'Jarbnet',
-    'config.jade.plugin_firmalife.pumping_station': 'Pumping Station',
     'config.jade.plugin_firmalife.barrel_press': 'Barrel Press',
     'config.jade.plugin_firmalife.pot': 'Stovetop Pot',
     'config.jade.plugin_firmalife.keg': 'Keg',
@@ -383,6 +370,9 @@ DEFAULT_LANG = {
     'death.attack.firmalife.swarm.player': '%1$s was stung to death by a swarm of bees while trying to escape %2$s.',
     'subtitles.item.firmalife.hollow_shell.blow': 'Shell whistles',
 
+    'item.firmalife.mallet.not_ripe': "Looks like it's not the right season yet.",
+    'item.firmalife.mallet.fail.slip': 'Oops, I slipped. I think I can try again.',
+    'item.firmalife.mallet.fail.notvalid': "This block doesn't seem to grow any edible nuts.",
     'item.firmalife.hollow_shell.filled': '%s Hollow Shell',
     'item.firmalife.wine_glass.filled': 'Glass of %s',
     'firmalife.screen.pumpkin_knapping': 'Pumpkin Knapping',
@@ -396,8 +386,6 @@ DEFAULT_LANG = {
     'tfc.jei.bowl_pot': 'Bowl Pot',
     'tfc.jei.centrifuge': 'Centrifuge',
     'tfc.jei.press': 'Pressing',
-    'tfc.jei.stinky_soup': 'Stinky Soup',
-
     'emi.category.firmalife.drying': 'Drying',
     'emi.category.firmalife.smoking': 'Smoking',
     'emi.category.firmalife.stomping': 'Stomping',

@@ -1,6 +1,7 @@
 package com.eerussianguy.firmalife.providers;
 
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Supplier;
 import com.eerussianguy.firmalife.common.FLTags;
 import com.eerussianguy.firmalife.common.items.FLItems;
 import net.minecraft.core.HolderLookup;
@@ -34,6 +35,8 @@ public class BuiltinItemSizes extends DataManagerProvider<ItemSizeDefinition>
         add("wine", FLTags.Items.FILLED_WINE_BOTTLES, Size.VERY_LARGE, Weight.VERY_HEAVY);
         add("empty_wine", FLTags.Items.EMPTY_WINE_BOTTLES, Size.NORMAL, Weight.MEDIUM);
         add("empty_jar", FLItems.EMPTY_JAR_WITH_STAINLESS_STEEL_LID, Size.TINY, Weight.MEDIUM);
+        add("mallet_heads", Ingredient.of(FLItems.MALLET_HEADS.values().stream().map(Supplier::get).map(ItemLike.class::cast).toArray(ItemLike[]::new)), Size.NORMAL, Weight.MEDIUM);
+        add("mallets", Ingredient.of(FLItems.MALLETS.values().stream().map(Supplier::get).map(ItemLike.class::cast).toArray(ItemLike[]::new)), Size.LARGE, Weight.HEAVY);
     }
 
     private void add(String name, TagKey<Item> item, Size size, Weight weight)

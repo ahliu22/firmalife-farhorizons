@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Given a greater need for fertilization in Firmalife, there are more options for getting $(l:mechanics/fertilizers)fertilizers$()."
+      "text": "Given a greater need for fertilization in Firmalife, there are more options for getting $(l:food/fertilizers)fertilizers$()."
     },
     {
       "type": "patchouli:text",

@@ -22,9 +22,6 @@
           "type": "tfc:not_rotten"
         }
       ]
-    },
-    {
-      "tag": "firmalife:pie_pans"
     }
   ],
   "primary_ingredient": {
@@ -58,9 +55,6 @@
             "water_modifier": 0.8
           }
         ]
-      },
-      {
-        "type": "firmalife:add_pie_pan"
       }
     ],
     "stack": {

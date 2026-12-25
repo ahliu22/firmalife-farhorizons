@@ -22,7 +22,7 @@ public class BuiltinGreenhouseTypes extends DataManagerProvider<GreenhouseType>
     {
         add("treated_wood", new GreenhouseType(BlockIngredient.of(FLTags.Blocks.ALL_TREATED_WOOD_GREENHOUSE), 5, Component.translatable("greenhouse.firmalife.treated_wood")));
         add("copper", new GreenhouseType(BlockIngredient.of(FLTags.Blocks.ALL_COPPER_GREENHOUSE), 10, Component.translatable("greenhouse.firmalife.copper")));
-        add("iron", new GreenhouseType(BlockIngredient.of(FLTags.Blocks.ALL_IRON_GREENHOUSE), 15, Component.translatable("greenhouse.firmalife.iron")));
-        add("stainless_steel", new GreenhouseType(BlockIngredient.of(FLTags.Blocks.STAINLESS_STEEL_GREENHOUSE), 20, Component.translatable("greenhouse.firmalife.stainless_steel")));
+        add("iron", new GreenhouseType(BlockIngredient.of(FLTags.Blocks.ALL_IRON_GREENHOUSE), 20, Component.translatable("greenhouse.firmalife.iron")));
+        add("stainless_steel", new GreenhouseType(BlockIngredient.of(FLTags.Blocks.STAINLESS_STEEL_GREENHOUSE), 35, Component.translatable("greenhouse.firmalife.stainless_steel")));
     }
 }

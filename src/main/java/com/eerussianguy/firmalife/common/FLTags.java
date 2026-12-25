@@ -18,7 +18,6 @@ public class FLTags
     {
         public static final TagKey<Block> OVEN_BLOCKS = create("oven_blocks");
         public static final TagKey<Block> OVEN_INSULATION = create("oven_insulation");
-        public static final TagKey<Block> PLANTERS = create("planters");
         public static final TagKey<Block> CHIMNEYS = create("chimneys");
         public static final TagKey<Block> GREENHOUSE = create("greenhouse");
         public static final TagKey<Block> GREENHOUSE_FULL_WALLS = create("greenhouse_full_walls");
@@ -35,7 +34,6 @@ public class FLTags
         public static final TagKey<Block> BEE_RESTORATION_PLANTS = create("bee_restoration_plants");
         public static final TagKey<Block> BEE_RESTORATION_WATER_PLANTS = create("bee_restoration_water_plants");
         public static final TagKey<Block> BUZZING_LEAVES = create("buzzing_leaves");
-        public static final TagKey<Block> PIPE_REPLACEABLE = create("pipe_replaceable");
         public static final TagKey<Block> GRAPE_STRINGS = create("grape_strings");
         public static final TagKey<Block> GRAPE_TRELLIS_POSTS_PLANT = create("grape_trellis_posts_plant");
         public static final TagKey<Block> FOOD_SHELVES = create("food_shelves");
@@ -69,7 +67,6 @@ public class FLTags
         public static final TagKey<Item> SMOKING_FUEL = create("smoking_fuel");
         public static final TagKey<Item> OVEN_FUEL = create("oven_fuel");
         public static final TagKey<Item> PUMPKIN_KNAPPING = create("pumpkin_knapping");
-        public static final TagKey<Item> PIE_PANS = create("pie_pans");
         public static final TagKey<Item> CAN_BE_HUNG = create("can_be_hung");
         public static final TagKey<Item> USABLE_IN_STOVETOP_SOUP = create("usable_in_stovetop_soup");
         public static final TagKey<Item> BEEKEEPER_ARMOR = create("beekeeper_armor");
@@ -86,10 +83,11 @@ public class FLTags
         public static final TagKey<Item> AGED_CHEESES = create("foods/aged_cheeses");
         public static final TagKey<Item> RAW_EGGS = create("foods/raw_eggs");
         public static final TagKey<Item> FEEDS_YEAST = create("feeds_yeast");
-        public static final TagKey<Item> WASHABLE_FOODS = create("foods/washable");
         public static final TagKey<Item> CHOCOLATE = create("foods/chocolate");
         public static final TagKey<Item> EGG_NOODLE_FLOUR = create("foods/egg_noodle_flour");
         public static final TagKey<Item> BREAD_SLICES = create("foods/bread_slices");
+        public static final TagKey<Item> SANDWICH_BREADS = create("foods/sandwich_breads");
+        public static final TagKey<Item> FERMENTED_DOUGHS = create("foods/fermented_doughs");
         public static final TagKey<Item> PIZZA_INGREDIENTS = create("foods/pizza_ingredients");
         public static final TagKey<Item> FLATBREADS = create("foods/flatbreads");
         public static final TagKey<Item> CHOCOLATE_BLENDS = create("foods/chocolate_blends");
@@ -105,6 +103,8 @@ public class FLTags
         public static final TagKey<Item> FILLED_WINE_BOTTLES = create("foods/filled_wine_bottles");
         public static final TagKey<Item> HERBS = create("herbs");
         public static final TagKey<Item> COOKED_POULTRY = create("foods/cooked_poultry");
+        public static final TagKey<Item> NUTS = create("foods/nuts");
+        public static final TagKey<Item> ROASTED_NUTS = create("foods/roasted_nuts");
 
         private static TagKey<Item> create(String id)
         {

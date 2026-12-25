@@ -5,6 +5,7 @@ bin
 .metadata
 .classpath
 .project
+.eclipse
 
 # idea
 out
@@ -34,3 +35,6 @@ forge*changelog.txt
 
 # Minecraft datagen
 src/generated/resources/.cache
+
+# local python tooling
+.tools

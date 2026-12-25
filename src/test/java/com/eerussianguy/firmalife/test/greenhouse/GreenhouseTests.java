@@ -51,7 +51,7 @@ public class GreenhouseTests implements TestSetup
     {
         final int maxTier = GreenhouseType.MANAGER.getValues()
             .stream()
-            .mapToInt(GreenhouseType::tier)
+            .mapToInt(GreenhouseType::temperatureBoost)
             .max()
             .orElseThrow();
 

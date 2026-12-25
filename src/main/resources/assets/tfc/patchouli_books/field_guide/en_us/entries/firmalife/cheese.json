@@ -6,11 +6,11 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Making $(thing)cheese$() in Firmalife is a little more involved than in vanilla TFC. There are two new kinds of milk: $(thing)Yak Milk$(), and $(thing)Goat Milk$(). These are obtained from milking the $(l:mechanics/animal_husbandry#yak)Yak$() and $(l:mechanics/animal_husbandry#goat)Goat$(), respectively. Milking the $(l:mechanics/animal_husbandry#cow)Cow$() still produces the old kind of milk."
+      "text": "Making $(thing)cheese$() in Firmalife is a little more involved than in vanilla TFC. There are two new kinds of milk: $(thing)Yak Milk$(), and $(thing)Goat Milk$(). These are obtained from milking the $(l:food/animal_husbandry#yak)Yak$() and $(l:food/animal_husbandry#goat)Goat$(), respectively. Milking the $(l:food/animal_husbandry#cow)Cow$() still produces the old kind of milk."
     },
     {
       "type": "patchouli:text",
-      "text": "Like usual, milk must be $(thing)curdled$() first. To curdle milk, you need $(thing)Rennet$(). Rennet comes from the stomach of $(thing)Ruminant$() animals. This includes $(l:mechanics/animal_husbandry#yak)Yaks$(), $(l:mechanics/animal_husbandry#cow)Cows$(), $(l:mechanics/animal_husbandry#sheep)Sheep$(), $(l:mechanics/animal_husbandry#goat)Goats$(), and $(l:mechanics/animal_husbandry#musk_ox)Musk Oxen$(). To curdle milk, seal it in a $(l:mechanics/barrels)Barrel$() with Rennet for 4 hours."
+      "text": "Like usual, milk must be $(thing)curdled$() first. To curdle milk, you need $(thing)Rennet$(). Rennet comes from the stomach of $(thing)Ruminant$() animals. This includes $(l:food/animal_husbandry#yak)Yaks$(), $(l:food/animal_husbandry#cow)Cows$(), $(l:food/animal_husbandry#sheep)Sheep$(), $(l:food/animal_husbandry#goat)Goats$(), and $(l:food/animal_husbandry#musk_ox)Musk Oxen$(). To curdle milk, seal it in a $(l:crafting/barrels)Barrel$() with Rennet for 4 hours."
     },
     {
       "type": "patchouli:crafting",

@@ -22,11 +22,12 @@ public class FLRecipeSerializers
     public static final Id<StompingRecipe> STOMPING = register("stomping", StompingRecipe.CODEC, StompingRecipe.STREAM_CODEC);
     public static final Id<MixingBowlRecipe> MIXING_BOWL = register("mixing_bowl", MixingBowlRecipe.CODEC, MixingBowlRecipe.STREAM_CODEC);
     public static final Id<OvenRecipe> OVEN = register("oven", OvenRecipe.CODEC, OvenRecipe.STREAM_CODEC);
-    public static final Id<StinkySoupRecipe> STINKY_SOUP = register("stinky_soup", StinkySoupRecipe.CODEC, StinkySoupRecipe.STREAM_CODEC);
     public static final Id<BowlPotRecipe> BOWL_POT = register("bowl_pot", BowlPotRecipe.CODEC, BowlPotRecipe.STREAM_CODEC);
+    public static final Id<ItemOnlyBarrelRecipe> ITEM_ONLY_BARREL = register("item_only_barrel", ItemOnlyBarrelRecipe.CODEC, ItemOnlyBarrelRecipe.STREAM_CODEC);
     public static final Id<VatRecipe> VAT = register("vat", VatRecipe.CODEC, VatRecipe.STREAM_CODEC);
     public static final Id<PressRecipe> PRESS = register("press", PressRecipe.P_CODEC, PressRecipe.P_STREAM_CODEC);
     public static final Id<CentrifugeRecipe> CENTRIFUGE = register("centrifuge", CentrifugeRecipe.CODEC, CentrifugeRecipe.STREAM_CODEC);
+    public static final Id<FallbackSandwichRecipe> FALLBACK_SANDWICH = register("fallback_sandwich", FallbackSandwichRecipe.CODEC, FallbackSandwichRecipe.STREAM_CODEC);
 
     private static <R extends Recipe<?>> Id<R> register(String name, MapCodec<R> codec, StreamCodec<RegistryFriendlyByteBuf, R> stream)
     {

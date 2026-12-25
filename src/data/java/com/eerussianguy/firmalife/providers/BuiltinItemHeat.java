@@ -38,6 +38,7 @@ public class BuiltinItemHeat extends DataManagerProvider<HeatDefinition> impleme
     public static final float FLUID_HEAT_CAPACITY = 0.003f;
 
     public final List<MeltingRecipe> meltingRecipes = new ArrayList<>();
+    public final List<TfcMeltingRecipe> tfcMeltingRecipes = new ArrayList<>();
     private final CompletableFuture<?> before;
 
     public BuiltinItemHeat(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup, CompletableFuture<?> before)
@@ -55,24 +56,37 @@ public class BuiltinItemHeat extends DataManagerProvider<HeatDefinition> impleme
     @Override
     protected void addData(HolderLookup.Provider provider)
     {
-        FLHelpers.fakeDataManager(FluidHeat.MANAGER, Map.of(
-            Metal.COPPER.getSerializedName(), new FluidHeat(TFCFluids.METALS.get(Metal.COPPER).getSource(), 0.35f, 1080)
+        FLHelpers.fakeDataManager(FluidHeat.MANAGER, Map.ofEntries(
+            Map.entry(Metal.COPPER.getSerializedName(), tfcFluidHeat(Metal.COPPER, 1080)),
+            Map.entry(Metal.BRONZE.getSerializedName(), tfcFluidHeat(Metal.BRONZE, 950)),
+            Map.entry(Metal.BISMUTH_BRONZE.getSerializedName(), tfcFluidHeat(Metal.BISMUTH_BRONZE, 985)),
+            Map.entry(Metal.BLACK_BRONZE.getSerializedName(), tfcFluidHeat(Metal.BLACK_BRONZE, 1070)),
+            Map.entry(Metal.WROUGHT_IRON.getSerializedName(), tfcFluidHeat(Metal.WROUGHT_IRON, 1535)),
+            Map.entry(Metal.CAST_IRON.getSerializedName(), tfcFluidHeat(Metal.CAST_IRON, 1535)),
+            Map.entry(Metal.STEEL.getSerializedName(), tfcFluidHeat(Metal.STEEL, 1540)),
+            Map.entry(Metal.BLACK_STEEL.getSerializedName(), tfcFluidHeat(Metal.BLACK_STEEL, 1485)),
+            Map.entry(Metal.BLUE_STEEL.getSerializedName(), tfcFluidHeat(Metal.BLUE_STEEL, 1540)),
+            Map.entry(Metal.RED_STEEL.getSerializedName(), tfcFluidHeat(Metal.RED_STEEL, 1540))
         ));
         
-        add("copper_pipe", Ingredient.of(FLBlocks.COPPER_PIPE), Metal.COPPER, 12);
-        add("oxidized_copper_pipe", Ingredient.of(FLBlocks.OXIDIZED_COPPER_PIPE), Metal.COPPER, 12);
+        add(FLItems.UNFIRED_MALLET_MOLD, 1.5f);
+        FLItems.MALLET_HEADS.forEach((metal, head) -> {
+            addAndMeltTFC(head, metal, 100, false);
+            addAndMeltTFC(FLItems.MALLETS.get(metal), metal, 100, true);
+        });
         addAndMelt(FLItems.STAINLESS_STEEL_JAR_LID, FLMetal.STAINLESS_STEEL, 6);
         addAndMelt(FLBlocks.SMALL_CHROMITE, FLMetal.CHROMIUM, 10);
         addAndMelt(FLItems.CHROMIUM_ORES.get(Ore.Grade.POOR), FLMetal.CHROMIUM, 15);
         addAndMelt(FLItems.CHROMIUM_ORES.get(Ore.Grade.NORMAL), FLMetal.CHROMIUM, 25);
         addAndMelt(FLItems.CHROMIUM_ORES.get(Ore.Grade.RICH), FLMetal.CHROMIUM, 35);
 
-        for (var food : List.of(FLFood.BACON, FLFood.MASA, FLFood.WHEAT_SLICE, FLFood.MAIZE_SLICE, FLFood.BARLEY_SLICE, FLFood.OAT_SLICE, FLFood.RICE_SLICE, FLFood.RYE_SLICE, FLFood.RAW_LASAGNA, FLFood.COOKIE_DOUGH, FLFood.CHOCOLATE_CHIP_COOKIE_DOUGH, FLFood.HARDTACK_DOUGH, FLFood.CORN_TORTILLA, FLFood.COCOA_BEANS))
+        for (var food : List.of(FLFood.BACON, FLFood.MASA, FLFood.WHEAT_SLICE, FLFood.MAIZE_SLICE, FLFood.BARLEY_SLICE, FLFood.OAT_SLICE, FLFood.RICE_SLICE, FLFood.RYE_SLICE, FLFood.RAW_LASAGNA, FLFood.COOKIE_DOUGH, FLFood.CHOCOLATE_CHIP_COOKIE_DOUGH, FLFood.HARDTACK_DOUGH, FLFood.CORN_TORTILLA, FLFood.COCOA_BEANS, FLFood.SUNFLOWER_SEEDS, FLFood.FRUIT_BREAD_DOUGH, FLFood.CHESTNUT_SLICE, FLFood.ACORNS, FLFood.CHESTNUTS, FLFood.PECANS, FLFood.PINE_NUTS))
         {
             add(itemOf(food), 1);
         }
 
         add(TFCItems.CROP_SEEDS.get(Crop.PUMPKIN), 1);
+        add(TFCItems.CROP_SEEDS.get(Crop.MELON), 1);
         add(FLItems.RAW_PIZZA, 1);
         add(FLItems.RAW_PUMPKIN_PIE, 1);
         add(FLItems.FILLED_PIE, 1);
@@ -124,6 +138,17 @@ public class BuiltinItemHeat extends DataManagerProvider<HeatDefinition> impleme
         add(nameOf(item), Ingredient.of(item), metal, units);
     }
 
+    private static FluidHeat tfcFluidHeat(Metal metal, float meltTemperature)
+    {
+        return new FluidHeat(TFCFluids.METALS.get(metal).getSource(), meltTemperature, FLUID_HEAT_CAPACITY / 0.35f);
+    }
+
+    private void addAndMeltTFC(ItemLike item, Metal metal, int units, boolean useDurability)
+    {
+        tfcMeltingRecipes.add(new TfcMeltingRecipe(item, metal, units, useDurability));
+        add(nameOf(item), Ingredient.of(item), metal, units);
+    }
+
     private void add(ItemLike item, float heatCapacity)
     {
         add(Ingredient.of(item), heatCapacity);
@@ -154,14 +179,14 @@ public class BuiltinItemHeat extends DataManagerProvider<HeatDefinition> impleme
         add(metal.getSerializedName() + "/" + typeName.toLowerCase(Locale.ROOT), ingredient, metal, units);
     }
 
-    private void add(String name, Ingredient ingredient, Metal metal, int units)
-    {
-        add(name, Helpers.identifier(metal.getSerializedName()), ingredient, units);
-    }
-
     private void add(String name, Ingredient ingredient, FLMetal metal, int units)
     {
         add(name, FLHelpers.identifier(metal.getSerializedName()), ingredient, units);
+    }
+
+    private void add(String name, Ingredient ingredient, Metal metal, int units)
+    {
+        add(name, Helpers.identifier(metal.getSerializedName()), ingredient, units);
     }
 
     private void add(String name, ResourceLocation metalSerializedName, Ingredient ingredient, int units)
@@ -180,4 +205,5 @@ public class BuiltinItemHeat extends DataManagerProvider<HeatDefinition> impleme
     }
 
     record MeltingRecipe(ItemLike item, FLMetal metal, int units) {}
+    record TfcMeltingRecipe(ItemLike item, Metal metal, int units, boolean useDurability) {}
 }

@@ -1,10 +1,12 @@
 package com.eerussianguy.firmalife.common.blockentities;
 
 import java.util.Set;
+import java.util.function.Consumer;
 import com.eerussianguy.firmalife.FirmaLife;
 import com.eerussianguy.firmalife.client.model.InventoryBlockModel;
+import com.eerussianguy.firmalife.common.cellar.CellarStorage;
+import com.eerussianguy.firmalife.common.cellar.CellarStorageHelper;
 import com.eerussianguy.firmalife.common.items.FLFoodTraits;
-import com.eerussianguy.firmalife.config.FLConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -26,12 +28,9 @@ import net.dries007.tfc.common.blockentities.InventoryBlockEntity;
 import net.dries007.tfc.common.component.food.FoodCapability;
 import net.dries007.tfc.common.component.food.FoodTrait;
 import net.dries007.tfc.util.Helpers;
-import net.dries007.tfc.util.climate.Climate;
 
-public class FoodShelfBlockEntity extends InventoryBlockEntity<ItemStackHandler> implements ClimateReceiver
+public class FoodShelfBlockEntity extends InventoryBlockEntity<ItemStackHandler> implements ClimateReceiver, CellarStorage
 {
-    private static final Set<DeferredHolder<FoodTrait, FoodTrait>> POSSIBLE = Set.of(FLFoodTraits.SHELVED, FLFoodTraits.SHELVED_2, FLFoodTraits.SHELVED_3);
-
     private boolean climateValid = false;
 
     public FoodShelfBlockEntity(BlockPos pos, BlockState state)
@@ -48,6 +47,7 @@ public class FoodShelfBlockEntity extends InventoryBlockEntity<ItemStackHandler>
     public void setAndUpdateSlots(int slot)
     {
         super.setAndUpdateSlots(slot);
+        updatePreservation(climateValid);
         requestModelDataUpdate();
         markForSync();
     }
@@ -63,20 +63,41 @@ public class FoodShelfBlockEntity extends InventoryBlockEntity<ItemStackHandler>
     @Override
     public void loadAdditional(CompoundTag nbt, HolderLookup.Provider access)
     {
+        climateValid = nbt.getBoolean(CellarStorageHelper.VALID_TAG);
         super.loadAdditional(nbt, access);
-        climateValid = nbt.getBoolean("climateValid");
     }
 
     @Override
     public void saveAdditional(CompoundTag nbt, HolderLookup.Provider access)
     {
         super.saveAdditional(nbt, access);
-        nbt.putBoolean("climateValid", climateValid);
+        nbt.putBoolean(CellarStorageHelper.VALID_TAG, climateValid);
     }
 
     public boolean isClimateValid()
     {
         return climateValid;
+    }
+
+    @Override
+    public boolean isCellarValid()
+    {
+        return climateValid;
+    }
+
+    @Override
+    public void setCellarValid(boolean valid)
+    {
+        climateValid = valid;
+        updatePreservation(valid);
+        requestModelDataUpdate();
+        markForSync();
+    }
+
+    @Override
+    public void forEachCellarStack(Consumer<ItemStack> consumer)
+    {
+        consumer.accept(inventory.getStackInSlot(0));
     }
 
     @Override
@@ -98,33 +119,19 @@ public class FoodShelfBlockEntity extends InventoryBlockEntity<ItemStackHandler>
         final ItemStack current = inventory.getStackInSlot(slot);
         if (!current.isEmpty())
         {
-            ItemStack currentWithoutTrait = current.copy();
-            FoodCapability.removeTrait(currentWithoutTrait, getFoodTrait());
-            return FoodCapability.areStacksStackableExceptCreationDate(stack, currentWithoutTrait);
+            return FoodCapability.areStacksStackableExceptCreationDate(normalizeForStorage(stack), normalizeForStorage(current));
         }
         return FoodCapability.get(stack) != null;
     }
 
     public Holder<FoodTrait> getFoodTrait()
     {
-        if (level != null)
-        {
-            final float temp = Climate.getAverageTemperature(level, getBlockPos());
-            if (temp < FLConfig.SERVER.cellarLevel3Temperature.get())
-            {
-                return FLFoodTraits.SHELVED_3;
-            }
-            if (temp < FLConfig.SERVER.cellarLevel2Temperature.get())
-            {
-                return FLFoodTraits.SHELVED_2;
-            }
-        }
         return FLFoodTraits.SHELVED;
     }
 
     public Set<DeferredHolder<FoodTrait, FoodTrait>> getPossibleTraits()
     {
-        return POSSIBLE;
+        return CellarStorageHelper.SHELF_TRAITS;
     }
 
     public ItemInteractionResult use(ItemStack held, Player player)
@@ -133,24 +140,19 @@ public class FoodShelfBlockEntity extends InventoryBlockEntity<ItemStackHandler>
         var res = ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!held.isEmpty() && isItemValid(0, held))
         {
-            if (climateValid)
-            {
-                FoodCapability.applyTrait(held, getFoodTrait());
-            }
-
+            final ItemStack toInsert = normalizeForStorage(held);
             Helpers.playPlaceSound(player, level, player.blockPosition(), Blocks.CAKE.defaultBlockState());
-            ItemStack remainder = Helpers.mergeInsertStack(inventory, 0, held);
+            final ItemStack remainder = Helpers.mergeInsertStack(inventory, 0, toInsert);
             held.setCount(remainder.getCount());
-
-            FoodCapability.removeTrait(held, getFoodTrait());
+            stripTraits(held);
 
             res = ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
         else if (held.isEmpty())
         {
-            ItemStack stack = inventory.extractItem(0, player.isShiftKeyDown() ? Integer.MAX_VALUE : 1, false);
+            final ItemStack stack = inventory.extractItem(0, player.isShiftKeyDown() ? Integer.MAX_VALUE : 1, false);
             if (stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-            FoodCapability.removeTrait(stack, getFoodTrait());
+            stripTraits(stack);
             ItemHandlerHelper.giveItemToPlayer(player, stack);
             res = ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
@@ -161,17 +163,23 @@ public class FoodShelfBlockEntity extends InventoryBlockEntity<ItemStackHandler>
 
     public void updatePreservation(boolean preserved)
     {
+        final ItemStack stack = inventory.getStackInSlot(0);
         if (preserved)
         {
-            FoodCapability.applyTrait(inventory.getStackInSlot(0), getFoodTrait());
+            final Holder<FoodTrait> current = getFoodTrait();
+            for (Holder<FoodTrait> trait : getPossibleTraits())
+            {
+                if (trait != current)
+                {
+                    FoodCapability.removeTrait(stack, trait);
+                }
+            }
+            CellarStorageHelper.applyCellarTrait(stack);
+            FoodCapability.applyTrait(stack, current);
         }
         else
         {
-            final ItemStack stack = inventory.getStackInSlot(0);
-            for (Holder<FoodTrait> trait : getPossibleTraits())
-            {
-                FoodCapability.removeTrait(stack, trait);
-            }
+            stripTraits(stack);
         }
     }
 
@@ -180,10 +188,21 @@ public class FoodShelfBlockEntity extends InventoryBlockEntity<ItemStackHandler>
     {
         if (climate == ClimateType.CELLAR)
         {
-            climateValid = valid;
-            updatePreservation(valid);
+            setCellarValid(valid);
         }
-        markForSync();
+    }
+
+    private ItemStack normalizeForStorage(ItemStack stack)
+    {
+        final ItemStack copy = stack.copy();
+        stripTraits(copy);
+        return copy;
+    }
+
+    private void stripTraits(ItemStack stack)
+    {
+        CellarStorageHelper.removeCellarTrait(stack);
+        CellarStorageHelper.removeShelfTraits(stack);
     }
 
     @Override

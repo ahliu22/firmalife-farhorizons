@@ -1,30 +1,30 @@
 {
   "__comment__": "This file was automatically created by mcresources",
-  "name": "葡萄酒品鉴",
+  "name": "饮用葡萄酒",
   "category": "tfc:firmalife",
   "icon": "firmalife:textures/item/olivine_wine_bottle.png",
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "品味卓越的品酒师能够洞察不同条件下所产葡萄酒的微妙差异。在群峦生活的世界中，这同样可以实现——奥秘始于葡萄生长的田野，成排的葡萄藤深受周边环境与土壤的浸润。"
+      "text": "懂得品酒的人能分辨出不同条件下酿出的葡萄酒的细微差别，Firmalife中也是如此。葡萄酒会记录装瓶地点的柯本气候分类，而生长在蜜蜂附近的葡萄会带有特殊词条。"
     },
     {
       "type": "patchouli:text",
-      "text": "葡萄会孕育出三种与地形相关的特质：根据周边环境不同，可能形成「砾石育成」、「坡地育成」或「泥土育成」。葡萄酒还会记录装瓶所在地的柯本气候分类。若葡萄在蜜蜂附近生长，则会获得「蜜蜂授粉」特质。"
+      "text": "葡萄酒会记录装瓶地区的$(thing)柯本气候分类$()。生长在含有蜂王的蜂箱附近的葡萄会获得$(thing)蜜蜂授粉$()词条。基于地形的词条已不再使用。"
     },
     {
       "type": "patchouli:text",
-      "text": "葡萄酒自装瓶起便开始陈酿，开启瓶塞后陈酿过程即中止。手持小刀对酒瓶使用$(item)$(k:key.use)$()即可开启瓶塞。酒瓶的运作方式类似木桶，可将其内容物倾入酿造桶或其他装置中。"
+      "text": "葡萄酒自装瓶起便开始陈酿，取下软木塞后停止陈酿。手持小刀对酒瓶使用$(item)$(k:key.use)$()即可取下软木塞。此外，酒瓶的用法类似大桶，可以把内容物倒入大桶或其他设备。"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/wood/keg/pine",
-      "text": "$(thing)酿造桶$()是一种2x2x2规格的桶状方块，能够储存大量物品或流体，实乃酿酒工坊的完美配置。"
+      "text": "$(thing)大酒桶$()是一种 2x2x2 的桶状方块，可以储存大量物品或流体，非常适合酿酒。"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/wood/wine_shelf/hickory",
-      "text": "$(thing)酒架$()是酒窖的理想配套装饰，让你能以典雅方式陈列与储存珍酿。"
+      "text": "$(thing)酒架$()是酿酒的好帮手，可以让你以优雅的方式陈列和储存葡萄酒。"
     }
   ],
   "read_by_default": true,

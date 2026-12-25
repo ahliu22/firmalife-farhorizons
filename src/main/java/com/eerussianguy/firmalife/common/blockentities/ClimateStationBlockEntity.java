@@ -3,6 +3,7 @@ package com.eerussianguy.firmalife.common.blockentities;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
+import com.eerussianguy.firmalife.common.util.GreenhouseClimate;
 import com.eerussianguy.firmalife.common.util.GreenhouseType;
 import com.eerussianguy.firmalife.common.util.Mechanics;
 import net.minecraft.core.BlockPos;
@@ -24,6 +25,8 @@ public class ClimateStationBlockEntity extends TFCBlockEntity
     private boolean favoriteIsCellar = false;
     private int size = 0;
     @Nullable private ResourceLocation structureType = null;
+    private int temperatureBoost = 0;
+    private boolean positionsDirty = false;
 
     public ClimateStationBlockEntity(BlockPos pos, BlockState state)
     {
@@ -32,9 +35,27 @@ public class ClimateStationBlockEntity extends TFCBlockEntity
     }
 
     @Override
+    protected void onLoadAdditional()
+    {
+        super.onLoadAdditional();
+        updateGreenhouseClimate();
+    }
+
+    @Override
+    protected void onUnloadAdditional()
+    {
+        super.onUnloadAdditional();
+        if (level != null)
+        {
+            GreenhouseClimate.removePositions(level, positions);
+        }
+    }
+
+    @Override
     public void loadAdditional(CompoundTag nbt, HolderLookup.Provider access)
     {
         super.loadAdditional(nbt, access);
+        final Set<BlockPos> oldPositions = new HashSet<>(positions);
         type = ClimateType.byId(nbt.getInt("climateType"));
         long[] array = nbt.getLongArray("positions");
         positions.clear();
@@ -47,6 +68,22 @@ public class ClimateStationBlockEntity extends TFCBlockEntity
         favoriteIsCellar = nbt.getBoolean("favoriteIsCellar");
         size = nbt.getInt("size");
         structureType = nbt.contains("structureType") ? ResourceLocation.tryParse(nbt.getString("structureType")) : null;
+        temperatureBoost = nbt.getInt("temperatureBoost");
+        if (!nbt.contains("temperatureBoost") && structureType != null && type == ClimateType.GREENHOUSE)
+        {
+            final GreenhouseType greenhouse = GreenhouseType.MANAGER.get(structureType);
+            temperatureBoost = greenhouse == null ? 0 : greenhouse.temperatureBoost();
+        }
+        if (structureType == null || type != ClimateType.GREENHOUSE)
+        {
+            temperatureBoost = 0;
+        }
+        positionsDirty = false;
+        if (level != null)
+        {
+            GreenhouseClimate.removePositions(level, oldPositions);
+            updateGreenhouseClimate();
+        }
     }
 
     @Override
@@ -68,11 +105,16 @@ public class ClimateStationBlockEntity extends TFCBlockEntity
         nbt.putInt("size", size);
         if (structureType != null)
             nbt.putString("structureType", structureType.toString());
+        nbt.putInt("temperatureBoost", temperatureBoost);
     }
 
     public void updateValidity(boolean valid, int tier)
     {
         assert level != null;
+        if (!valid)
+        {
+            GreenhouseClimate.removePositions(level, positions);
+        }
         positions.forEach(pos -> {
             final ClimateReceiver receiver = ClimateReceiver.get(level, pos);
             if (receiver != null)
@@ -86,10 +128,15 @@ public class ClimateStationBlockEntity extends TFCBlockEntity
     public void setStructureInfo(@Nullable GreenhouseType structureType, int size)
     {
         final ResourceLocation id = structureType == null ? null : GreenhouseType.MANAGER.getId(structureType);
-        if (!Objects.equals(this.structureType, id) || this.size != size)
+        final int boost = structureType == null || type != ClimateType.GREENHOUSE ? 0 : structureType.temperatureBoost();
+        final boolean changed = positionsDirty || this.temperatureBoost != boost || !Objects.equals(this.structureType, id) || this.size != size;
+        this.structureType = id;
+        this.size = size;
+        this.temperatureBoost = boost;
+        positionsDirty = false;
+        updateGreenhouseClimate();
+        if (changed)
         {
-            this.structureType = id;
-            this.size = size;
             markForSync();
         }
     }
@@ -108,6 +155,7 @@ public class ClimateStationBlockEntity extends TFCBlockEntity
     public void setPositions(Set<BlockPos> positions, ClimateType type)
     {
         assert level != null;
+        final boolean changed = this.type != type || !this.positions.equals(positions);
         for (BlockPos pos : this.positions)
         {
             if (type != this.type || !positions.contains(pos))
@@ -119,9 +167,30 @@ public class ClimateStationBlockEntity extends TFCBlockEntity
                 }
             }
         }
-        this.positions = positions;
+        if (changed)
+        {
+            GreenhouseClimate.removePositions(level, this.positions);
+            positionsDirty = true;
+        }
         this.type = type;
+        this.positions = positions;
         setChanged();
+    }
+
+    private void updateGreenhouseClimate()
+    {
+        if (level == null)
+        {
+            return;
+        }
+        if (type == ClimateType.GREENHOUSE && temperatureBoost > 0)
+        {
+            GreenhouseClimate.setPositions(level, positions, temperatureBoost);
+        }
+        else
+        {
+            GreenhouseClimate.removePositions(level, positions);
+        }
     }
 
     public boolean setFavorite(ItemStack held)

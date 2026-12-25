@@ -11,7 +11,6 @@ import com.eerussianguy.firmalife.common.items.FLFoodTraits;
 import com.eerussianguy.firmalife.common.items.FLItems;
 import com.eerussianguy.firmalife.common.items.Spice;
 import com.eerussianguy.firmalife.common.recipes.BowlPotRecipe;
-import com.eerussianguy.firmalife.common.recipes.StinkySoupRecipe;
 import com.eerussianguy.firmalife.common.util.ExtraFluid;
 import com.eerussianguy.firmalife.common.util.FLFruit;
 import net.minecraft.world.item.ItemStack;
@@ -169,26 +168,6 @@ public interface PotRecipes extends Recipes
                 Collections.nCopies(n, ItemStackProvider.of(output)),
                 true
             ));
-        }
-
-
-        for (int i = 3; i < 5; i++)
-        {
-            var inputs = Helpers.immutableAdd(
-                Collections.nCopies(i, notRotten(TFCTags.Items.USABLE_IN_SOUP)),
-                notRotten(FLItems.NIGHTSHADE_BERRY)
-            );
-            add("stinky_" + i,
-                new StinkySoupRecipe(
-                    new PotRecipe(
-                        inputs,
-                        SizedFluidIngredient.of(Fluids.WATER, 100),
-                        // 1000, 1150, 1300
-                        550 + 150 * i,
-                        300
-                    )
-                )
-            );
         }
     }
 

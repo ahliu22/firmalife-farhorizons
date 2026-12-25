@@ -1,0 +1,10 @@
+{
+  "decay_modifier": 1.0,
+  "grain": 0.5,
+  "hunger": 4,
+  "ingredient": {
+    "item": "firmalife:food/roasted_pine_nuts"
+  },
+  "saturation": 2.5,
+  "water": 0.5
+}

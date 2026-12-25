@@ -22,10 +22,8 @@ public class FLItemStackModifiers
 {
     public static final DeferredRegister<ItemStackModifierType<?>> TYPES = DeferredRegister.create(ItemStackModifiers.KEY, FirmaLife.MOD_ID);
 
-    public static final Id<AddPiePanModifier> ADD_PIE_PAN = register("add_pie_pan", AddPiePanModifier.INSTANCE);
     public static final Id<CopyDynamicFoodModifier> COPY_DYNAMIC_FOOD =register("copy_dynamic_food", CopyDynamicFoodModifier.INSTANCE);
     public static final Id<CopyBowlModifier> COPY_BOWL = register("copy_bowl", CopyBowlModifier.INSTANCE);
-    public static final Id<EmptyPanModifier> EMPTY_PAN = register("empty_pan", EmptyPanModifier.INSTANCE);
 
     // Copied from TFC
     private static <T extends ItemStackModifier> FLItemStackModifiers.Id<T> register(String name, T singleInstance)

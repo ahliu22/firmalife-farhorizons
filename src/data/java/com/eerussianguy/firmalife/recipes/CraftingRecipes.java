@@ -13,7 +13,6 @@ import com.eerussianguy.firmalife.common.items.FLFood;
 import com.eerussianguy.firmalife.common.items.FLFoodTraits;
 import com.eerussianguy.firmalife.common.items.FLItems;
 import com.eerussianguy.firmalife.common.items.Spice;
-import com.eerussianguy.firmalife.common.recipes.data.AddPiePanModifier;
 import com.eerussianguy.firmalife.common.recipes.data.CopyBowlModifier;
 import com.eerussianguy.firmalife.common.util.ExtraFluid;
 import com.eerussianguy.firmalife.common.util.FLFruit;
@@ -81,17 +80,6 @@ public interface CraftingRecipes extends Recipes
             .pattern("SGS", " M ", "WWW")
             .shaped(FLBlocks.SOLAR_DRIER);
         recipe()
-            .input('S', TFCItems.METAL_ITEMS.get(Metal.STEEL).get(Metal.ItemType.SAW_BLADE))
-            .input('R', stainlessRods)
-            .pattern("SR", " R")
-            .shaped(FLBlocks.SWEEPER);
-        recipe()
-            .input('S', stainlessSheets)
-            .input('R', stainlessRods)
-            .input('B', TFCItems.BRASS_MECHANISMS)
-            .pattern("SB", "RR", "RR")
-            .shaped(FLBlocks.PICKER);
-        recipe()
             .input('X', ItemTags.STONE_BRICKS)
             .input('Y', FLItems.BEESWAX)
             .pattern("XXX", "XYX", "XXX")
@@ -102,41 +90,10 @@ public interface CraftingRecipes extends Recipes
             .pattern("YX", "YX", "YX")
             .shaped(FLBlocks.SEALED_BRICK_DOOR);
         recipe()
-            .input('X', Items.BRICK)
-            .input('Y', TFCItems.COMPOST)
-            .pattern("YY", "XX", "XX")
-            .shaped(FLBlocks.QUAD_PLANTER);
-        recipe()
-            .input('X', Items.BRICK)
-            .input('Y', TFCItems.COMPOST)
-            .pattern("XYX", "XXX")
-            .shaped(FLBlocks.LARGE_PLANTER);
-        recipe()
-            .input('X', Items.BRICK)
-            .input('Y', TFCItems.COMPOST)
-            .pattern("XXX", "XYX")
-            .shaped(FLBlocks.HANGING_PLANTER);
-        recipe()
-            .input('X', Items.BRICK)
-            .input('Y', TFCItems.COMPOST)
-            .pattern("X X", "X X", "XYX")
-            .shaped(FLBlocks.TRELLIS_PLANTER);
-        recipe()
-            .input('X', Items.BRICK)
-            .input('Y', TFCItems.COMPOST)
-            .pattern("X X", "XYX", "XXX")
-            .shaped(FLBlocks.BONSAI_PLANTER);
-        recipe()
             .input('X', TFCTags.Items.LUMBER)
             .input('Y', FLItems.BEESWAX)
             .pattern("XXX", "XYX", "XXX")
             .shaped(new ItemStack(FLItems.TREATED_LUMBER, 8));
-        recipe()
-            .input('Y', TFCItems.COMPOST)
-            .input('X', FLItems.TREATED_LUMBER)
-            .input('Z', wroughtSheets)
-            .pattern("YY", "XX", "Z ")
-            .shaped(new ItemStack(FLBlocks.HYDROPONIC_PLANTER, 2));
         recipe()
             .input('X', stainlessSheets)
             .input('Y', FLItems.BEESWAX)
@@ -160,28 +117,10 @@ public interface CraftingRecipes extends Recipes
             .input(TFCItems.WOOL)
             .shapeless(FLItems.INSULATING_BEEHIVE_FRAME);
         recipe()
-            .input(FLItems.BEEHIVE_FRAME)
-            .input(notRotten(itemOf(FLFood.RAW_HONEY)))
-            .shapeless(FLItems.HONEYED_BEEHIVE_FRAME);
-        recipe()
-            .input(FLItems.BEEHIVE_FRAME)
-            .input(Items.SUGAR)
-            .shapeless(FLItems.SUGARED_BEEHIVE_FRAME);
-        recipe()
             .inputIsPrimary(TFCTags.Items.TOOLS_KNIFE)
             .input(FLItems.FILLED_BEEHIVE_FRAME)
             .damageInputs()
             .shapeless(FLItems.BEESWAX);
-        recipe()
-            .inputIsPrimary(TFCTags.Items.TOOLS_KNIFE)
-            .input(FLItems.HONEYED_BEEHIVE_FRAME)
-            .damageInputs()
-            .shapeless(itemOf(FLFood.RAW_HONEY));
-        recipe()
-            .inputIsPrimary(TFCTags.Items.TOOLS_KNIFE)
-            .input(FLItems.SUGARED_BEEHIVE_FRAME)
-            .damageInputs()
-            .shapeless(Items.SUGAR);
         recipe()
             .inputIsPrimary(TFCTags.Items.TOOLS_KNIFE)
             .input(FLItems.INSULATING_BEEHIVE_FRAME)
@@ -280,13 +219,6 @@ public interface CraftingRecipes extends Recipes
             .pattern("YY", "XX", "XX")
             .shaped(FLBlocks.SEALED_BRICK_TRAPDOOR);
         recipe()
-            .input('S', anyBronzeSheets)
-            .input('R', Tags.Items.DUSTS_REDSTONE)
-            .input('B', TFCItems.BRASS_MECHANISMS)
-            .input('Z', TFCTags.Items.AXLES)
-            .pattern("SRS", "BBB", "ZZZ")
-            .shaped(FLBlocks.PUMPING_STATION);
-        recipe()
             .input('X', FLItems.TREATED_LUMBER)
             .pattern("X", "X", "X")
             .shaped(FLBlocks.GRAPE_TRELLIS_POST);
@@ -312,11 +244,6 @@ public interface CraftingRecipes extends Recipes
             .input(FLItems.BEESWAX)
             .input(Tags.Items.STRINGS)
             .shapeless(new ItemStack(TFCBlocks.CANDLE, 4));
-        recipe()
-            .input(FluidContentIngredient.of(Fluids.WATER, 1000))
-            .input(TFCItems.WOODEN_BUCKET)
-            .input(TFCTags.Items.LUMBER)
-            .shapeless(FLItems.WATERING_CAN);
         recipe()
             .input(Items.CLAY_BALL)
             .input(itemOf(Powder.WOOD_ASH))
@@ -399,13 +326,6 @@ public interface CraftingRecipes extends Recipes
             .input(TFCItems.GLUE)
             .shapeless(FLBlocks.PLATE);
         recipe()
-            .input(FLBlocks.COPPER_PIPE)
-            .input(FLBlocks.COPPER_PIPE)
-            .input(FLBlocks.COPPER_PIPE)
-            .input(FLBlocks.COPPER_PIPE)
-            .input(itemOf(Powder.WOOD_ASH))
-            .shapeless(new ItemStack(FLBlocks.OXIDIZED_COPPER_PIPE, 4));
-        recipe()
             .input(FLItems.STAINLESS_STEEL_JAR_LID)
             .input(TFCItems.EMPTY_JAR)
             .shapeless(FLItems.EMPTY_JAR_WITH_STAINLESS_STEEL_LID);
@@ -433,9 +353,10 @@ public interface CraftingRecipes extends Recipes
             .shapeless(itemOf(FLFood.TORTILLA_CHIPS));
         recipe()
             .inputIsPrimary(TFCTags.Items.TOOLS_KNIFE)
-            .input(notRottenWithTrait(itemOf(FLFruit.PINEAPPLE), FLFoodTraits.DRIED))
+            .input(notRotten(itemOf(FLFruit.PINEAPPLE)))
             .damageInputs()
-            .shapeless(FLItems.PINEAPPLE_FIBER);
+            .extraProduct(FLItems.PINEAPPLE_FIBER)
+            .shapeless(new ItemStack(itemOf(FLFood.PINEAPPLE_CHUNKS), 2));
         recipe()
             .inputIsPrimary(TFCItems.SPINDLE)
             .input(FLItems.PINEAPPLE_FIBER)
@@ -458,13 +379,6 @@ public interface CraftingRecipes extends Recipes
             .shapeless(FLItems.POTTERY_SHERD);
         decorationRecipe(FLBlocks.RUSTIC_BRICKS, FLBlocks.RUSTIC_BRICK_DECOR);
         decorationRecipe(FLBlocks.TILE_BRICKS, FLBlocks.TILE_BRICK_DECOR);
-
-        recipe()
-            .input('L', TFCTags.Items.LUMBER)
-            .input('S', anyBronzeSheets)
-            .input('P', FLBlocks.COPPER_PIPE)
-            .pattern("LSL", "LPL", "LLL")
-            .shaped(FLBlocks.IRRIGATION_TANK);
 
         recipe().useTool(TFCTags.Items.TOOLS_CHISEL, FLBlocks.POLISHED_SEALED_BRICKS, FLBlocks.CHISELED_SEALED_BRICKS);
         recipe().useTool(TFCTags.Items.TOOLS_CHISEL, FLBlocks.SEALED_BRICKS, FLBlocks.POLISHED_SEALED_BRICKS);
@@ -678,9 +592,7 @@ public interface CraftingRecipes extends Recipes
         recipe()
             .inputIsPrimary(notRotten(itemOf(FLFood.PIE_DOUGH)))
             .input(notRotten(TFCTags.Items.PRESERVES))
-            .input(FLTags.Items.PIE_PANS)
             .addOutputModifier(pieMod)
-            .addOutputModifier(AddPiePanModifier.INSTANCE)
             .shapeless(FLItems.FILLED_PIE);
         recipe()
             .input(notRotten(TFCTags.Items.FLOUR))
@@ -688,9 +600,7 @@ public interface CraftingRecipes extends Recipes
             .shapeless(itemOf(FLFood.SPICED_FLOUR));
         recipe()
             .inputIsPrimary(notRotten(itemOf(FLFood.PUMPKIN_PIE_DOUGH)))
-            .input(FLTags.Items.PIE_PANS)
             .addOutputModifier(pumpkinMod)
-            .addOutputModifier(AddPiePanModifier.INSTANCE)
             .shapeless(FLItems.RAW_PUMPKIN_PIE);
         recipe("pizza_with_ingredients_2")
             .inputIsPrimary(notRotten(itemOf(FLFood.PIZZA_DOUGH)))
@@ -932,11 +842,6 @@ public interface CraftingRecipes extends Recipes
             .input('Y', FLItems.REINFORCED_GLASS)
             .pattern("XYX", "XYX", "XYX")
             .shaped(new ItemStack(FLBlocks.GREENHOUSE_BLOCKS.get(type).get(Greenhouse.BlockType.PANEL_WALL), 8));
-        recipe()
-            .input('X', FLBlocks.GREENHOUSE_BLOCKS.get(type).get(Greenhouse.BlockType.WALL))
-            .input('Y', FLBlocks.COPPER_PIPE)
-            .pattern("XY")
-            .shaped(new ItemStack(FLBlocks.GREENHOUSE_BLOCKS.get(type).get(Greenhouse.BlockType.PORT), 8));
     }
 
     private void decorationRecipe(ItemLike input, DecorationBlockHolder deco)

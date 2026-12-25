@@ -66,7 +66,8 @@ public class BuiltinFluidTags extends TagsProvider<Fluid> implements Accessors
             FLFluids.EXTRA_FLUIDS.get(ExtraFluid.MEAD).getSource()
         ).addTag(WINE);
         tag(TFCTags.Fluids.DRINKABLES).add(
-            FLFluids.EXTRA_FLUIDS.get(ExtraFluid.CHOCOLATE).getSource()
+            FLFluids.EXTRA_FLUIDS.get(ExtraFluid.CHOCOLATE).getSource(),
+            FLFluids.EXTRA_FLUIDS.get(ExtraFluid.COCONUT_WATER).getSource()
         ).addTag(MILKS);
         tag(TFCTags.Fluids.INGREDIENTS).add(FLFluids.EXTRA_FLUIDS);
         tag(TFCTags.Fluids.MOLTEN_METALS).add(FLFluids.METALS);

@@ -5,6 +5,8 @@
     "firmalife:food/barley_dough",
     "firmalife:food/rice_dough",
     "firmalife:food/maize_dough",
-    "firmalife:food/oat_dough"
+    "firmalife:food/oat_dough",
+    "firmalife:food/chestnut_flatbread_dough",
+    "firmalife:food/chestnut_dough"
   ]
 }

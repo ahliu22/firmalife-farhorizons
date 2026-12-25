@@ -1,39 +1,39 @@
 {
   "__comment__": "This file was automatically created by mcresources",
-  "name": "浆果丛",
+  "name": "浆果灌木",
   "category": "tfc:firmalife",
   "icon": "firmalife:plant/pineapple_bush",
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "群峦生活模组新增了一些浆果丛。关于野生葡萄藤的信息，请参阅$(l:firmalife/wine)酿酒$()指南。"
+      "text": "Firmalife新增了一些浆果丛。关于野生葡萄的信息，请参阅$(l:firmalife/wine)酿酒$()一章。"
     },
     {
       "type": "patchouli:spotlight",
       "item": "firmalife:food/nightshade_berry",
       "link_recipes": false,
-      "text": "Nightshade is a poisonous berry. When put into soup, it makes poisonous $(thing)Stinky Soup$(). It is found between 200-400mm of rain and temperatures of $(cfg:temperature:7) to $(cfg:temperature:24) in forests. It bears fruit in the month of $(thing)August$(), flowering the month prior.$(br2)Growth Conditions:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(flcfg:climate.nightshade.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(flcfg:climate.nightshade.hydration)%"
+      "text": "龙葵浆果是一种正常的可食用水果，不再具有毒性。它的水果营养值为 1.0，可以直接食用、干燥、制作果酱和果酱罐，也可用于水果面包和什锦果干。它生长在降雨量 200-400mm、温度 $(cfg:temperature:7) 到 $(cfg:temperature:24) 的森林中，于$(thing)八月$()结果，前一个月开花。$(br2)生长条件：$(br)$(bold)温度$()：7-24°C$(br)$(bold)水分$()：50-100%$(br2)温室温度加成对龙葵灌木生效。"
     },
     {
       "type": "patchouli:spotlight",
       "item": "firmalife:food/pineapple",
       "link_recipes": false,
-      "text": "Pineapple bushes are found 250-500mm of rainfall and temperatures of $(cfg:temperature:20) to $(cfg:temperature:32) in forests. They bear fruit in $(thing)September$(), flowering for two months prior.$(br2)Growth Conditions:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(flcfg:climate.pineapple.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(flcfg:climate.pineapple.hydration)% Pineapples can be made into $(thing)Pineapple Leather$()."
+      "text": "菠萝灌木生长在降雨量 250-500mm、温度 $(cfg:temperature:20) 到 $(cfg:temperature:32) 的森林中，于$(thing)九月$()结果，前两个月开花。$(br2)生长条件：$(br)$(bold)$(l:core_mechanics/climate#temperature)温度$()：$(flcfg:climate.pineapple.temperature)$(br)$(bold)$(l:food/hydration)水分$()：$(flcfg:climate.pineapple.hydration)%$(br2)用刀可以把$(thing)菠萝$()切成$(thing)菠萝块$()并获得$(thing)菠萝纤维$()；在大桶中把菠萝块浸泡在 100mB 的$(thing)椰奶$()中可以得到$(thing)椰奶菠萝块$()。菠萝还可以制成$(thing)菠萝皮革$()。"
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "firmalife:crafting/pineapple_fiber",
-      "text": "$(l:tfc:firmalife/drying)晒干$()的菠萝能被制成菠萝纤维。"
+      "recipe": "firmalife:crafting/food/pineapple_chunks",
+      "text": "用刀切新鲜的菠萝，可以得到 2 个菠萝块和 1 个菠萝纤维。菠萝不再需要先干燥。"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/pineapple_yarn",
-      "text": "菠萝线是通过使用$(thing)纺锤$()与菠萝纤维合成得到的。"
+      "text": "菠萝纤维与$(thing)纺锤$()一起合成，可以做成$(thing)菠萝纱$()。"
     },
     {
       "type": "tfc:loom_recipe",
       "recipe": "firmalife:loom/pineapple_leather",
-      "text": "最后，菠萝布能在$(l:tfc:mechanics/weaving)织机$()中被加工。它是普通皮革的植物替代品，可用于装饰、合成或其他用途！"
+      "text": "最后，菠萝纱可以在$(l:tfc:crafting/weaving)织机$()中织成$(thing)菠萝皮革$()。它是普通皮革的植物替代品，可用于打制、合成或其他用途！"
     }
   ],
   "read_by_default": true,

@@ -1,0 +1,10 @@
+{
+  "decay_modifier": 1.0,
+  "fruit": 0.4,
+  "hunger": 2,
+  "ingredient": {
+    "item": "firmalife:food/pineapple_chunks"
+  },
+  "saturation": 0.5,
+  "water": 0.5
+}

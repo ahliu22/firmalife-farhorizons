@@ -1,0 +1,9 @@
+{
+  "decay_modifier": 0.5,
+  "grain": 0.1,
+  "hunger": 4,
+  "ingredient": {
+    "item": "firmalife:food/acorns"
+  },
+  "saturation": 0.5
+}

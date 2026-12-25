@@ -1,0 +1,59 @@
+{
+  "__comment__": "This file was automatically created by mcresources",
+  "name": "棒槌、坚果与椰子",
+  "category": "tfc:firmalife",
+  "icon": "firmalife:copper_mallet",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)棒槌$()是用来把坚果和椰子从树干上敲下来的工具。共有九种金属棒槌：铜、青铜、铋青铜、黑青铜、锻铁、钢、黑钢、蓝钢和红钢。它们的采集产物完全相同，只有耐久度和熔化价值不同。"
+    },
+    {
+      "type": "tfc:knapping_recipe",
+      "text": "用 5 份黏土拍打出一个$(thing)棒槌模具$()，然后在 1399°C 下烧制。铜、青铜、铋青铜和黑青铜棒槌头可以用 100mB 金属在模具中铸造。九种棒槌头也都可以用锭在铁砧上锻造，规则为最后一步必须冲压、收缩不能作为最后一步。",
+      "recipe": "firmalife:knapping/unfired_mallet_mold"
+    },
+    {
+      "type": "tfc:anvil_recipe",
+      "text": "棒槌头和任意树枝或木杆可以合成棒槌。这里以铜棒槌头为例展示铁砧配方；九种金属的合成方式相同。",
+      "recipe": "firmalife:anvil/copper_mallet_head"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "firmalife:crafting/copper_mallet",
+      "text": "棒槌头和一根树枝或木杆可以合成棒槌。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "手持棒槌，右键天然的橡树、栗树、山核桃树、松树或棕榈的原木（或去皮原木）。只有天然原木才能收获：玩家放置的原木和树叶无法收获；若树木方块长不出可食用的坚果，棒槌会给出提示。只有当地半球的 9 月至 11 月才能收获。每次尝试有 30% 的概率成功，消耗 1 点耐久，并有短暂冷却（成功时冷却更长）；失败时会提示手滑了。非收获季节不会消耗耐久，并会提示还没到成熟的季节。",
+      "title": "用棒槌收获"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "天然橡树原木掉落$(thing)橡子$()，栗树原木掉落$(thing)栗子$()，山核桃原木掉落$(thing)山核桃$()，松树原木掉落$(thing)松子$()，棕榈原木掉落$(thing)椰子$()。生坚果比烤坚果更容易腐烂；放入烤炉以 400°C 烤 1000 刻即可烤熟。生坚果和烤坚果都可以作为$(thing)三明治$()、$(thing)沙拉$()和$(thing)汤$()的原料。",
+      "title": "坚果"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "firmalife:crafting/food/trail_mix",
+      "text": "把 2 个烤坚果和 2 个水果（新鲜或干燥的）混合，可以做成 2 个$(thing)什锦果干$()。椰蓉也算作水果。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "一株$(thing)向日葵$()可以合成 3 个$(thing)葵花子$()。葵花子、西瓜子和南瓜子都可以放入烤炉以 400°C 烤 1000 刻。生葵花子以及烤葵花子、烤西瓜子、烤南瓜子都可以作为$(thing)三明治$()、$(thing)沙拉$()和$(thing)汤$()的原料。",
+      "title": "瓜子"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "用棒槌敲天然棕榈原木可以获得$(thing)椰子$()。用$(thing)凿子$()把椰子敲开，再把开口的椰子密封在$(thing)大桶$()中，可以得到 100mB 的$(thing)椰子水$()和一个$(thing)倒空的开口椰子$()。椰子水可以直接饮用。用凿子处理倒空的开口椰子可以得到 1 个$(thing)椰蓉$()；椰蓉算作水果，可用于什锦果干和水果面包。把任意奶和$(thing)椰子水$()以 9:1 的比例在$(thing)大桶$()中混合，可以制成$(thing)椰奶$()；在大桶中把$(thing)菠萝块$()浸泡在 100mB 椰奶中，可以得到$(thing)椰奶菠萝块$()。",
+      "title": "椰子"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "棒槌头和棒槌可以在群峦传说的加热设备中熔化：每个返还 100mB 对应金属。锻铁棒槌和棒槌头会返还铸铁。棒槌会按剩余耐久少返还金属，棒槌头则始终返还完整的 100mB。",
+      "title": "熔化棒槌"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 9
+}

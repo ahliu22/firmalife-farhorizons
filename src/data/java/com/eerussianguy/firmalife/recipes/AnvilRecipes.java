@@ -25,38 +25,6 @@ public interface AnvilRecipes extends Recipes
         metalTiers.put(FLMetal.CHROMIUM, 4);
 
         var stainlessSteelIngots = commonTagOf(Registries.ITEM, "ingots/stainless_steel");
-        var copperSheets = commonTagOf(Registries.ITEM, "sheets/copper");
-        var castIronSheets = commonTagOf(Registries.ITEM, "sheets/cast_iron");
-
-        anvil(
-            castIronSheets,
-            1,
-            List.of(
-                ForgeRule.HIT_LAST,
-                ForgeRule.HIT_SECOND_LAST,
-                ForgeRule.DRAW_THIRD_LAST
-            ),
-            ItemStackProvider.of(FLItems.PIE_PAN, 4)
-        );
-        anvil(
-            copperSheets,
-            1,
-            List.of(
-                ForgeRule.HIT_LAST,
-                ForgeRule.HIT_SECOND_LAST,
-                ForgeRule.PUNCH_THIRD_LAST
-            ),
-            ItemStackProvider.of(FLItems.SPRINKLER)
-        );
-        anvil(
-            copperSheets,
-            1,
-            List.of(
-                ForgeRule.DRAW_LAST,
-                ForgeRule.BEND_NOT_LAST
-            ),
-            ItemStackProvider.of(FLBlocks.COPPER_PIPE, 8)
-        );
         anvil(
             stainlessSteelIngots,
             4,

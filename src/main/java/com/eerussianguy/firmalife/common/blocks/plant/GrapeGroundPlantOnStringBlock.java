@@ -1,6 +1,5 @@
 package com.eerussianguy.firmalife.common.blocks.plant;
 
-import java.util.Arrays;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import com.eerussianguy.firmalife.common.blockentities.GrapePlantBlockEntity;
@@ -108,7 +107,6 @@ public class GrapeGroundPlantOnStringBlock extends GrapeStringBlock implements I
         {
             tooltip.accept(Component.literal("[Debug] Growth: " + grape.getGrowth()));
             tooltip.accept(Component.literal("[Debug] Brain Pos: " + grape.getBrainPos().toShortString()));
-            tooltip.accept(Component.literal("[Debug] Soil data: " + Arrays.toString(grape.debugViewOfSoilData())));
             tooltip.accept(Component.literal("[Debug] Bees: " + grape.debugHasBees()));
         }
     }

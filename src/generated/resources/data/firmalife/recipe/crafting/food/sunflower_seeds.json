@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "tfc:plant/sunflower"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "firmalife:food/sunflower_seeds"
+  }
+}

@@ -6,12 +6,12 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "搅拌碗是把物品和液体混合在一起的好方法。拿一个$(thing)勺子$()对它$(item)$(k:key.use)$()就可以把勺子放进碗里, 然后搅拌碗就可以使用了。"
+      "text": "搅拌碗可以把物品和液体混合在一起。手持$(thing)勺子$()对搅拌碗按 $(item)$(k:key.use)$()，把勺子放入碗中，之后即可使用搅拌碗。"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/mixing_bowl",
-      "text": "需要一个$(thing)勺子$()才能使用。"
+      "text": "需要放入一把$(thing)勺子$()才能使用。"
     }
   ],
   "read_by_default": true,

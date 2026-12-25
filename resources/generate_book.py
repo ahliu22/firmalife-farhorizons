@@ -6,7 +6,7 @@ from patchouli import *
 from argparse import ArgumentParser
 from typing import Optional
 
-BOOK_LANGUAGES = ('en_us', 'zh_cn', 'zh_tw', 'ja_jp', 'ru_ru')
+BOOK_LANGUAGES = ('en_us', 'zh_cn')
 MOD_LANGUAGES = ('en_us', 'de_de', 'ko_kr', 'ru_ru', 'uk_ua', 'zh_cn', 'zh_tw', 'ja_jp')
 
 class LocalInstance:
@@ -467,4 +467,3 @@ def detail_fruit_tree(fruit: str, text_contents: str = '', right: Page = None, a
 
 if __name__ == '__main__':
     main_with_args()
-

@@ -7,9 +7,11 @@ import com.eerussianguy.firmalife.common.blocks.JarbnetBlock;
 import com.eerussianguy.firmalife.common.blocks.oven.OvenBottomBlock;
 import com.eerussianguy.firmalife.common.blocks.oven.OvenTopBlock;
 import com.eerussianguy.firmalife.common.blocks.oven.StovetopPotBlock;
+import com.eerussianguy.firmalife.common.cellar.CellarStorageHelper;
 import com.eerussianguy.firmalife.common.util.FLSelfTests;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
@@ -25,7 +27,9 @@ import com.eerussianguy.firmalife.common.blocks.FLFluids;
 import com.eerussianguy.firmalife.common.util.ExtraFluid;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import net.dries007.tfc.common.entities.TFCEntities;
@@ -45,6 +49,24 @@ public class FLForgeEvents
         bus.addListener(FLForgeEvents::onFireStop);
         bus.addListener(FLForgeEvents::onAnimalProduce);
         bus.addListener(FLForgeEvents::onLevelLoad);
+        bus.addListener(FLForgeEvents::onBlockPlace);
+        bus.addListener(FLForgeEvents::onPlayerTick);
+    }
+
+    public static void onBlockPlace(BlockEvent.EntityPlaceEvent event)
+    {
+        if (!event.isCanceled() && event.getLevel() instanceof ServerLevel level)
+        {
+            CellarStorageHelper.onPlaced(level, event.getPos());
+        }
+    }
+
+    public static void onPlayerTick(PlayerTickEvent.Post event)
+    {
+        if (event.getEntity() instanceof ServerPlayer player)
+        {
+            CellarStorageHelper.stripPlayerInventory(player);
+        }
     }
 
     public static void onLevelLoad(LevelEvent.Load event)

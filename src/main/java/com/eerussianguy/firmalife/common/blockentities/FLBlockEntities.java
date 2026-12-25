@@ -55,18 +55,8 @@ public class FLBlockEntities
     public static final Id<JarringStationBlockEntity> JARRING_STATION = register("jarring_station", JarringStationBlockEntity::new, FLBlocks.JARRING_STATION);
     public static final Id<PlateBlockEntity> PLATE = register("plate", PlateBlockEntity::new, FLBlocks.PLATE);
     public static final Id<GrapePlantBlockEntity> GRAPE_PLANT = register("grape_plant", GrapePlantBlockEntity::new, Stream.of(FLBlocks.GRAPE_STRING_PLANT_RED, FLBlocks.GRAPE_STRING_PLANT_WHITE));
-
-    public static final Id<LargePlanterBlockEntity> LARGE_PLANTER = register("large_planter", LargePlanterBlockEntity::new, FLBlocks.LARGE_PLANTER);
-    public static final Id<BonsaiPlanterBlockEntity> BONSAI_PLANTER = register("bonsai_planter", BonsaiPlanterBlockEntity::new, FLBlocks.BONSAI_PLANTER);
-    public static final Id<HangingPlanterBlockEntity> HANGING_PLANTER = register("hanging_planter", HangingPlanterBlockEntity::new, FLBlocks.HANGING_PLANTER);
-    public static final Id<QuadPlanterBlockEntity> QUAD_PLANTER = register("quad_planter", QuadPlanterBlockEntity::new, FLBlocks.QUAD_PLANTER);
-    public static final Id<HydroponicPlanterBlockEntity> HYDROPONIC_PLANTER = register("hydroponic_planter", HydroponicPlanterBlockEntity::new, FLBlocks.HYDROPONIC_PLANTER);
-    public static final Id<TrellisPlanterBlockEntity> TRELLIS_PLANTER = register("trellis_planter", TrellisPlanterBlockEntity::new, FLBlocks.TRELLIS_PLANTER);
+    public static final Id<FLHerbCropBlockEntity> HERB_CROP = register("herb_crop", FLHerbCropBlockEntity::new, FLBlocks.HERB_CROPS.values().stream());
     public static final Id<ClimateStationBlockEntity> CLIMATE_STATION = register("climate_station", ClimateStationBlockEntity::new, FLBlocks.CLIMATE_STATION);
-    public static final Id<SprinklerBlockEntity> SPRINKLER = register("sprinkler", SprinklerBlockEntity::new, Stream.of(FLBlocks.SPRINKLER, FLBlocks.FLOOR_SPRINKLER));
-    public static final Id<PumpingStationBlockEntity> PUMPING_STATION = register("pumping_station", PumpingStationBlockEntity::new, Stream.of(FLBlocks.PUMPING_STATION));
-    public static final Id<PickerBlockEntity> PICKER = register("picker", PickerBlockEntity::new, Stream.of(FLBlocks.PICKER));
-    public static final Id<SweeperBlockEntity> SWEEPER = register("sweeper", SweeperBlockEntity::new, Stream.of(FLBlocks.SWEEPER));
 
     private static <T extends BlockEntity> Id<T> register(String name, BlockEntityType.BlockEntitySupplier<T> factory, Supplier<? extends Block> block)
     {

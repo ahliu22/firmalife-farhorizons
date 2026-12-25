@@ -6,203 +6,22 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "In Firmalife, there are a number of small plants you can collect and grow on your own, some of which can be used for cooking. These are called herbs. These plants, once harvested, may be cultivated in a $(thing)Greenhouse$(), in which they consume 20 points of N, P, and K."
+      "text": "Firmalife adds eight herbs: $(thing)basil$(), $(thing)bay laurel$(), $(thing)cardamom$(), $(thing)cilantro$(), $(thing)cumin$(), $(thing)oregano$(), $(thing)pimento$(), and $(thing)vanilla$(). They are found growing wild in different climates and are used in cooking, spices, teas, and aromatic honeycomb."
     },
     {
       "type": "patchouli:text",
-      "text": "Open to the next page to see information on all herb spawning locations and what they can be used for."
+      "text": "Herbs no longer have seeds. Harvest a wild herb plant and use the plant item on $(thing)farmland$() to plant it. A herb crop consumes 15 N, 15 P, and 15 K per growth cycle and cannot be bone-mealed. When mature, breaking the crop drops 4 wild plants; an immature crop drops nothing. Herbs can be grown in greenhouses and benefit from their temperature boosts.",
+      "title": "Planting Herbs"
     },
     {
-      "type": "patchouli:multiblock",
-      "multiblock": {
-        "pattern": [
-          [
-            "X"
-          ],
-          [
-            "0"
-          ]
-        ],
-        "mapping": {
-          "X": "firmalife:plant/basil"
-        }
-      },
-      "name": "",
-      "text": "Basil spawns between $(cfg:temperature:0)-$(cfg:temperature:32) and 100-500mm of groundwater.",
-      "enable_visualize": false
+      "type": "patchouli:text",
+      "text": "Ideal growing conditions:$(br)$(li)$(thing)Basil$(): 0-32°C, 20-100% hydration$()$(li)$(thing)Bay Laurel$(): 10-32°C, 20-60% hydration$()$(li)$(thing)Cardamom$(): 17-24°C, 66-100% hydration$()$(li)$(thing)Cilantro$(): 10-24°C, 18-60% hydration$()$(li)$(thing)Cumin$(): 16-27°C, 20-60% hydration$()$(li)$(thing)Oregano$(): 20-27°C, 18-70% hydration$()$(li)$(thing)Pimento$(): 18-24°C, 40-80% hydration$()$(li)$(thing)Vanilla$(): 22-30°C, 70-100% hydration$()",
+      "title": "Herb Climates"
     },
     {
-      "type": "patchouli:crafting",
-      "recipe": "firmalife:crafting/spice/basil_leaves",
-      "text": "Basil leaves, made from basil, are used in pizza."
-    },
-    {
-      "type": "patchouli:multiblock",
-      "multiblock": {
-        "pattern": [
-          [
-            "X"
-          ],
-          [
-            "0"
-          ]
-        ],
-        "mapping": {
-          "X": "firmalife:plant/bay_laurel"
-        }
-      },
-      "name": "",
-      "text": "Bay Laurel spawns between $(cfg:temperature:10)-$(cfg:temperature:32) and 100-300mm of groundwater.",
-      "enable_visualize": false
-    },
-    {
-      "type": "patchouli:crafting",
-      "recipe": "firmalife:crafting/spice/bay_leaves",
-      "text": "Bay laurel is chopped into bay leaves and used with cilantro to make flavorful rice in a pot."
-    },
-    {
-      "type": "patchouli:multiblock",
-      "multiblock": {
-        "pattern": [
-          [
-            "X"
-          ],
-          [
-            "0"
-          ]
-        ],
-        "mapping": {
-          "X": "firmalife:plant/cardamom"
-        }
-      },
-      "name": "",
-      "text": "Cardamom spawns between $(cfg:temperature:17)-$(cfg:temperature:24) and 330-500mm of groundwater.",
-      "enable_visualize": false
-    },
-    {
-      "type": "tfc:quern_recipe",
-      "recipe": "firmalife:quern/spice/ground_cardamom",
-      "text": "Ground Cardamom is made from grinding the cardamom plant, which is used to make Rice Pilaf."
-    },
-    {
-      "type": "patchouli:multiblock",
-      "multiblock": {
-        "pattern": [
-          [
-            "X"
-          ],
-          [
-            "0"
-          ]
-        ],
-        "mapping": {
-          "X": "firmalife:plant/cilantro"
-        }
-      },
-      "name": "",
-      "text": "Cilantro spawns between $(cfg:temperature:10)-$(cfg:temperature:24) and 90-300mm of groundwater.",
-      "enable_visualize": false
-    },
-    {
-      "type": "patchouli:crafting",
-      "recipe": "firmalife:crafting/spice/chopped_cilantro",
-      "text": "Cilantro can be chopped and used for salsa and used with bay leaves in a pot to make flavorful cooked rice."
-    },
-    {
-      "type": "patchouli:multiblock",
-      "multiblock": {
-        "pattern": [
-          [
-            "X"
-          ],
-          [
-            "0"
-          ]
-        ],
-        "mapping": {
-          "X": "firmalife:plant/cumin"
-        }
-      },
-      "name": "",
-      "text": "Cumin spawns between $(cfg:temperature:16)-$(cfg:temperature:27) and 100-300mm of groundwater.",
-      "enable_visualize": false
-    },
-    {
-      "type": "tfc:quern_recipe",
-      "recipe": "firmalife:quern/spice/ground_cumin",
-      "text": "Ground Cumin is made from grinding the cumin plant, which is used to make Carne Asada."
-    },
-    {
-      "type": "patchouli:multiblock",
-      "multiblock": {
-        "pattern": [
-          [
-            "X"
-          ],
-          [
-            "0"
-          ]
-        ],
-        "mapping": {
-          "X": "firmalife:plant/oregano"
-        }
-      },
-      "name": "",
-      "text": "Oregano spawns between $(cfg:temperature:20)-$(cfg:temperature:27) and 90-350mm of groundwater.",
-      "enable_visualize": false
-    },
-    {
-      "type": "patchouli:crafting",
-      "recipe": "firmalife:crafting/food/raw_lasagna",
-      "text": "Oregano is used for lasagna."
-    },
-    {
-      "type": "patchouli:multiblock",
-      "multiblock": {
-        "pattern": [
-          [
-            "X"
-          ],
-          [
-            "0"
-          ]
-        ],
-        "mapping": {
-          "X": "firmalife:plant/pimento"
-        }
-      },
-      "name": "",
-      "text": "Pimento spawns between $(cfg:temperature:18)-$(cfg:temperature:24) and 200-400mm of groundwater.",
-      "enable_visualize": false
-    },
-    {
-      "type": "tfc:quern_recipe",
-      "recipe": "firmalife:quern/spice/allspice",
-      "text": "Allspice is made from grinding the pimento plant, which is used to make Spiced Flour for use in Pumpkin Pie."
-    },
-    {
-      "type": "patchouli:multiblock",
-      "multiblock": {
-        "pattern": [
-          [
-            "X"
-          ],
-          [
-            "0"
-          ]
-        ],
-        "mapping": {
-          "X": "firmalife:plant/vanilla"
-        }
-      },
-      "name": "",
-      "text": "Vanilla spawns between $(cfg:temperature:22)-$(cfg:temperature:30) and 350-500mm of groundwater.",
-      "enable_visualize": false
-    },
-    {
-      "type": "tfc:drying_recipe",
-      "recipe": "firmalife:drying/spice/vanilla",
-      "text": "Vanilla must be dried, and then can be made into ice cream."
+      "type": "patchouli:text",
+      "text": "Harvested herbs can be used whole in cooking, or ground in a $(l:tfc:crafting/quern)Quern$() into spices such as ground basil, ground cardamom, ground cumin, and allspice. Herbs are also used to make $(thing)Aromatic Honeycomb$() for attracting wild bees.",
+      "title": "Using Herbs"
     }
   ],
   "read_by_default": true,

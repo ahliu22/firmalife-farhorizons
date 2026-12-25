@@ -6,20 +6,14 @@ import java.util.function.Supplier;
 import java.util.stream.Stream;
 import com.eerussianguy.firmalife.FirmaLife;
 import com.eerussianguy.firmalife.client.model.BeehiveBlockModel;
-import com.eerussianguy.firmalife.client.model.BonsaiPlanterBlockModel;
 import com.eerussianguy.firmalife.client.model.DynamicBlockModel;
 import com.eerussianguy.firmalife.client.model.FoodShelfBlockModel;
 import com.eerussianguy.firmalife.client.model.GreenhouseBlockModel;
 import com.eerussianguy.firmalife.client.model.HangerBlockModel;
-import com.eerussianguy.firmalife.client.model.HangingPlanterBlockModel;
-import com.eerussianguy.firmalife.client.model.HydroponicPlanterBlockModel;
 import com.eerussianguy.firmalife.client.model.InventoryBlockModel;
 import com.eerussianguy.firmalife.client.model.JarbnetBlockModel;
 import com.eerussianguy.firmalife.client.model.JarringStationBlockModel;
-import com.eerussianguy.firmalife.client.model.LargePlanterBakedModel;
 import com.eerussianguy.firmalife.client.model.PeelModel;
-import com.eerussianguy.firmalife.client.model.QuadPlanterBlockModel;
-import com.eerussianguy.firmalife.client.model.TrellisPlanterBlockModel;
 import com.eerussianguy.firmalife.client.model.WineShelfBlockModel;
 import com.eerussianguy.firmalife.client.model.greenhouse.GreenhousePanelRoofBlockModel;
 import com.eerussianguy.firmalife.client.model.greenhouse.GreenhousePanelWallBlockModel;
@@ -28,17 +22,13 @@ import com.eerussianguy.firmalife.client.render.CentrifugeBlockEntityRenderer;
 import com.eerussianguy.firmalife.client.render.CompostTumblerBlockEntityRenderer;
 import com.eerussianguy.firmalife.client.render.DryingMatBlockEntityRenderer;
 import com.eerussianguy.firmalife.client.render.FLBeeRenderer;
-import com.eerussianguy.firmalife.client.render.HydroponicPlanterBlockEntityRenderer;
 import com.eerussianguy.firmalife.client.render.MixingBowlBlockEntityRenderer;
 import com.eerussianguy.firmalife.client.render.OvenBlockEntityRenderer;
-import com.eerussianguy.firmalife.client.render.PickerBlockEntityRenderer;
 import com.eerussianguy.firmalife.client.render.PlateBlockEntityRenderer;
-import com.eerussianguy.firmalife.client.render.PumpingStationBlockEntityRenderer;
 import com.eerussianguy.firmalife.client.render.StompingBarrelBlockEntityRenderer;
 import com.eerussianguy.firmalife.client.render.StovetopGrillBlockEntityRenderer;
 import com.eerussianguy.firmalife.client.render.StovetopPotBlockEntityRenderer;
 import com.eerussianguy.firmalife.client.render.StringBlockEntityRenderer;
-import com.eerussianguy.firmalife.client.render.SweeperBlockEntityRenderer;
 import com.eerussianguy.firmalife.client.render.VatBlockEntityRenderer;
 import com.eerussianguy.firmalife.client.screen.BarrelPressScreen;
 import com.eerussianguy.firmalife.client.screen.KegScreen;
@@ -56,7 +46,6 @@ import com.eerussianguy.firmalife.common.items.FLItems;
 import com.eerussianguy.firmalife.common.items.PeelItem;
 import com.eerussianguy.firmalife.common.items.WineBottleItem;
 import com.eerussianguy.firmalife.common.misc.FLParticles;
-import com.eerussianguy.firmalife.common.misc.SprinklerParticle;
 import com.eerussianguy.firmalife.common.util.FLFruit;
 import com.eerussianguy.firmalife.compat.patchouli.FLConfigTextFunction;
 import net.minecraft.ChatFormatting;
@@ -118,13 +107,12 @@ public class FLClientEvents
         final RenderType translucent = RenderType.translucent();
 
         Stream.of(FLBlocks.CLAY_OVEN_BOTTOM, FLBlocks.CLAY_OVEN_TOP, FLBlocks.CLAY_OVEN_CHIMNEY, FLBlocks.CLAY_OVEN_HOPPER,
-            FLBlocks.QUAD_PLANTER, FLBlocks.LARGE_PLANTER, FLBlocks.HANGING_PLANTER, FLBlocks.BONSAI_PLANTER, FLBlocks.TRELLIS_PLANTER,
             FLBlocks.COMPOST_TUMBLER, FLBlocks.CHEDDAR_WHEEL,
             FLBlocks.RAJYA_METOK_WHEEL, FLBlocks.CHEVRE_WHEEL, FLBlocks.SHOSHA_WHEEL, FLBlocks.FETA_WHEEL, FLBlocks.GOUDA_WHEEL, FLBlocks.BLUE_WHEEL, FLBlocks.SMALL_CHROMITE,
-            FLBlocks.MIXING_BOWL, FLBlocks.VAT, FLBlocks.HYDROPONIC_PLANTER, FLBlocks.STOVETOP_GRILL, FLBlocks.STOVETOP_POT,
+            FLBlocks.MIXING_BOWL, FLBlocks.VAT, FLBlocks.STOVETOP_GRILL, FLBlocks.STOVETOP_POT,
             FLBlocks.SEALED_BRICK_LADDER, FLBlocks.JARRING_STATION, FLBlocks.GRAPE_TRELLIS_POST_RED, FLBlocks.GRAPE_TRELLIS_POST_WHITE, FLBlocks.GRAPE_TRELLIS_POST,
             FLBlocks.GRAPE_STRING, FLBlocks.GRAPE_STRING_RED, FLBlocks.GRAPE_STRING_WHITE, FLBlocks.GRAPE_STRING_PLANT_RED, FLBlocks.GRAPE_STRING_PLANT_WHITE,
-            FLBlocks.GRAPE_FLUFF_RED, FLBlocks.GRAPE_FLUFF_WHITE, FLBlocks.WILD_WHITE_GRAPES, FLBlocks.WILD_RED_GRAPES, FLBlocks.PUMPING_STATION, FLBlocks.IRRIGATION_TANK,
+            FLBlocks.GRAPE_FLUFF_RED, FLBlocks.GRAPE_FLUFF_WHITE, FLBlocks.WILD_WHITE_GRAPES, FLBlocks.WILD_RED_GRAPES,
             FLBlocks.CENTRIFUGE, FLBlocks.SKEP
         ).forEach(reg -> ItemBlockRenderTypes.setRenderLayer(reg.get(), cutout));
 
@@ -137,6 +125,7 @@ public class FLClientEvents
         FLBlocks.FRUIT_TREE_POTTED_SAPLINGS.values().forEach(reg -> ItemBlockRenderTypes.setRenderLayer(reg.get(), cutout));
         FLBlocks.STATIONARY_BUSHES.values().forEach(bush -> ItemBlockRenderTypes.setRenderLayer(bush.get(), cutoutMipped));
         FLBlocks.HERBS.values().forEach(reg -> ItemBlockRenderTypes.setRenderLayer(reg.get(), cutout));
+        FLBlocks.HERB_CROPS.values().forEach(reg -> ItemBlockRenderTypes.setRenderLayer(reg.get(), cutout));
         FLBlocks.POTTED_HERBS.values().forEach(reg -> ItemBlockRenderTypes.setRenderLayer(reg.get(), cutout));
         FLBlocks.FOOD_SHELVES.values().forEach(reg -> ItemBlockRenderTypes.setRenderLayer(reg.get(), cutout));
         FLBlocks.HANGERS.values().forEach(reg -> ItemBlockRenderTypes.setRenderLayer(reg.get(), cutout));
@@ -172,11 +161,7 @@ public class FLClientEvents
                 FLItems.BEEHIVE_FRAME.get(), solid("block/beehive_frame"),
                 FLItems.SCRAPED_BEEHIVE_FRAME.get(), solid("block/scraped_beehive_frame"),
                 FLItems.INSULATING_BEEHIVE_FRAME.get(), solid("block/insulating_beehive_frame"),
-                FLItems.FILLED_BEEHIVE_FRAME.get(), solid("block/filled_beehive_frame"),
-                FLItems.SUGARED_BEEHIVE_FRAME.get(), solid("block/sugared_beehive_frame")
-            ));
-            PlacedItemBlockEntityRenderer.MODELS.putAll(Map.of(
-                FLItems.HONEYED_BEEHIVE_FRAME.get(), solid("block/filled_beehive_frame")
+                FLItems.FILLED_BEEHIVE_FRAME.get(), solid("block/filled_beehive_frame")
             ));
             FLItems.FRUIT_PRESERVES.forEach((fruit, item) -> PlacedItemBlockEntityRenderer.MODELS.put(item.get(), translucent("block/jar/" + fruit.getSerializedName())));
             FLItems.UNSEALED_FRUIT_PRESERVES.forEach((fruit, item) -> PlacedItemBlockEntityRenderer.MODELS.put(item.get(), translucent("block/jar/" + fruit.getSerializedName() + "_unsealed")));
@@ -224,7 +209,6 @@ public class FLClientEvents
     public static void registerParticleFactories(RegisterParticleProvidersEvent event)
     {
         event.registerSpriteSet(FLParticles.GROWTH.get(), set -> new GlintParticleProvider(set, ChatFormatting.GREEN));
-        event.registerSpriteSet(FLParticles.SPRINKLER.get(), set -> SprinklerParticle.provider(set, SprinklerParticle::new));
     }
 
     public static void registerModels(ModelEvent.RegisterAdditional event)
@@ -240,6 +224,8 @@ public class FLClientEvents
         register(event, FLHelpers.identifier("block/jar/honey"));
         register(event, FLHelpers.identifier("block/beehive_frame"));
         register(event, FLHelpers.identifier("block/filled_beehive_frame"));
+        register(event, FLHelpers.identifier("block/scraped_beehive_frame"));
+        register(event, FLHelpers.identifier("block/insulating_beehive_frame"));
 
         BuiltInRegistries.ITEM.forEach(item -> {
             if (item instanceof WineBottleItem wine)
@@ -256,8 +242,6 @@ public class FLClientEvents
         event.register(CompostTumblerBlockEntityRenderer.OPEN_MODEL);
         event.register(CompostTumblerBlockEntityRenderer.CLOSED_MODEL);
         event.register(BarrelPressBlockEntityRenderer.PRESS);
-        event.register(SweeperBlockEntityRenderer.ARM);
-        event.register(PickerBlockEntityRenderer.ARMS);
     }
 
     private static void register(ModelEvent.RegisterAdditional event, ResourceLocation id)
@@ -267,12 +251,6 @@ public class FLClientEvents
 
     public static void registerLoaders(ModelEvent.RegisterGeometryLoaders event)
     {
-        register(event, "large_planter", new DynamicBlockModel.Loader(LargePlanterBakedModel::new));
-        register(event, "hanging_planter", new DynamicBlockModel.Loader(HangingPlanterBlockModel::new));
-        register(event, "bonsai_planter", new DynamicBlockModel.Loader(BonsaiPlanterBlockModel::new));
-        register(event, "quad_planter", new DynamicBlockModel.Loader(QuadPlanterBlockModel::new));
-        register(event, "hydroponic_planter", new DynamicBlockModel.Loader(HydroponicPlanterBlockModel::new));
-        register(event, "trellis_planter", new DynamicBlockModel.Loader(TrellisPlanterBlockModel::new));
         register(event, "jarbnet", new InventoryBlockModel.Loader(JarbnetBlockModel::new));
         register(event, "jarring_station", new InventoryBlockModel.Loader(JarringStationBlockModel::new));
         register(event, "food_shelf", new InventoryBlockModel.Loader(FoodShelfBlockModel::new));
@@ -308,13 +286,9 @@ public class FLClientEvents
         event.registerBlockEntityRenderer(FLBlockEntities.STOVETOP_GRILL.get(), ctx -> new StovetopGrillBlockEntityRenderer());
         event.registerBlockEntityRenderer(FLBlockEntities.STOVETOP_POT.get(), ctx -> new StovetopPotBlockEntityRenderer());
         event.registerBlockEntityRenderer(FLBlockEntities.PLATE.get(), ctx -> new PlateBlockEntityRenderer());
-        event.registerBlockEntityRenderer(FLBlockEntities.HYDROPONIC_PLANTER.get(), ctx -> new HydroponicPlanterBlockEntityRenderer());
         event.registerBlockEntityRenderer(FLBlockEntities.COMPOST_TUMBLER.get(), ctx -> new CompostTumblerBlockEntityRenderer());
         event.registerBlockEntityRenderer(FLBlockEntities.STOMPING_BARREL.get(), ctx -> new StompingBarrelBlockEntityRenderer());
         event.registerBlockEntityRenderer(FLBlockEntities.BARREL_PRESS.get(), ctx -> new BarrelPressBlockEntityRenderer());
-        event.registerBlockEntityRenderer(FLBlockEntities.PUMPING_STATION.get(), ctx -> new PumpingStationBlockEntityRenderer());
-        event.registerBlockEntityRenderer(FLBlockEntities.PICKER.get(), ctx -> new PickerBlockEntityRenderer());
-        event.registerBlockEntityRenderer(FLBlockEntities.SWEEPER.get(), ctx -> new SweeperBlockEntityRenderer());
         event.registerBlockEntityRenderer(FLBlockEntities.CENTRIFUGE.get(), ctx -> new CentrifugeBlockEntityRenderer());
 
         event.registerEntityRenderer(FLEntities.FLBEE.get(), FLBeeRenderer::new);

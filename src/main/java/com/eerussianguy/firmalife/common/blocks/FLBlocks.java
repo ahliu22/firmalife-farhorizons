@@ -1,6 +1,7 @@
 package com.eerussianguy.firmalife.common.blocks;
 
 import java.util.Map;
+import java.util.Locale;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.function.ToIntFunction;
@@ -11,40 +12,24 @@ import com.eerussianguy.firmalife.common.blockentities.CompostTumblerBlockEntity
 import com.eerussianguy.firmalife.common.blockentities.DryingMatBlockEntity;
 import com.eerussianguy.firmalife.common.blockentities.FLBeehiveBlockEntity;
 import com.eerussianguy.firmalife.common.blockentities.FLBlockEntities;
+import com.eerussianguy.firmalife.common.blockentities.FLHerbCropBlockEntity;
 import com.eerussianguy.firmalife.common.blockentities.GrapePlantBlockEntity;
-import com.eerussianguy.firmalife.common.blockentities.HydroponicPlanterBlockEntity;
 import com.eerussianguy.firmalife.common.blockentities.JarringStationBlockEntity;
 import com.eerussianguy.firmalife.common.blockentities.KegBlockEntity;
-import com.eerussianguy.firmalife.common.blockentities.LargePlanterBlockEntity;
 import com.eerussianguy.firmalife.common.blockentities.MixingBowlBlockEntity;
 import com.eerussianguy.firmalife.common.blockentities.OvenBottomBlockEntity;
 import com.eerussianguy.firmalife.common.blockentities.OvenHopperBlockEntity;
 import com.eerussianguy.firmalife.common.blockentities.OvenTopBlockEntity;
-import com.eerussianguy.firmalife.common.blockentities.PickerBlockEntity;
-import com.eerussianguy.firmalife.common.blockentities.SprinklerBlockEntity;
 import com.eerussianguy.firmalife.common.blockentities.StovetopGrillBlockEntity;
 import com.eerussianguy.firmalife.common.blockentities.StovetopPotBlockEntity;
 import com.eerussianguy.firmalife.common.blockentities.StringBlockEntity;
-import com.eerussianguy.firmalife.common.blockentities.SweeperBlockEntity;
 import com.eerussianguy.firmalife.common.blockentities.VatBlockEntity;
 import com.eerussianguy.firmalife.common.blocks.bee.CentrifugeBlock;
 import com.eerussianguy.firmalife.common.blocks.bee.SkepBlock;
 import com.eerussianguy.firmalife.common.blocks.bee.WildBeehiveBlock;
 import com.eerussianguy.firmalife.common.blocks.bee.WoodenBeehiveBlock;
-import com.eerussianguy.firmalife.common.blocks.greenhouse.BonsaiPlanterBlock;
 import com.eerussianguy.firmalife.common.blocks.greenhouse.ClimateStationBlock;
-import com.eerussianguy.firmalife.common.blocks.greenhouse.FloorSprinklerBlock;
 import com.eerussianguy.firmalife.common.blocks.greenhouse.Greenhouse;
-import com.eerussianguy.firmalife.common.blocks.greenhouse.HangingPlanterBlock;
-import com.eerussianguy.firmalife.common.blocks.greenhouse.HydroponicPlanterBlock;
-import com.eerussianguy.firmalife.common.blocks.greenhouse.LargePlanterBlock;
-import com.eerussianguy.firmalife.common.blocks.greenhouse.PickerBlock;
-import com.eerussianguy.firmalife.common.blocks.greenhouse.PumpingStationBlock;
-import com.eerussianguy.firmalife.common.blocks.greenhouse.QuadPlanterBlock;
-import com.eerussianguy.firmalife.common.blocks.greenhouse.SprinklerBlock;
-import com.eerussianguy.firmalife.common.blocks.greenhouse.SprinklerPipeBlock;
-import com.eerussianguy.firmalife.common.blocks.greenhouse.SweeperBlock;
-import com.eerussianguy.firmalife.common.blocks.greenhouse.TrellisPlanterBlock;
 import com.eerussianguy.firmalife.common.blocks.oven.AshtrayBlock;
 import com.eerussianguy.firmalife.common.blocks.oven.InsulatedOvenBottomBlock;
 import com.eerussianguy.firmalife.common.blocks.oven.InsulatedOvenTopBlock;
@@ -57,6 +42,7 @@ import com.eerussianguy.firmalife.common.blocks.oven.StovetopGrillBlock;
 import com.eerussianguy.firmalife.common.blocks.oven.StovetopPotBlock;
 import com.eerussianguy.firmalife.common.blocks.oven.VatBlock;
 import com.eerussianguy.firmalife.common.blocks.plant.FLFruitBlocks;
+import com.eerussianguy.firmalife.common.blocks.plant.FLHerbCropBlock;
 import com.eerussianguy.firmalife.common.blocks.plant.GrapeFluffBlock;
 import com.eerussianguy.firmalife.common.blocks.plant.GrapeGroundPlantOnStringBlock;
 import com.eerussianguy.firmalife.common.blocks.plant.GrapeStringBlock;
@@ -66,6 +52,7 @@ import com.eerussianguy.firmalife.common.blocks.plant.GrapeTrellisPostWithPlantB
 import com.eerussianguy.firmalife.common.capabilities.wine.WineType;
 import com.eerussianguy.firmalife.common.items.FLFood;
 import com.eerussianguy.firmalife.common.items.FLItems;
+import com.eerussianguy.firmalife.common.items.HerbPlantItem;
 import com.eerussianguy.firmalife.common.util.Carving;
 import com.eerussianguy.firmalife.common.util.ExtraFluid;
 import com.eerussianguy.firmalife.common.util.FLFruit;
@@ -167,8 +154,6 @@ public class FLBlocks
     public static final Id<Block> JARRING_STATION = register("jarring_station", () -> new JarringStationBlock(ExtendedProperties.of().sound(SoundType.METAL).strength(1f).noOcclusion().blockEntity(FLBlockEntities.JARRING_STATION).ticks(JarringStationBlockEntity::tick)));
     public static final Id<Block> PLATE = register("plate", () -> ConsumingBlock.plate(ExtendedProperties.of().sound(SoundType.WOOD).strength(1f).noOcclusion().blockEntity(FLBlockEntities.PLATE)));
     public static final Id<Block> REINFORCED_POURED_GLASS = register("reinforced_poured_glass", () -> new PouredGlassBlock(ExtendedProperties.of().strength(0.3F).sound(SoundType.GLASS).pushReaction(PushReaction.DESTROY).noOcclusion().requiresCorrectToolForDrops(), FLItems.REINFORCED_GLASS));
-    public static final Id<Block> PICKER = register("picker", () -> new PickerBlock(ExtendedProperties.of().strength(0.3f).sound(SoundType.METAL).pushReaction(PushReaction.BLOCK).noOcclusion().requiresCorrectToolForDrops().blockEntity(FLBlockEntities.PICKER).ticks(PickerBlockEntity::tick)));
-    public static final Id<Block> SWEEPER = register("sweeper", () -> new SweeperBlock(ExtendedProperties.of().strength(0.3f).sound(SoundType.METAL).pushReaction(PushReaction.BLOCK).noOcclusion().requiresCorrectToolForDrops().blockEntity(FLBlockEntities.SWEEPER).serverTicks(SweeperBlockEntity::serverTick)));
 
     public static final Id<Block> CHEDDAR_WHEEL = register("cheddar_wheel", () -> new CheeseWheelBlock(wheelProperties(), FLItems.FOODS.get(FLFood.CHEDDAR)));
     public static final Id<Block> CHEVRE_WHEEL = register("chevre_wheel", () -> new CheeseWheelBlock(wheelProperties(), FLItems.FOODS.get(FLFood.CHEVRE)));
@@ -179,12 +164,6 @@ public class FLBlocks
     public static final Id<Block> BLUE_WHEEL = register("blue_wheel", () -> new CheeseWheelBlock(wheelProperties(), FLItems.FOODS.get(FLFood.BLUE_CHEESE)));
 
     public static final Id<Block> CLIMATE_STATION = register("climate_station", () -> new ClimateStationBlock(ExtendedProperties.of().strength(3.0f).sound(SoundType.WOOD).randomTicks().blockEntity(FLBlockEntities.CLIMATE_STATION).flammable(60, 30)));
-    public static final Id<Block> LARGE_PLANTER = register("large_planter", () -> new LargePlanterBlock(ExtendedProperties.of().sound(SoundType.STONE).strength(1f).randomTicks().blockEntity(FLBlockEntities.LARGE_PLANTER).serverTicks(LargePlanterBlockEntity::serverTick)));
-    public static final Id<Block> QUAD_PLANTER = register("quad_planter", () -> new QuadPlanterBlock(ExtendedProperties.of().sound(SoundType.STONE).strength(1f).randomTicks().blockEntity(FLBlockEntities.QUAD_PLANTER).serverTicks(LargePlanterBlockEntity::serverTick)));
-    public static final Id<Block> HYDROPONIC_PLANTER = register("hydroponic_planter", () -> new HydroponicPlanterBlock(ExtendedProperties.of().sound(SoundType.STONE).strength(1f).randomTicks().blockEntity(FLBlockEntities.HYDROPONIC_PLANTER).serverTicks(HydroponicPlanterBlockEntity::hydroponicServerTick)));
-    public static final Id<Block> BONSAI_PLANTER = register("bonsai_planter", () -> new BonsaiPlanterBlock(ExtendedProperties.of().sound(SoundType.STONE).strength(1f).randomTicks().blockEntity(FLBlockEntities.BONSAI_PLANTER).serverTicks(LargePlanterBlockEntity::serverTick)));
-    public static final Id<Block> HANGING_PLANTER = register("hanging_planter", () -> new HangingPlanterBlock(ExtendedProperties.of().sound(SoundType.STONE).strength(1f).randomTicks().blockEntity(FLBlockEntities.HANGING_PLANTER).serverTicks(LargePlanterBlockEntity::serverTick)));
-    public static final Id<Block> TRELLIS_PLANTER = register("trellis_planter", () -> new TrellisPlanterBlock(ExtendedProperties.of().sound(SoundType.STONE).strength(1f).randomTicks().blockEntity(FLBlockEntities.TRELLIS_PLANTER).serverTicks(LargePlanterBlockEntity::serverTick)));
 
     public static final Id<Block> SEALED_BRICKS = register("sealed_bricks", () -> new Block(Properties.of().mapColor(MapColor.COLOR_BLACK).sound(SoundType.STONE).strength(2.0f, 10).requiresCorrectToolForDrops()));
     public static final Id<Block> POLISHED_SEALED_BRICKS = register("polished_sealed_bricks", () -> new Block(Properties.of().mapColor(MapColor.COLOR_BLACK).sound(SoundType.STONE).strength(2.0f, 10).requiresCorrectToolForDrops()));
@@ -196,26 +175,21 @@ public class FLBlocks
 
     public static final Id<Block> HOLLOW_SHELL = registerNoItem("hollow_shell", () -> new GroundcoverBlock(ExtendedProperties.of().strength(0.05F, 0.0F).sound(SoundType.NETHER_WART).noCollission(), GroundcoverBlock.SMALL));
     public static final Id<Block> TREATED_WOOD = register("treated_wood", () -> new ExtendedBlock(ExtendedProperties.of().mapColor(MapColor.COLOR_BROWN).sound(SoundType.WOOL).strength(2f).flammableLikePlanks()));
-    public static final Id<Block> PUMPING_STATION = register("pumping_station", () -> new PumpingStationBlock(ExtendedProperties.of().mapColor(MapColor.COLOR_ORANGE).requiresCorrectToolForDrops().noOcclusion().strength(4f).sound(SoundType.METAL).blockEntity(FLBlockEntities.PUMPING_STATION)));
-    public static final Id<Block> IRRIGATION_TANK = register("irrigation_tank", () -> new Block(Properties.of().mapColor(MapColor.COLOR_ORANGE).requiresCorrectToolForDrops().noOcclusion().strength(4f).sound(SoundType.METAL)));
-    public static final Id<Block> COPPER_PIPE = register("copper_pipe", () -> new SprinklerPipeBlock(ExtendedProperties.of().strength(2f).noOcclusion().sound(SoundType.METAL)));
-    public static final Id<Block> OXIDIZED_COPPER_PIPE = register("oxidized_copper_pipe", () -> new SprinklerPipeBlock(ExtendedProperties.of().strength(2f).noOcclusion().sound(SoundType.METAL)));
-    public static final Id<Block> SPRINKLER = registerNoItem("sprinkler", () -> new SprinklerBlock(ExtendedProperties.of().strength(2f).noOcclusion().sound(SoundType.METAL).blockEntity(FLBlockEntities.SPRINKLER).serverTicks(SprinklerBlockEntity::serverTick)));
-    public static final Id<Block> FLOOR_SPRINKLER = registerNoItem("floor_sprinkler", () -> new FloorSprinklerBlock(ExtendedProperties.of().strength(2f).noOcclusion().sound(SoundType.METAL).blockEntity(FLBlockEntities.SPRINKLER).serverTicks(SprinklerBlockEntity::serverTick)));
 
     public static final Id<Block> WILD_WHITE_GRAPES = register("plant/wild_white_grapes", () -> new WildCropBlock(ExtendedProperties.of(MapColor.PLANT).noCollission().randomTicks().strength(0.4F).sound(SoundType.CROP).flammable(60, 30).randomTicks()));
     public static final Id<Block> WILD_RED_GRAPES = register("plant/wild_red_grapes", () -> new WildCropBlock(ExtendedProperties.of(MapColor.PLANT).noCollission().randomTicks().strength(0.4F).sound(SoundType.CROP).flammable(60, 30).randomTicks()));
 
-    public static final Map<Herb, Id<Block>> HERBS = Helpers.mapOf(Herb.class, herb -> register("plant/" + herb.name(), () -> PlantBlock.create(FLPlant.HERB, FLPlant.HERB.nonSolidFire())));
+    public static final Map<Herb, Id<Block>> HERBS = Helpers.mapOf(Herb.class, herb -> register("plant/" + herb.name(), () -> PlantBlock.create(FLPlant.HERB, FLPlant.HERB.nonSolidFire()), block -> new HerbPlantItem(block, new Item.Properties(), herb, () -> FLBlocks.HERB_CROPS.get(herb).get())));
+    public static final Map<Herb, Id<Block>> HERB_CROPS = Helpers.mapOf(Herb.class, herb -> registerNoItem("crop/" + herb.name().toLowerCase(Locale.ROOT), () -> new FLHerbCropBlock(ExtendedProperties.of().mapColor(MapColor.PLANT).noCollission().randomTicks().strength(0.4F).sound(SoundType.CROP).flammable(60, 30).pushReaction(PushReaction.DESTROY).blockEntity(FLBlockEntities.HERB_CROP).serverTicks(FLHerbCropBlockEntity::serverTick), herb, () -> FLBlocks.HERBS.get(herb).asItem())));
     public static final Map<Herb, Id<Block>> POTTED_HERBS = Helpers.mapOf(Herb.class, herb -> registerNoItem("plant/potted/" + herb.name(), () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, HERBS.get(herb), Properties.of().instabreak().noOcclusion())));
 
     public static final Map<FLFruitBlocks.Tree, Id<Block>> FRUIT_TREE_LEAVES = Helpers.mapOf(FLFruitBlocks.Tree.class, tree -> register("plant/" + tree.name() + "_leaves", tree::createLeaves));
     public static final Map<FLFruitBlocks.Tree, Id<Block>> FRUIT_TREE_BRANCHES = Helpers.mapOf(FLFruitBlocks.Tree.class, tree -> registerNoItem("plant/" + tree.name() + "_branch", tree::createBranch));
     public static final Map<FLFruitBlocks.Tree, Id<Block>> FRUIT_TREE_GROWING_BRANCHES = Helpers.mapOf(FLFruitBlocks.Tree.class, tree -> registerNoItem("plant/" + tree.name() + "_growing_branch", tree::createGrowingBranch));
-    public static final Map<FLFruitBlocks.Tree, Id<Block>> FRUIT_TREE_SAPLINGS = Helpers.mapOf(FLFruitBlocks.Tree.class, tree -> register("plant/" + tree.name() + "_sapling", tree::createSapling));
+    public static final Map<FLFruitBlocks.Tree, Id<Block>> FRUIT_TREE_SAPLINGS = Helpers.mapOf(FLFruitBlocks.Tree.class, tree -> register("plant/" + tree.name() + "_sapling", tree::createSapling, tree::createItem));
     public static final Map<FLFruitBlocks.Tree, Id<Block>> FRUIT_TREE_POTTED_SAPLINGS = Helpers.mapOf(FLFruitBlocks.Tree.class, tree -> registerNoItem("plant/potted/" + tree.name() + "_sapling", tree::createPottedSapling));
 
-    public static final Map<FLFruitBlocks.StationaryBush, Id<Block>> STATIONARY_BUSHES = Helpers.mapOf(FLFruitBlocks.StationaryBush.class, bush -> register("plant/" + bush.name() + "_bush", bush::create));
+    public static final Map<FLFruitBlocks.StationaryBush, Id<Block>> STATIONARY_BUSHES = Helpers.mapOf(FLFruitBlocks.StationaryBush.class, bush -> register("plant/" + bush.name() + "_bush", bush::create, bush::createItem));
 
     public static final Map<Wood, Id<Block>> FOOD_SHELVES = Helpers.mapOf(Wood.class, wood -> register("wood/food_shelf/" + wood.getSerializedName(), () -> new FoodShelfBlock(shelfProperties().mapColor(wood.woodColor()))));
     public static final Map<Wood, Id<Block>> HANGERS = Helpers.mapOf(Wood.class, wood -> register("wood/hanger/" + wood.getSerializedName(), () -> new HangerBlock(hangerProperties().mapColor(wood.woodColor()))));

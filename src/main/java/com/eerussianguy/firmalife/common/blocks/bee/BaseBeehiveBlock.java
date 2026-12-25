@@ -9,8 +9,6 @@ import com.eerussianguy.firmalife.common.blocks.FLStateProperties;
 import com.eerussianguy.firmalife.common.blocks.FourWayDeviceBlock;
 import com.eerussianguy.firmalife.common.capabilities.bee.BeeAbility;
 import com.eerussianguy.firmalife.common.capabilities.bee.BeeComponent;
-import com.eerussianguy.firmalife.common.capabilities.bee.ParasiticInfection;
-import com.eerussianguy.firmalife.common.items.FLItems;
 import com.eerussianguy.firmalife.common.misc.FLEffects;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -115,24 +113,6 @@ public class BaseBeehiveBlock extends FourWayDeviceBlock implements HoeOverlayBl
                 return res;
             }
         }
-        else if (Helpers.isItem(held, FLItems.BLUE_MOLD.get()) && level.getBlockEntity(pos, FLBlockEntities.BEEHIVE.get())
-            .map(hive -> hive.getBee().hasParasiticInfection() && hive.getBee().parasiticInfection() != ParasiticInfection.VARROA).orElse(false))
-        {
-            if (!level.isClientSide)
-            {
-                level.getBlockEntity(pos, FLBlockEntities.BEEHIVE.get()).ifPresent(hive -> {
-                    final BeeComponent bee = hive.getBee();
-                    hive.setBeeData(BeeComponent.withDiseases(bee, bee.geneticDisease(), ParasiticInfection.NONE));
-                    hive.markForSync();
-                });
-            }
-            if (!player.isCreative())
-                held.shrink(1);
-            Helpers.playSound(level, pos, SoundEvents.BEEHIVE_DRIP);
-            FLHelpers.spawnParticlesOnBlockFaces(level, pos, ParticleTypes.HAPPY_VILLAGER, UniformInt.of(3, 5));
-            FLHelpers.spawnParticlesOnBlockFaces(level, pos, ParticleTypes.SPORE_BLOSSOM_AIR, UniformInt.of(1, 2));
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
-        }
         else if (held.isEmpty())
         {
             final var res = FLHelpers.consumeItemInventory(level, pos, FLBlockEntities.BEEHIVE, (hive, inv) ->
@@ -224,16 +204,11 @@ public class BaseBeehiveBlock extends FourWayDeviceBlock implements HoeOverlayBl
                 tooltip.accept(Component.translatable("firmalife.beehive.has_queen"));
                 bee.addTooltipInfo(tooltip);
                 final float minTemp = hive.getMinTemperature();
-                if (temp <= minTemp || hive.getAvailableFrames() == 0)
+                if (temp <= minTemp)
                 {
-                    if (temp <= minTemp)
-                        tooltip.accept(Component.translatable("firmalife.beehive.bee_cold", String.format("%.2f", temp), minTemp).withStyle(ChatFormatting.AQUA));
-                    if (honey == 0)
-                    {
-                        tooltip.accept(Component.translatable("firmalife.beehive.starving"));
-                    }
+                    tooltip.accept(Component.translatable("firmalife.beehive.bee_cold", String.format("%.2f", temp), minTemp).withStyle(ChatFormatting.AQUA));
                 }
-                else
+                else if (hive.getAvailableFrames() > 0)
                 {
                     tooltip.accept(Component.translatable("firmalife.beehive.bee_warm", String.format("%.2f", temp), minTemp).withStyle(ChatFormatting.DARK_GREEN));
                 }

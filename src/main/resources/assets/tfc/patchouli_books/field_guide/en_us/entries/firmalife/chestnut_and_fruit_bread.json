@@ -1,0 +1,59 @@
+{
+  "__comment__": "This file was automatically created by mcresources",
+  "name": "Chestnut and Fruit Bread",
+  "category": "tfc:firmalife",
+  "icon": "firmalife:food/chestnut_bread",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Only $(thing)Roasted Chestnuts$() can be milled into $(thing)Chestnut Flour$(); raw chestnuts cannot be used. Put roasted chestnuts in a $(thing)Quern$() to make chestnut flour, which is the base of Firmalife's chestnut breads."
+    },
+    {
+      "type": "tfc:quern_recipe",
+      "text": "Roasted chestnuts are ground into chestnut flour.",
+      "recipe": "firmalife:quern/chestnut_flour_from_roasted_chestnuts"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)Chestnut Flatbread$() is made from Chestnut Flour and 100mB of Water; no salt is needed. Heat the dough to 200°C with any TFC heating method (such as a firepit); it does not need an Oven. A Chestnut Flatbread can be used whole as the bread for a chestnut sandwich.",
+      "title": "Chestnut Flatbread"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "firmalife:crafting/food/chestnut_flatbread_dough",
+      "text": "Chestnut Flour and water make Chestnut Flatbread Dough."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)Chestnut Bread$() is made from Chestnut Flour, 100mB of Yeast Starter, and a Sweetener, which produces 4 Chestnut Dough. Bake the dough in an Oven at 200°C for 1000 ticks. Use a knife on the baked bread to cut it into 2 $(thing)Chestnut Slices$().",
+      "title": "Chestnut Bread"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "firmalife:crafting/food/chestnut_dough",
+      "recipe2": "firmalife:crafting/food/chestnut_slice"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "To make a $(thing)Chestnut Sandwich$(), use a knife with 2 pieces of chestnut bread (Chestnut Bread, Chestnut Flatbread, or Chestnut Slices) and 1 to 3 ingredients from the sandwich ingredient tag. For a $(thing)Chestnut Jam Sandwich$(), also add Jam or Preserves and optionally a jam-sandwich ingredient. The sandwich copies the nutrition of its fillings.",
+      "title": "Chestnut Sandwiches"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)Fruit Bread$() is made from any $(thing)Fermented Dough$() (the $(thing)firmalife:foods/fermented_doughs$() tag: yeasted grain doughs and Chestnut Dough) and any Fruit: combine them to make Fruit Bread Dough, then bake it in an Oven at 200°C for 1000 ticks. Use a knife on the baked Fruit Bread to cut it into 2 $(thing)Fruit Bread Slices$(). Fruit Bread and its slices are bread; they are not used in the chestnut sandwich recipes, but can be used for the generic Sandwich.",
+      "title": "Fruit Bread"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "firmalife:crafting/food/fruit_bread_dough",
+      "recipe2": "firmalife:crafting/food/fruit_bread_slice"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Sandwich Breads and Sandwich",
+      "text": "Firmalife adds the $(thing)Sandwich Breads$() tag ($(thing)firmalife:foods/sandwich_breads$()), which contains flatbreads, breads, bread slices, Toast, Toast With Jam, Toast With Butter, Garlic Bread, and Fruit Bread. The new $(thing)Sandwich$() is crafted with a knife, 2 breads from this tag, and 1 to 3 fillings from the sandwich ingredient tag; Jam or Preserves can be used for a jam sandwich version. It copies the nutrition of its bread and fillings, following TFC sandwich values.$(br2)The generic Sandwich is a $(thing)fallback$(): it is only used when the breads cannot make a dedicated TFC or Firmalife sandwich. Two identical Rye Breads (or two identical Rye Slices or Rye Flatbreads) still make a Rye Bread Sandwich, while mixing Rye Bread with Toast With Jam can only make the generic Sandwich."
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 10
+}

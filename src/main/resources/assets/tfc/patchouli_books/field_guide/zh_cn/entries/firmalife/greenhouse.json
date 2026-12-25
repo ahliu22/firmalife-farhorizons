@@ -6,53 +6,39 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(thing)温室$()是一个由$(l:firmalife/climate_station)气象站$()控制的多方块结构。它允许作物全年生长。温室有多种类型和方块可供选择。然而，建造一个温室相当简单。与$(l:firmalife/cellar)地窖$()类似，它应该是一个由属于同一$(thing)温室类型$()的方块围成的封闭空间。温室的地板可以是任何非空气方块。"
+      "text": "温室是由$(l:firmalife/climate_station)气象站$()控制的多方块结构。它可以让作物、果树、浆果灌木、葡萄和香草在正常温度范围之外生长。外壳的每个方块都必须属于同一种$(thing)温室类型$()。地板可以是任意不可替换的固体方块，甚至可以是水。"
     },
     {
       "type": "patchouli:text",
-      "text": "温室的墙壁必须是完整的立面。板墙的放置应使方块外部的面（例如，可以放置火把的面）朝向温室内侧。这点同样适用于屋顶，不过半砖可以被视为有效的屋顶方块。活板门和门也始终有效，且无需特殊朝向。"
+      "text": "在温室里，植物和室外一样直接种在$(thing)耕地$()或土壤上。温室内部不需要特殊方块：温室只改变植物感受到的$(thing)温度$()。植物气候范围的最低和最高温度会按其温室类型的温度加成放宽，而水分和养分需求保持不变。",
+      "title": "温室种植"
     },
     {
       "type": "patchouli:text",
-      "text": "属于同一种$(thing)温室类型$()的建筑方块可以互相替换使用。大多数温室方块会随时间$(thing)老化$()。例如，$(thing)防腐木$()材质的温室方块会变成$(thing)风化的防腐木$()方块。由于这两种方块类型属于同一温室类型，你的温室将继续正常运作。不锈钢温室则不会老化。"
-    },
-    {
-      "type": "patchouli:crafting",
-      "anchor": "treated_lumber",
-      "recipe": "firmalife:crafting/treated_lumber",
-      "text": "$(thing)Treated Lumber$() can be made with $(l:firmalife/beekeeping#beeswax)Beeswax$() and $(thing)Lumber$()."
-    },
-    {
-      "type": "patchouli:text",
-      "text": "升级温室类型可让你使用更多种类的种植盆。每个等级都会解锁更多的种植盆类型。$(br)$(br)$(li)防腐木：四槽种植盆。$()$(li)铜：大型种植盆和水培种植盆。$()$(li)铁：格子种植架$() $(li)不锈钢（最高等级）$()",
+      "text": "每种温室材料提供不同的温度加成：$(br)$(li)$(thing)防腐木$()：±5°C$()$(li)$(thing)铜$()：±10°C$()$(li)$(thing)铁$()：±20°C$()$(li)$(thing)不锈钢$()：±35°C$()$(br2)温室方块会老化成对应的风化或氧化变种，它们仍属于同一类型。不锈钢不会老化。更高等级的温室并不影响能种什么，只是提供更宽的温度范围。",
       "title": "温室类型"
     },
     {
-      "type": "patchouli:text",
-      "text": "常规的$(thing)温室方块$()有四种：墙壁、门、屋檐和屋顶。屋檐和屋顶分别是楼梯和台阶。这些方块还有更薄的版本，也称为板墙、活板门和顶板。你可以随意组合这些方块来构成温室的结构。"
-    },
-    {
-      "type": "tfc:multimultiblock",
-      "text": "每种类型的温室的一个范例。",
-      "multiblocks": [
-        "firmalife:treated_wood_greenhouse",
-        "firmalife:copper_greenhouse",
-        "firmalife:iron_greenhouse",
-        "firmalife:stainless_steel_greenhouse"
-      ]
+      "type": "patchouli:crafting",
+      "recipe": "firmalife:crafting/treated_lumber",
+      "text": "$(thing)防腐木材$()可以用$(l:firmalife/beekeeping#beeswax)蜂蜡$()和$(thing)木材$()制作。",
+      "anchor": "treated_lumber"
     },
     {
       "type": "patchouli:text",
-      "text": "有许多方块可以在温室内运作：$(br)$(li)$(l:firmalife/planters)种植盆$()，用于种植作物$()，以及$(br)$(li)$(l:firmalife/irrigation)洒水器$()，为种植盆供水的各种装置。"
+      "text": "温室外壳由温室墙、温室楼梯（屋顶）、温室台阶（屋顶顶盖）、温室门、温室活板门，以及较薄的温室板墙和温室板楼梯组成。温室板墙和温室板楼梯应让实心面朝向温室内部。温室台阶、门和活板门始终有效。气象站必须接触温室结构；如果没有接触，可以对它使用一个对应的温室方块来指定类型。",
+      "title": "建造温室"
     },
     {
       "type": "patchouli:text",
-      "text": "接下来的四页包含了主要温室方块的配方。虽然它们仅以铁质温室为例展示，但配方中的铁杆可以替换为$(thing)防腐木材$()、$(thing)铜杆$()或$(thing)不锈钢杆$()。关于不锈钢的信息，请参阅$(l:firmalife/stainless_steel)此页$()。"
+      "text": "作物、果树、浆果灌木、葡萄和香草都能享受温度加成。照常给耕地浇水、施肥即可。温室最大跨度为 $(flcfg:greenhouseSize) 格（即以气象站为中心向各方向 $(flcfg:greenhouseRadius) 格），也可以用墙和多个气象站把它分隔成多个温室。"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/iron_greenhouse_wall",
-      "recipe2": "firmalife:crafting/iron_greenhouse_roof"
+      "recipe2": "firmalife:crafting/iron_greenhouse_roof",
+      "text": "这里以铁温室配方为例。其他类型只需把铁杆换成防腐木材、铜杆或不锈钢杆。",
+      "title": "温室方块"
     },
     {
       "type": "patchouli:crafting",
@@ -66,8 +52,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "firmalife:crafting/iron_greenhouse_panel_wall",
-      "recipe2": "firmalife:crafting/iron_greenhouse_port"
+      "recipe": "firmalife:crafting/iron_greenhouse_panel_wall"
     }
   ],
   "read_by_default": true,

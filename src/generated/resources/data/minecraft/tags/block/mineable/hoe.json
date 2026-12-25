@@ -35,6 +35,14 @@
     "firmalife:lit_pumpkin/hammer",
     "firmalife:lit_pumpkin/pickaxe",
     "firmalife:lit_pumpkin/left",
-    "firmalife:lit_pumpkin/right"
+    "firmalife:lit_pumpkin/right",
+    "firmalife:crop/basil",
+    "firmalife:crop/bay_laurel",
+    "firmalife:crop/cardamom",
+    "firmalife:crop/cilantro",
+    "firmalife:crop/cumin",
+    "firmalife:crop/oregano",
+    "firmalife:crop/pimento",
+    "firmalife:crop/vanilla"
   ]
 }

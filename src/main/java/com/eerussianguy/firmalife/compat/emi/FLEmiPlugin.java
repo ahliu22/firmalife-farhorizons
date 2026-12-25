@@ -27,12 +27,10 @@ import com.eerussianguy.firmalife.common.blocks.oven.OvenType;
 import com.eerussianguy.firmalife.common.items.FLItems;
 import com.eerussianguy.firmalife.common.recipes.BowlPotRecipe;
 import com.eerussianguy.firmalife.common.recipes.FLRecipeTypes;
-import com.eerussianguy.firmalife.common.recipes.StinkySoupRecipe;
 import com.eerussianguy.firmalife.compat.emi.recipe.EmiBowlPotRecipe;
 import com.eerussianguy.firmalife.compat.emi.recipe.EmiItemRecipe;
 import com.eerussianguy.firmalife.compat.emi.recipe.EmiMixingBowlRecipe;
 import com.eerussianguy.firmalife.compat.emi.recipe.EmiOvenRecipe;
-import com.eerussianguy.firmalife.compat.emi.recipe.EmiStinkySoupRecipe;
 import com.eerussianguy.firmalife.compat.emi.recipe.EmiVatRecipe;
 import net.dries007.tfc.common.blocks.wood.Wood;
 import net.dries007.tfc.common.items.TFCItems;
@@ -116,10 +114,6 @@ public final class FLEmiPlugin implements EmiPlugin
             if (recipe instanceof BowlPotRecipe bowl)
             {
                 registry.addRecipe(new EmiBowlPotRecipe(entry.id(), bowl));
-            }
-            else if (recipe instanceof StinkySoupRecipe stinky)
-            {
-                registry.addRecipe(new EmiStinkySoupRecipe(entry.id(), stinky));
             }
         }
     }

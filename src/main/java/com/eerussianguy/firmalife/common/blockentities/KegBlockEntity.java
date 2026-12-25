@@ -2,11 +2,14 @@ package com.eerussianguy.firmalife.common.blockentities;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.stream.IntStream;
 import com.eerussianguy.firmalife.FirmaLife;
 import com.eerussianguy.firmalife.common.FLHelpers;
 import com.eerussianguy.firmalife.common.blocks.FLStateProperties;
 import com.eerussianguy.firmalife.common.blocks.KegCoreBlock;
+import com.eerussianguy.firmalife.common.cellar.CellarStorage;
+import com.eerussianguy.firmalife.common.cellar.CellarStorageHelper;
 import com.eerussianguy.firmalife.common.container.KegContainer;
 import com.eerussianguy.firmalife.common.recipes.KegRecipe;
 import net.minecraft.core.BlockPos;
@@ -65,7 +68,7 @@ import net.dries007.tfc.util.calendar.CalendarTransaction;
 import net.dries007.tfc.util.calendar.Calendars;
 import net.dries007.tfc.util.calendar.ICalendarTickable;
 
-public class KegBlockEntity extends TickableInventoryBlockEntity<KegBlockEntity.KegInventory> implements BarrelInventoryCallback, IRecipeTimer, ICalendarTickable
+public class KegBlockEntity extends TickableInventoryBlockEntity<KegBlockEntity.KegInventory> implements BarrelInventoryCallback, IRecipeTimer, ICalendarTickable, CellarStorage
 {
     public static void serverTick(Level level, BlockPos pos, BlockState state, KegBlockEntity barrel)
     {
@@ -189,6 +192,7 @@ public class KegBlockEntity extends TickableInventoryBlockEntity<KegBlockEntity.
     private int soundCooldownTicks = 0;
 
     private boolean needsInstantRecipeUpdate; // If the instant recipe needs to be checked again
+    private boolean climateValid = false;
 
     public KegBlockEntity(BlockPos pos, BlockState state)
     {
@@ -225,7 +229,35 @@ public class KegBlockEntity extends TickableInventoryBlockEntity<KegBlockEntity.
     {
         needsInstantRecipeUpdate = true;
         updateRecipe();
+        CellarStorageHelper.updateCellarTraits(this);
         setChanged();
+    }
+
+    @Override
+    public boolean isCellarValid()
+    {
+        return climateValid;
+    }
+
+    @Override
+    public void setCellarValid(boolean valid)
+    {
+        climateValid = valid;
+        CellarStorageHelper.updateCellarTraits(this);
+        CellarStorageHelper.markChanged(this);
+    }
+
+    @Override
+    public void forEachCellarStack(Consumer<ItemStack> consumer)
+    {
+        for (int i = 0; i < inventory.getSlots(); i++)
+        {
+            consumer.accept(inventory.getStackInSlot(i));
+        }
+        for (ItemStack stack : inventory.getExcess())
+        {
+            consumer.accept(stack);
+        }
     }
 
     @Override
@@ -578,6 +610,11 @@ public class KegBlockEntity extends TickableInventoryBlockEntity<KegBlockEntity.
             return inventory;
         }
 
+        public List<ItemStack> getExcess()
+        {
+            return excess;
+        }
+
         @Override
         public IFluidHandler getFluidHandler()
         {
@@ -670,6 +707,10 @@ public class KegBlockEntity extends TickableInventoryBlockEntity<KegBlockEntity.
             if (!stack.isEmpty())
             {
                 excess.add(stack);
+            }
+            if (callback instanceof CellarStorage storage)
+            {
+                CellarStorageHelper.updateCellarTraits(storage);
             }
         }
     }

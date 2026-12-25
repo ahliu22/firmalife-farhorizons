@@ -214,14 +214,6 @@ public class BuiltinBlockLootTables extends BlockLootSubProvider implements Acce
         dropSelf(FLBlocks.JARRING_STATION);
         dropSelf(FLBlocks.PLATE);
         dropOther(FLBlocks.REINFORCED_POURED_GLASS, FLItems.REINFORCED_GLASS);
-        dropSelf(FLBlocks.PICKER);
-        dropSelf(FLBlocks.SWEEPER);
-        dropSelf(FLBlocks.LARGE_PLANTER);
-        dropSelf(FLBlocks.QUAD_PLANTER);
-        dropSelf(FLBlocks.HYDROPONIC_PLANTER);
-        dropSelf(FLBlocks.BONSAI_PLANTER);
-        dropSelf(FLBlocks.HANGING_PLANTER);
-        dropSelf(FLBlocks.TRELLIS_PLANTER);
         dropSelf(FLBlocks.SEALED_BRICKS);
         dropSelf(FLBlocks.POLISHED_SEALED_BRICKS);
         dropSelf(FLBlocks.CHISELED_SEALED_BRICKS);
@@ -230,12 +222,6 @@ public class BuiltinBlockLootTables extends BlockLootSubProvider implements Acce
         dropSelf(FLBlocks.SEALED_BRICK_WALL);
         dropOther(FLBlocks.HOLLOW_SHELL, FLItems.HOLLOW_SHELL);
         dropSelf(FLBlocks.TREATED_WOOD);
-        dropSelf(FLBlocks.PUMPING_STATION);
-        dropSelf(FLBlocks.IRRIGATION_TANK);
-        dropSelf(FLBlocks.COPPER_PIPE);
-        dropSelf(FLBlocks.OXIDIZED_COPPER_PIPE);
-        dropSelf(FLBlocks.SPRINKLER);
-        dropSelf(FLBlocks.FLOOR_SPRINKLER);
         dropSelf(FLBlocks.SEALED_BRICK_LADDER);
         dropSelf(FLBlocks.HANGERS);
         dropSelf(FLBlocks.JARBNETS);
@@ -252,6 +238,9 @@ public class BuiltinBlockLootTables extends BlockLootSubProvider implements Acce
         });
         FLBlocks.HERBS.forEach((herb, block) -> {
             dropRequiresTool(block, itemOf(herb), TFCTags.Items.TOOLS_KNIFE);
+        });
+        FLBlocks.HERB_CROPS.forEach((herb, block) -> {
+            add(block.get(), createHerbCrop(block, itemOf(herb)));
         });
         FLBlocks.STATIONARY_BUSHES.forEach((bush, block) -> {
             dropRequiresTool(block, block.asItem(), TFCTags.Items.TOOLS_SHARP);
@@ -416,6 +405,20 @@ public class BuiltinBlockLootTables extends BlockLootSubProvider implements Acce
                     .add(
                         lootTableItem(result)
                             .when(hasProperty(block.get(), WildCropBlock.MATURE, true))
+                    )
+                    .when(survivesExplosion())
+            );
+    }
+
+    private static LootTable.Builder createHerbCrop(Supplier<Block> block, ItemLike result)
+    {
+        return LootTable.lootTable()
+            .withPool(
+                lootPool()
+                    .add(
+                        lootTableItem(result)
+                            .when(hasProperty(block.get(), TFCBlockStateProperties.AGE_1, 1))
+                            .apply(setCount(4))
                     )
                     .when(survivesExplosion())
             );

@@ -1,6 +1,6 @@
 {
   "ingredient": "#firmalife:all_iron_greenhouse",
-  "tier": 15,
+  "temperature_boost": 20,
   "translation_key": {
     "translate": "greenhouse.firmalife.iron"
   }

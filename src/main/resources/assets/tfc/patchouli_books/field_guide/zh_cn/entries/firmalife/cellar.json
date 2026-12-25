@@ -6,13 +6,13 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(thing)地窖$()是一个由$(l:firmalife/climate_station)气象站$()控制的多方块结构。地窖多方块结构唯一的要求是，它必须是一个由$(thing)密封砖$()或$(thing)密封门$()在所有侧面完全封闭的空间。气象站必须放置在地窖的第一层，并紧贴墙面。"
+      "text": "地窖是由$(l:firmalife/climate_station)气象站$()控制的多方块结构。地窖的唯一要求是由$(thing)密封砖块$()或$(thing)密封砖门$()四面围成一个封闭空间。气象站必须放在地窖第一层并接触墙壁。"
     },
     {
       "type": "patchouli:multiblock",
       "multiblock_id": "firmalife:cellar",
-      "name": "地窖的一个示例",
-      "text": "这只是你可以建造的无数种地窖的一个例子!",
+      "name": "一个示例地窖",
+      "text": "这只是众多地窖结构中的一个示例！",
       "enable_visualize": true
     },
     {
@@ -22,11 +22,17 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(thing)蜂蜡$()可以通过$(l:firmalife/beekeeping)养蜂$()获得。$(br)地窖可用于$(l:firmalife/cheese#aging)奶酪熟化$()。"
+      "text": "存放在有效地窖中的食物会获得$(thing)在地窖中$()词条，使衰减倍率降为 0.5 倍（保质期翻倍）。该效果适用于食物架、悬挂架、TFC 大桶、TFC 大缸、Firmalife的大酒桶，以及 TFC Wooden Item Barrels 附加模组的物品桶。食物离开地窖后词条会被移除。地窖没有基于温度的额外加成，在任何气候下效果都相同。",
+      "title": "地窖保存"
     },
     {
       "type": "patchouli:text",
-      "text": "The cellar is used for food preservation, for example by using $(l:firmalife/food_shelves)Food Shelves$() and $(l:firmalife/hangers)Hangers$(). The cellar performs better in environments with cooler average temperatures for food preservation. Below $(flcfg:cellarLevel2Temperature), decay modifiers work slightly better. Below $(flcfg:cellarLevel3Temperature), they perform much better."
+      "text": "食物架和悬挂架是地窖中保存食物的最佳方式。在有效地窖中，食物同时获得$(thing)放在架子上$()/$(thing)挂在架子上$()词条（0.4 倍）和$(thing)在地窖中$()词条（0.5 倍），总衰减倍率为 0.2 倍。在有效地窖之外它们不提供保存加成，也不受温度影响。",
+      "title": "食物架与悬挂架"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)蜂蜡$()来自$(l:firmalife/beekeeping)养蜂$()。$(br)地窖用于$(l:firmalife/cheese#aging)奶酪熟成$()，以及配合$(l:firmalife/food_shelves)食物架$()和$(l:firmalife/hangers)悬挂架$()保存食物。"
     }
   ],
   "read_by_default": true,

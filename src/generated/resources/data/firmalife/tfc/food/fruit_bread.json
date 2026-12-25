@@ -1,0 +1,10 @@
+{
+  "decay_modifier": 1.5,
+  "fruit": 0.75,
+  "grain": 1.2,
+  "hunger": 4,
+  "ingredient": {
+    "item": "firmalife:food/fruit_bread"
+  },
+  "saturation": 2.5
+}

@@ -11,9 +11,6 @@ import com.eerussianguy.firmalife.common.FLCreativeTabs;
 import com.eerussianguy.firmalife.common.FLHelpers;
 import com.eerussianguy.firmalife.common.blockentities.CompostTumblerBlockEntity;
 import com.eerussianguy.firmalife.common.blocks.FLBlocks;
-import com.eerussianguy.firmalife.common.blocks.greenhouse.PlanterType;
-import com.eerussianguy.firmalife.common.capabilities.bee.GeneticDisease;
-import com.eerussianguy.firmalife.common.capabilities.bee.ParasiticInfection;
 import com.eerussianguy.firmalife.common.capabilities.wine.WineType;
 import com.eerussianguy.firmalife.common.items.FLItems;
 import com.eerussianguy.firmalife.common.util.FoodAge;
@@ -126,7 +123,7 @@ public final class FLClientSelfTests
             error |= validateTranslation(LOGGER, missingTranslations, tab.getDisplayName());
         }
 
-        error |= Stream.of(FoodAge.class, PlanterType.class, CompostTumblerBlockEntity.AdditionType.class, WineType.class, GeneticDisease.class, ParasiticInfection.class)
+        error |= Stream.of(FoodAge.class, CompostTumblerBlockEntity.AdditionType.class, WineType.class)
             .flatMap(claz -> Stream.of(claz.getEnumConstants()))
             .anyMatch(constant -> validateTranslation(LOGGER, missingTranslations, FLHelpers.translateEnum(constant)));
 

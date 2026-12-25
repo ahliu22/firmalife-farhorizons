@@ -1,7 +1,12 @@
 {
   "__comment__": "This file was automatically created by mcresources",
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "firmalife:item/food/nightshade_berry"
-  }
+  "parent": "firmalife:item/not_dried/nightshade_berry",
+  "overrides": [
+    {
+      "predicate": {
+        "firmalife:dry": 1
+      },
+      "model": "firmalife:item/dried/nightshade_berry"
+    }
+  ]
 }

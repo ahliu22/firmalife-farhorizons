@@ -10,11 +10,12 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(thing)Butter is the base of many such foods. Using a $(l:firmalife/mixing_bowl)Mixing Bowl$(), combine 1000 mB of $(thing)Cream$() with one item of $(thing)Salt$(). Cream is made by sealing 1000 mB of milk in a barrel with a $(l:firmalife/cheese#cheesecloth)Cheesecloth$()."
+      "text": "$(thing)Butter$() is the base of many such foods. Using a $(l:firmalife/mixing_bowl)Mixing Bowl$(), combine 1000 mB of $(thing)Cream$() with one item of $(thing)Salt$(). Cream is made by sealing 1000 mB of milk in a barrel with a $(l:firmalife/cheese#cheesecloth)Cheesecloth$()."
     },
     {
       "type": "patchouli:text",
-      "text": "One useful meal is the $(thing)Pie$(). In your mixing bowl, combine butter, flower, and a sweetener (sugar, honey) to make $(thing)Pie Dough$(). To directly make $(thing)Pumpkin Pie$(), mix in an egg, two pumpkin chunks, and sweetener. Craft it with a $(thing)Pie Pan$() and bake it in an $(l:firmalife/ovens)Oven$() to complete the recipe."
+      "text": "One useful meal is the $(thing)Pie$(). In your mixing bowl, combine Butter, Flour, a Sweetener (sugar or honey), and 1000 mB of Water to make $(thing)Pie Dough$(). Combine Pie Dough with $(thing)Preserves$() to make a $(thing)Filled Pie$(), or make $(thing)Pumpkin Pie Dough$() from an Egg, two Pumpkin Chunks, Spiced Flour, and a Sweetener. Bake a Filled Pie or Raw Pumpkin Pie in an $(l:firmalife/ovens)Oven$() at 400°C for 1000 ticks. $(thing)No special pan is needed, and none is returned.$()",
+      "title": "Pie"
     },
     {
       "type": "patchouli:crafting",
@@ -24,12 +25,12 @@
     {
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/food/raw_pumpkin_pie",
-      "text": "$(thing)Pie Pans$() can be smithed in an Anvil from $(thing)Cast Iron$()."
+      "text": "Raw Pumpkin Pie is crafted directly from Pumpkin Pie Dough."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/food/filled_pie",
-      "text": "Pie Dough, Preserves, and a Pie Pan will net you a $(thing)Filled Pie$(), which can then be finished in the oven for a delicious pie."
+      "text": "Pie Dough and any Preserves make a Filled Pie, which can then be baked in the oven."
     }
   ],
   "read_by_default": true,

@@ -40,20 +40,9 @@ public interface HeatingRecipes extends Recipes
         remove("heating/food/oat_bread");
 
         cookFood(FLFood.MASA, FLFood.CORN_TORTILLA);
+        cookFood(FLFood.CHESTNUT_FLATBREAD_DOUGH, FLFood.CHESTNUT_FLATBREAD);
         cookFood(FLFood.BACON, FLFood.COOKED_BACON);
         cookFood(Ingredient.of(FLTags.Items.BREAD_SLICES), FLFood.TOAST);
-
-        // Misc metal items
-        heat(
-            FLBlocks.COPPER_PIPE,
-            new FluidStack(fluidOf(Metal.COPPER), 25),
-            1080
-        );
-        heat(
-            FLBlocks.OXIDIZED_COPPER_PIPE,
-            new FluidStack(fluidOf(Metal.COPPER), 25),
-            1080
-        );
 
         // Metal blocks & items
         FLItems.METAL_ITEMS.forEach((metal, items) -> items.forEach((type, item) ->

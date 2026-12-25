@@ -1,0 +1,15 @@
+{
+  "type": "firmalife:item_only_barrel",
+  "input_item": {
+    "count": 1,
+    "item": "firmalife:cracked_coconut"
+  },
+  "output_fluid": {
+    "amount": 100,
+    "id": "firmalife:coconut_water"
+  },
+  "output_item": {
+    "count": 1,
+    "id": "firmalife:cracked_coconut_empty"
+  }
+}

@@ -6,8 +6,10 @@ import com.eerussianguy.firmalife.common.blockentities.FLBlockEntities;
 import com.eerussianguy.firmalife.common.blocks.FLBlocks;
 import com.eerussianguy.firmalife.common.items.FLFood;
 import com.eerussianguy.firmalife.common.items.FLItems;
+import com.eerussianguy.firmalife.common.items.FLPlantableBlockItem;
 import com.eerussianguy.firmalife.common.util.FLClimateRanges;
 import com.eerussianguy.firmalife.common.util.FLFruit;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -58,6 +60,11 @@ public final class FLFruitBlocks
             return new FLFruitTreeLeavesBlock(ExtendedProperties.of().mapColor(FruitTreeLeavesBlock::getMapColor).strength(0.5F).sound(SoundType.GRASS).randomTicks().noOcclusion().blockEntity(FLBlockEntities.BERRY_BUSH).flammableLikeLeaves(), product, stages, FLClimateRanges.FRUIT_TREES.get(this), color);
         }
 
+        public BlockItem createItem(Block block)
+        {
+            return new FLPlantableBlockItem(block, FLClimateRanges.FRUIT_TREES.get(this), stages);
+        }
+
         public Block createBranch()
         {
             return new FruitTreeBranchBlock(ExtendedProperties.of().mapColor(MapColor.WOOD).sound(SoundType.SCAFFOLDING).randomTicks().strength(1.0f).flammableLikeLogs(), FLClimateRanges.FRUIT_TREES.get(this));
@@ -72,7 +79,7 @@ public final class FLFruitBlocks
     public enum StationaryBush
     {
         PINEAPPLE(FLItems.FRUITS.get(FLFruit.PINEAPPLE), DORMANT, DORMANT, HEALTHY, HEALTHY, HEALTHY, HEALTHY, FLOWERING, FLOWERING, FRUITING, DORMANT, DORMANT, DORMANT),
-        NIGHTSHADE(FLItems.NIGHTSHADE_BERRY, DORMANT, HEALTHY, HEALTHY, HEALTHY, HEALTHY, HEALTHY, FLOWERING, FRUITING, DORMANT, DORMANT, DORMANT, DORMANT);
+        NIGHTSHADE(FLItems.FRUITS.get(FLFruit.NIGHTSHADE_BERRY), DORMANT, HEALTHY, HEALTHY, HEALTHY, HEALTHY, HEALTHY, FLOWERING, FRUITING, DORMANT, DORMANT, DORMANT, DORMANT);
 
         private final Supplier<Item> product;
         private final Lifecycle[] stages;
@@ -86,6 +93,11 @@ public final class FLFruitBlocks
         public Block create()
         {
             return new StationaryBerryBushBlock(ExtendedProperties.of().strength(0.6f).noOcclusion().randomTicks().sound(SoundType.SWEET_BERRY_BUSH).blockEntity(FLBlockEntities.BERRY_BUSH).flammableLikeLeaves(), product, stages, FLClimateRanges.STATIONARY_BUSHES.get(this));
+        }
+
+        public BlockItem createItem(Block block)
+        {
+            return new FLPlantableBlockItem(block, FLClimateRanges.STATIONARY_BUSHES.get(this), stages);
         }
     }
 }

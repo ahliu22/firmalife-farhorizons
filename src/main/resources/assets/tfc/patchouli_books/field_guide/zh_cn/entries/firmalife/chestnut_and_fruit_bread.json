@@ -1,0 +1,59 @@
+{
+  "__comment__": "This file was automatically created by mcresources",
+  "name": "栗子面包与水果面包",
+  "category": "tfc:firmalife",
+  "icon": "firmalife:food/chestnut_bread",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "只有$(thing)烤栗子$()可以磨成$(thing)栗子面粉$()；生栗子不能使用。把烤栗子放入$(thing)手推磨$()即可得到栗子面粉，它是Firmalife中栗子面包的基础。"
+    },
+    {
+      "type": "tfc:quern_recipe",
+      "text": "烤栗子磨成栗子面粉。",
+      "recipe": "firmalife:quern/chestnut_flour_from_roasted_chestnuts"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)栗子面饼$()由栗子面粉和 100mB 水制成，不需要盐。把面团用任意群峦加热方式（例如篝火）加热到 200°C 即可，不需要烤炉。栗子面饼可以整张作为栗子面包三明治的面包。",
+      "title": "栗子面饼"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "firmalife:crafting/food/chestnut_flatbread_dough",
+      "text": "栗子面粉和水可以做成栗子面饼面团。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)栗子面包$()由栗子面粉、100mB 酵母和甜味剂制成，一次产出 4 个栗子发酵面团。把面团放入烤炉以 200°C 烤 1000 刻即可。用刀切烤好的面包，可以得到 2 个$(thing)栗子面包片$()。",
+      "title": "栗子面包"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "firmalife:crafting/food/chestnut_dough",
+      "recipe2": "firmalife:crafting/food/chestnut_slice"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "制作$(thing)栗子面包三明治$()时，用刀配合 2 份栗子面包（栗子面包、栗子面饼或栗子面包片）和 1 至 3 份三明治馅料。制作$(thing)栗子果酱三明治$()时，再加入果酱或果脯，并可选择加入果酱三明治馅料。三明治会继承馅料的营养。",
+      "title": "栗子面包三明治"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)水果面包$()由任意$(thing)发酵面团$()（$(thing)firmalife:foods/fermented_doughs$() 标签：小麦、黑麦、大麦、大米、玉米、燕麦发酵面团以及栗子发酵面团）和任意水果制成：把它们混合成水果面包面团，再放入烤炉以 200°C 烤 1000 刻。用刀切烤好的水果面包，可以得到 2 个$(thing)水果面包切片$()。水果面包及其切片属于面包，不用于栗子面包三明治配方，但可以用于通用三明治。",
+      "title": "水果面包"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "firmalife:crafting/food/fruit_bread_dough",
+      "recipe2": "firmalife:crafting/food/fruit_bread_slice"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "三明治原料面包与三明治",
+      "text": "Firmalife新增了$(thing)三明治原料面包$()标签（$(thing)firmalife:foods/sandwich_breads$()），包含各种面饼、面包、面包片、吐司、果酱吐司、黄油吐司、大蒜吐司和水果面包。新的$(thing)三明治$()可以用刀、2 份该标签中的面包和 1 至 3 份三明治馅料制作；也可以加入果酱或果脯制作果酱三明治版本。三明治会继承面包和馅料的营养，数值参考原版群峦三明治。$(br2)这个通用三明治是$(thing)备用配方$()：只有在所用的两种面包无法制作群峦传说或Firmalife的专属三明治时才会使用。2 个相同的黑麦面包（或 2 个相同的黑麦面包片/黑麦面饼）仍会做出黑麦面包三明治；而把黑麦面包和果酱吐司混搭，就只能做出通用三明治。"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 10
+}

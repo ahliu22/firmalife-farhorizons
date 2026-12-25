@@ -93,7 +93,7 @@ public class DataEntryPoint
             tags.tag(DamageTypeTags.BYPASSES_EFFECTS).add(FLDamageTypes.SWARM);
         });
         tags(event, FoodTraits.KEY, lookup, (provider, tags) -> {
-            tags.tag(FLTags.Traits.WINE).add(FLFoodTraits.BEE_POLLINATED.getKey(), FLFoodTraits.GRAVEL_GROWN.getKey(), FLFoodTraits.DIRT_GROWN.getKey(), FLFoodTraits.SLOPE_GROWN.getKey());
+            tags.tag(FLTags.Traits.WINE).add(FLFoodTraits.BEE_POLLINATED.getKey());
         });
 
         add(event, new BuiltinLootModifiers(output, lookup));
@@ -119,6 +119,7 @@ public class DataEntryPoint
                 add("chocolate", new Drinkable(FluidIngredient.of(FLFluids.EXTRA_FLUIDS.get(ExtraFluid.CHOCOLATE).getSource()), 0, false, FoodData.ofDrink(10, 0), List.of()));
                 add("yak_milk", new Drinkable(FluidIngredient.of(FLFluids.EXTRA_FLUIDS.get(ExtraFluid.YAK_MILK).getSource()), 0, false, FoodData.ofDrink(10, 0), List.of()));
                 add("goat_milk", new Drinkable(FluidIngredient.of(FLFluids.EXTRA_FLUIDS.get(ExtraFluid.GOAT_MILK).getSource()), 0, false, FoodData.ofDrink(10, 0), List.of()));
+                add("coconut_water", new Drinkable(FluidIngredient.of(FLFluids.EXTRA_FLUIDS.get(ExtraFluid.COCONUT_WATER).getSource()), 0, false, FoodData.ofDrink(10, 0), List.of()));
             }
         });
         add(event, new BuiltinGreenhouseTypes(output, lookup));

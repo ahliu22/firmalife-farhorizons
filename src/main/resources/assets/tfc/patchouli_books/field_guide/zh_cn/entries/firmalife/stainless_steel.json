@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(thing)不锈钢$()和$(thing)铬$()是群峦生活模组添加的$(thing)钢级$()金属。它们用于建造$(l:firmalife/greenhouse)不锈钢温室$()。"
+      "text": "$(thing)不锈钢$()和$(thing)铬$()是Firmalife添加的$(thing)钢级$()金属，用于建造$(l:firmalife/greenhouse)不锈钢温室$()。"
     },
     {
       "type": "patchouli:spotlight",
@@ -19,7 +19,7 @@
       "type": "patchouli:spotlight",
       "item": "firmalife:ore/small_chromite",
       "link_recipes": false,
-      "text": "铬铁矿是一种熔炼后可获得铬的矿石。它存在于$(thing)侵入岩$()和$(thing)变质岩$()中。"
+      "text": "铬铁矿是一种熔炼后可获得铬的矿石，存在于$(thing)侵入岩$()和$(thing)变质岩$()中。"
     },
     {
       "type": "patchouli:text",

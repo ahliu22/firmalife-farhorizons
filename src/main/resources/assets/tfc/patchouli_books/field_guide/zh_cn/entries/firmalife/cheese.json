@@ -6,22 +6,22 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "在群峦生活模组中制作$(thing)奶酪$()比在原版群峦中稍复杂一些。新增了两种奶：$(thing)牦牛奶$()和$(thing)山羊奶$()。它们分别通过挤取$(l:mechanics/animal_husbandry#yak)牦牛$()和$(l:mechanics/animal_husbandry#goat)山羊$()获得。挤取$(l:mechanics/animal_husbandry#cow)奶牛$()获得的仍是原来的奶。"
+      "text": "在Firmalife中制作$(thing)奶酪$()比原版群峦传说稍复杂一些。这里新增了两种奶：$(thing)牦牛奶$()和$(thing)山羊奶$()，分别通过给$(l:food/animal_husbandry#yak)牦牛$()和$(l:food/animal_husbandry#goat)山羊$()挤奶获得。给$(l:food/animal_husbandry#cow)奶牛$()挤奶仍然得到普通牛奶。"
     },
     {
       "type": "patchouli:text",
-      "text": "和通常一样，奶首先要$(thing)凝固$()。要使奶凝固，你需要$(thing)凝乳酶$()。凝乳酶来自$(thing)反刍$()动物的胃。这包括$(l:mechanics/animal_husbandry#yak)牦牛$()、$(l:mechanics/animal_husbandry#cow)奶牛$()、$(l:mechanics/animal_husbandry#sheep)绵羊$()、$(l:mechanics/animal_husbandry#goat)山羊$()和$(l:mechanics/animal_husbandry#musk_ox)麝牛$()。要使奶凝固，需将其与凝乳酶一起在$(l:mechanics/barrels)大桶$()中密封4小时。"
+      "text": "和往常一样，必须先把奶$(thing)凝固$()。凝固奶需要$(thing)凝乳酶$()，它来自$(thing)反刍动物$()的胃，包括$(l:food/animal_husbandry#yak)牦牛$()、$(l:food/animal_husbandry#cow)奶牛$()、$(l:food/animal_husbandry#sheep)绵羊$()、$(l:food/animal_husbandry#goat)山羊$()和$(l:food/animal_husbandry#musk_ox)麝牛$()。把奶和凝乳酶密封在大桶中 4 小时即可凝固。"
     },
     {
       "type": "patchouli:crafting",
       "anchor": "cheesecloth",
       "recipe": "firmalife:crafting/cheesecloth",
-      "text": "凝固后的奶和$(thing)奶酪布$()一起密封在大桶中就可以制成$(thing)凝乳$()。奶酪布是不能重复使用的。"
+      "text": "凝固的奶还需要与$(thing)奶酪布$()一起密封在大桶中，才能制成$(thing)凝乳$()。奶酪布无法重复使用。"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/cheddar_wheel",
-      "text": "现在你可以制造$(thing)干酪$()了。你可以用$(thing)牦牛奶凝乳$()制作$(thing)西藏干酪$()，用$(thing)山羊奶凝乳$()制作$(thing)法式干酪$()，以及用$(thing)牛奶凝乳$()制作$(thing)英格兰切达干酪$()。"
+      "text": "接下来，如果你想制作干奶酪，可以用$(thing)牦牛奶凝乳$()制作$(thing)西藏干奶酪轮$()，用$(thing)山羊奶凝乳$()制作$(thing)法国山羊奶酪轮$()，用$(thing)牛奶凝乳$()制作$(thing)英国切达奶酪轮$()。"
     },
     {
       "type": "patchouli:crafting",
@@ -30,16 +30,16 @@
     },
     {
       "type": "patchouli:text",
-      "text": "你的另一个选择是制作$(thing)鲜奶酪$()。这些是通过将凝乳密封在一桶$(thing)盐水$()中制成的。你可以用$(thing)牦牛奶凝乳$()制作$(thing)喜马拉雅奶酪$()，用$(thing)山羊奶凝乳$()制作$(thing)希腊菲达奶酪$()，以及用$(thing)牛奶凝乳$()制作$(thing)荷兰高达奶酪$()。"
+      "text": "另一种选择是制作鲜奶酪：把凝乳密封在装有$(thing)盐水$()的大桶中即可。用$(thing)牦牛奶凝乳$()可以制作$(thing)西藏软奶酪轮$()，用$(thing)山羊奶凝乳$()可以制作$(thing)希腊菲达奶酪轮$()，用$(thing)牛奶凝乳$()可以制作$(thing)荷兰高达奶酪轮$()。"
     },
     {
       "type": "patchouli:text",
       "anchor": "aging",
-      "text": "Cheese wheels are blocks that should be placed in order to help them last. To improve their quality and shelf life, cheese wheels should be $(thing)Aged$() in a $(l:firmalife/cellar)Cellar$(). In order to obtain edible cheese from a cheese wheel, it should be sliced off the wheel by clicking $(item)$(k:key.use)$() with a $(thing)Knife$(). If the block is simply broken, the aging is lost!$(br2)A full wheel becomes $(thing)Aged$() after $(flcfg:cheeseAgedDays) in a cellar, and $(thing)Vintage$() after $(flcfg:cheeseVintageDays)."
+      "text": "奶酪轮是应放置在世界中的方块，以延长保存时间。为提高品质和保质期，应把奶酪轮放在$(l:firmalife/cellar)地窖$()中$(thing)熟成$()。用$(thing)刀$()对奶酪轮按 $(item)$(k:key.use)$() 切下一片，才能获得可食用的奶酪；如果直接破坏方块，熟成进度会丢失！$(br2)完整奶酪轮在地窖中经过 $(flcfg:cheeseAgedDays) 后变为$(thing)陈年的$()，经过 $(flcfg:cheeseVintageDays) 后变为$(thing)典藏的$()。"
     },
     {
       "type": "tfc:multimultiblock",
-      "text": "一块荷兰高达干酪轮的熟化阶段：$(thing)新鲜$()、$(thing)熟成$()和$(thing)陈年$()。",
+      "text": "荷兰高达奶酪轮的熟成阶段：$(thing)新鲜的$()、$(thing)陈年的$()和$(thing)典藏的$()。",
       "multiblocks": [
         {
           "pattern": [
@@ -84,20 +84,20 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Making curds leaves $(thing)Whey$() behind in the barrel. Seal the whey with a $(thing)Cheesecloth$() to make $(thing)Ricotta$()."
+      "text": "制作凝乳会在桶中留下$(thing)乳清$()。用$(thing)奶酪布$()密封乳清，就能制成$(thing)意大利瑞可塔乳清奶酪$()。"
     },
     {
       "type": "patchouli:text",
-      "text": "$(thing)Mozzarella$() is made without rennet. Pour $(thing)Vinegar$() into a barrel of milk to curdle it into $(thing)Milk Vinegar$(), then seal that with a $(thing)Cheesecloth$()."
+      "text": "$(thing)意大利马苏里拉奶酪$()不需要凝乳酶。把$(thing)醋$()倒入装有奶的大桶中，使其凝固成$(thing)醋奶$()，然后用$(thing)奶酪布$()密封即可。"
     },
     {
       "type": "patchouli:text",
-      "text": "$(thing)Blue Cheese$() needs $(thing)Blue Mold$(). Culture it by sealing $(thing)rotten bread$() and water in a barrel, which yields four mold."
+      "text": "$(thing)蓝纹奶酪$()需要$(thing)青霉菌$()。把$(thing)腐烂的面包$()和水密封在大桶中培养，可以得到四份青霉菌。"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/blue_wheel",
-      "text": "Make $(thing)Blue Cheese$() by crafting $(thing)Milk Curd$() with $(thing)Salt$() and $(thing)Blue Mold$(), or by $(item)$(k:key.use)$() Blue Mold on any fresh cheese wheel."
+      "text": "把$(thing)牛奶凝乳$()与$(thing)盐$()和$(thing)青霉菌$()合成，或在任意新鲜奶酪轮上按 $(item)$(k:key.use)$() 使用青霉菌，即可制作$(thing)蓝纹奶酪$()。"
     }
   ],
   "read_by_default": true,

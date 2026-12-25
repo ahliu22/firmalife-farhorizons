@@ -46,7 +46,7 @@ neoForge {
 }
 
 base {
-    archivesName.set("Firmalife-NeoForge-$minecraftVersion")
+    archivesName.set("Firmalife-Far Horizons Edition")
     group = "com.eerussianguy.firmalife"
     version = modVersion
 }

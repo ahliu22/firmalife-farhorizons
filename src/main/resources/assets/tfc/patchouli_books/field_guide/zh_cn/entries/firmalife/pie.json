@@ -6,30 +6,31 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "群峦生活模组允许制作各式各样的美味烘焙食品。本章将为你提供所需的一切知识，让你开始为早餐、午餐和晚餐享用美味而富有创意的餐点。"
+      "text": "Firmalife可以制作多种美味的烘焙食品。本章将介绍制作各种美味餐点所需的一切。"
     },
     {
       "type": "patchouli:text",
-      "text": "$(thing)黄油$()是许多这类食品的基础。使用一个$(l:firmalife/mixing_bowl)搅拌碗$()，将1000 mB的$(thing)奶油$()与一份$(thing)盐$()混合。奶油是通过将1000 mB牛奶与一块$(l:firmalife/cheese#cheesecloth)奶酪布$()一同密封在桶中制成的。"
+      "text": "$(thing)黄油$()是许多这类食物的基础。在$(l:firmalife/mixing_bowl)搅拌碗$()中，把 1000mB $(thing)奶油$()和一份$(thing)盐$()混合，即可制成黄油。奶油则是把 1000mB 牛奶和$(l:firmalife/cheese#cheesecloth)奶酪布$()密封在大桶中制成的。"
     },
     {
       "type": "patchouli:text",
-      "text": "一种实用的餐点是$(thing)馅饼$()。在你的搅拌碗中，混合黄油、面粉和一种甜味剂（糖、蜂蜜）来制作$(thing)馅饼面团$()。若要直接制作$(thing)南瓜馅饼$()，则需混合一个鸡蛋、两块南瓜块、面粉和甜味剂。将其与一个$(thing)馅饼烤盘$()合成，然后在$(l:firmalife/ovens)烤炉$()中烘烤，即可完成配方。"
+      "text": "一种实用的餐点是$(thing)馅饼$()。在搅拌碗中把黄油、面粉、甜味剂（糖或蜂蜜）和 1000mB 水混合成$(thing)馅饼面团$()。把馅饼面团和$(thing)果脯$()结合，可以做成$(thing)填充的馅饼$()；也可以用鸡蛋、两块南瓜块、$(thing)香料面粉$()和甜味剂做成$(thing)南瓜派面团$()。把填充的馅饼或$(thing)生南瓜派$()放入$(l:firmalife/ovens)烤炉$()，以 400°C 烤 1000 刻。$(thing)不需要特殊烤盘，也不会返还任何容器。$()",
+      "title": "馅饼"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/spice/allspice",
-      "text": "香料面粉用于制作南瓜派。$(l:firmalife/herbs_and_spices)多香果$()是一种生长在温暖、湿度适中的气候中的草药。"
+      "text": "$(thing)香料面粉$()用于制作南瓜派。$(l:firmalife/herbs_and_spices)全香子$()是一种生长在温暖、适度湿润气候中的香草。"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/food/raw_pumpkin_pie",
-      "text": "$(thing)馅饼烤盘$()可以在砧上用$(thing)铸铁$()锻造而成。"
+      "text": "$(thing)生南瓜派$()直接由南瓜派面团合成。"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/food/filled_pie",
-      "text": "面团、果酱和一个馅饼烤盘可以让你获得一个$(thing)已填充的馅饼$()，随后放入烤炉完成制作，即可得到一个美味的馅饼。"
+      "text": "馅饼面团和任意果脯可以做成$(thing)填充的馅饼$()，然后放入烤炉烘烤。"
     }
   ],
   "read_by_default": true,

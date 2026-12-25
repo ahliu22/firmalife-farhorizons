@@ -1,0 +1,59 @@
+{
+  "__comment__": "This file was automatically created by mcresources",
+  "name": "Mallets, Nuts, and Coconuts",
+  "category": "tfc:firmalife",
+  "icon": "firmalife:copper_mallet",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)Mallets$() are tools used to knock nuts and coconuts out of tree trunks. There are nine metal mallets: copper, bronze, bismuth bronze, black bronze, wrought iron, steel, black steel, blue steel, and red steel. All of them harvest the same items and only differ in durability and melting value."
+    },
+    {
+      "type": "tfc:knapping_recipe",
+      "text": "A $(thing)Mallet Mold$() is knapped from 5 clay, then fired at 1399°C. Copper, bronze, bismuth bronze, and black bronze heads can be cast in the mold with 100mB of metal. All nine heads can also be forged on an anvil from an ingot with the Punch Last and Shrink Not Last rules.",
+      "recipe": "firmalife:knapping/unfired_mallet_mold"
+    },
+    {
+      "type": "tfc:anvil_recipe",
+      "text": "A mallet head and any wooden twig or rod can be crafted into a mallet. The anvil recipe is shown for a copper mallet head; all nine metals work the same way.",
+      "recipe": "firmalife:anvil/copper_mallet_head"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "firmalife:crafting/copper_mallet",
+      "text": "Mallet heads are combined with a wooden twig/rod to make a mallet."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Right-click a natural oak, chestnut, hickory, pine, or palm log (or stripped log) with a mallet. Only natural logs can be harvested: player-placed logs and leaves will not work, and the mallet tells you when a tree block cannot produce edible nuts. Harvesting is only possible during the local hemisphere's September through November. Each attempt has a 30% chance to succeed, consumes 1 durability, and has a short cooldown (longer on success); a failed attempt tells you that your hand slipped. Outside the season, the mallet does not lose durability and tells you it is not the season.",
+      "title": "Harvesting with a Mallet"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Natural oak logs drop $(thing)Acorns$(), chestnut logs drop $(thing)Chestnuts$(), hickory logs drop $(thing)Pecans$(), pine logs drop $(thing)Pine Nuts$(), and palm logs drop $(thing)Coconuts$(). Raw nuts decay faster than roasted ones; roast them in an Oven at 400°C for 1000 ticks. Both raw and roasted nuts can be used as ingredients in $(thing)sandwiches$(), $(thing)salads$(), and $(thing)soups$().",
+      "title": "Nuts"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "firmalife:crafting/food/trail_mix",
+      "text": "Combine 2 Roasted Nuts and 2 Fruits (fresh or dried) to make 2 $(thing)Trail Mix$(). Traces of shredded coconut count as fruit."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A $(thing)Sunflower$() plant can be crafted into 3 $(thing)Sunflower Seeds$(). Sunflower seeds, melon seeds, and pumpkin seeds can all be roasted in an Oven at 400°C for 1000 ticks. Raw sunflower seeds and roasted sunflower, melon, and pumpkin seeds can be used as ingredients in $(thing)sandwiches$(), $(thing)salads$(), and $(thing)soups$().",
+      "title": "Seeds"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)Coconuts$() are obtained from natural palm logs with a mallet. Use a $(thing)Chisel$() on a coconut to crack it open, then seal the cracked coconut in a $(thing)Barrel$() to get 100mB of $(thing)Coconut Water$() and an empty cracked coconut. Coconut water is drinkable. Use a chisel on the empty cracked coconut to get 1 $(thing)Shredded Coconut$(), which counts as a fruit and can be used in trail mix and fruit bread. Coconut Water can be mixed with any milk at a 9:1 ratio in a Barrel to make $(thing)Coconut Milk$(); soak $(thing)Pineapple Chunks$() in 100mB of Coconut Milk to make $(thing)Coconut Milk Pineapple Chunks$().",
+      "title": "Coconuts"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Mallet heads and mallets can be melted in TFC heating devices: each returns 100mB of its metal. Wrought iron mallets and heads return cast iron instead. Mallets lose metal proportional to their remaining durability, while mallet heads always return the full 100mB.",
+      "title": "Melting Mallets"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 9
+}

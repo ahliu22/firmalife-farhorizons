@@ -26,7 +26,6 @@ public class FLRecipeTypes
     public static final Id<PressRecipe> PRESS = register("press");
     public static final Id<CentrifugeRecipe> CENTRIFUGE = register("centrifuge");
 
-    public static final DeferredHolder<PotOutput.OutputType, PotOutput.OutputType> STINKY_SOUP = POT_OUTPUT_TYPE.register("stinky_soup", () -> StinkySoupRecipe.OUTPUT_TYPE);
     public static final DeferredHolder<PotOutput.OutputType, PotOutput.OutputType> BOWL = POT_OUTPUT_TYPE.register("bowl", () -> BowlPotRecipe.OUTPUT_TYPE);
 
     private static <R extends Recipe<?>> Id<R> register(String name)

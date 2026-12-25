@@ -57,14 +57,14 @@ public class BuiltinBlockTags extends TagsProvider<Block> implements Accessors
     {
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
             .addTag(OVEN_BLOCKS)
-            .addTags(ALL_COPPER_GREENHOUSE, ALL_IRON_GREENHOUSE, STAINLESS_STEEL_GREENHOUSE, PLANTERS)
+            .addTags(ALL_COPPER_GREENHOUSE, ALL_IRON_GREENHOUSE, STAINLESS_STEEL_GREENHOUSE)
             .add2(FLBlocks.CHROMITE_ORES)
             .add(FLBlocks.SEALED_BRICKS, FLBlocks.CHISELED_SEALED_BRICKS, FLBlocks.POLISHED_SEALED_BRICKS, FLBlocks.TILES, FLBlocks.TILE_BRICKS, FLBlocks.RUSTIC_BRICKS, FLBlocks.SEALED_BRICK_WALL, FLBlocks.SEALED_BRICK_TRAPDOOR, FLBlocks.SEALED_BRICK_DOOR, FLBlocks.SEALED_BRICK_LADDER)
-            .add(FLBlocks.PUMPING_STATION, FLBlocks.IRRIGATION_TANK, FLBlocks.SPRINKLER, FLBlocks.FLOOR_SPRINKLER, FLBlocks.COPPER_PIPE, FLBlocks.OXIDIZED_COPPER_PIPE, FLBlocks.COMPOST_TUMBLER)
+            .add(FLBlocks.COMPOST_TUMBLER)
             .addAll(FLBlocks.RUSTIC_BRICK_DECOR)
             .addAll(FLBlocks.TILE_BRICK_DECOR)
             .add(FLBlocks.OVEN_COUNTERTOP)
-            .add(FLBlocks.ASHTRAY, FLBlocks.JARRING_STATION, FLBlocks.PICKER, FLBlocks.SWEEPER, FLBlocks.VAT, FLBlocks.STOVETOP_GRILL, FLBlocks.STOVETOP_POT)
+            .add(FLBlocks.ASHTRAY, FLBlocks.JARRING_STATION, FLBlocks.VAT, FLBlocks.STOVETOP_GRILL, FLBlocks.STOVETOP_POT)
             .add2(FLBlocks.METALS)
             .add(FLBlocks.INSULATED_OVEN_BOTTOM)
             .add(FLBlocks.INSULATED_OVEN_TOP);
@@ -74,7 +74,7 @@ public class BuiltinBlockTags extends TagsProvider<Block> implements Accessors
             .add(FLBlocks.FRUIT_TREE_GROWING_BRANCHES)
             .add(FLBlocks.GREENHOUSE_BLOCKS.get(Greenhouse.TREATED_WOOD))
             .add(FLBlocks.GREENHOUSE_BLOCKS.get(Greenhouse.WEATHERED_TREATED_WOOD))
-            .addTags(FOOD_SHELVES, HANGERS, JARBNETS, KEGS, STOMPING_BARRELS, BARREL_PRESSES, WINE_SHELVES, PLANTERS);
+            .addTags(FOOD_SHELVES, HANGERS, JARBNETS, KEGS, STOMPING_BARRELS, BARREL_PRESSES, WINE_SHELVES);
         tag(BlockTags.MINEABLE_WITH_HOE)
             .add(FLBlocks.FRUIT_TREE_LEAVES)
             .add(FLBlocks.FRUIT_TREE_SAPLINGS)
@@ -98,6 +98,8 @@ public class BuiltinBlockTags extends TagsProvider<Block> implements Accessors
 
         tag(BlockTags.CLIMBABLE).add(FLBlocks.SEALED_BRICK_LADDER);
         tag(BlockTags.STONE_BRICKS).add(FLBlocks.TILE_BRICKS, FLBlocks.RUSTIC_BRICKS, FLBlocks.SEALED_BRICKS);
+        tag(BlockTags.CROPS).add(FLBlocks.HERB_CROPS);
+        tag(BlockTags.MINEABLE_WITH_HOE).add(FLBlocks.HERB_CROPS);
 
         tag(TFCTags.Blocks.THORNY_BUSHES).add(FLBlocks.STATIONARY_BUSHES.get(FLFruitBlocks.StationaryBush.PINEAPPLE));
         tag(TFCTags.Blocks.SINGLE_BLOCK_REPLACEABLE)
@@ -116,8 +118,6 @@ public class BuiltinBlockTags extends TagsProvider<Block> implements Accessors
         tag(OVEN_INSULATION)
             .add(Blocks.BRICKS, Blocks.BRICK_STAIRS, Blocks.BRICK_SLAB, FLBlocks.SEALED_BRICKS.get(), FLBlocks.CHISELED_SEALED_BRICKS.get(), FLBlocks.POLISHED_SEALED_BRICKS.get())
             .addTags(TFCTags.Blocks.CHARCOAL_FORGE_INSULATION, OVEN_BLOCKS);
-        tag(PLANTERS)
-            .add(FLBlocks.LARGE_PLANTER, FLBlocks.QUAD_PLANTER, FLBlocks.BONSAI_PLANTER, FLBlocks.TRELLIS_PLANTER, FLBlocks.HANGING_PLANTER, FLBlocks.HYDROPONIC_PLANTER);
         tag(BEE_RESTORATION_PLANTS)
             .addTag(HERBS)
             .add(
@@ -186,10 +186,8 @@ public class BuiltinBlockTags extends TagsProvider<Block> implements Accessors
         tag(GRAPE_STRINGS).add(FLBlocks.GRAPE_STRING_RED, FLBlocks.GRAPE_STRING_WHITE);
         tag(GRAPE_TRELLIS_POSTS_PLANT).add(FLBlocks.GRAPE_TRELLIS_POST_RED, FLBlocks.GRAPE_TRELLIS_POST_WHITE);
         tag(BUZZING_LEAVES).add(FLBlocks.FRUIT_TREE_LEAVES.get(FLFruitBlocks.Tree.FIG));
-        tag(PIPE_REPLACEABLE).addTags(BlockTags.DIRT, TFCTags.Blocks.GRASS, BlockTags.BASE_STONE_OVERWORLD, Tags.Blocks.GRAVELS, BlockTags.SAND);
         tag(GREENHOUSE_FULL_WALLS)
-            .add(FLBlocks.GREENHOUSE_BLOCKS, Greenhouse.BlockType.WALL)
-            .add(FLBlocks.GREENHOUSE_BLOCKS, Greenhouse.BlockType.PORT);
+            .add(FLBlocks.GREENHOUSE_BLOCKS, Greenhouse.BlockType.WALL);
         tag(GREENHOUSE_PANEL_WALLS).add(FLBlocks.GREENHOUSE_BLOCKS, Greenhouse.BlockType.PANEL_WALL);
         tag(GREENHOUSE_PANEL_ROOFS).add(FLBlocks.GREENHOUSE_BLOCKS, Greenhouse.BlockType.PANEL_ROOF);
 

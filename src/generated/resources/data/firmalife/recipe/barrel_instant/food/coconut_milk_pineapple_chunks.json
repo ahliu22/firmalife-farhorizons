@@ -1,0 +1,23 @@
+{
+  "type": "tfc:barrel_instant",
+  "input_fluid": {
+    "amount": 100,
+    "fluid": "firmalife:coconut_milk"
+  },
+  "input_item": {
+    "type": "tfc:and",
+    "children": [
+      {
+        "item": "firmalife:food/pineapple_chunks"
+      },
+      {
+        "type": "tfc:not_rotten"
+      }
+    ],
+    "count": 1
+  },
+  "output_item": {
+    "count": 1,
+    "id": "firmalife:food/coconut_milk_pineapple_chunks"
+  }
+}

@@ -10,7 +10,6 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-import net.dries007.tfc.client.particle.FluidParticleOption;
 import net.dries007.tfc.client.particle.TFCParticles.Id;
 
 import static com.eerussianguy.firmalife.FirmaLife.MOD_ID;
@@ -20,7 +19,6 @@ public class FLParticles
     public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPE = DeferredRegister.create(Registries.PARTICLE_TYPE, MOD_ID);
 
     public static final Id<SimpleParticleType> GROWTH = register("growth");
-    public static final Id<ParticleType<FluidParticleOption>> SPRINKLER = register("sprinkler", FluidParticleOption::codec, FluidParticleOption::streamCodec);
 
     private static <O extends ParticleOptions> Id<ParticleType<O>> register(
         final String name,

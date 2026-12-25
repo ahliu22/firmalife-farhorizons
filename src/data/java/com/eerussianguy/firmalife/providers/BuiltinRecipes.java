@@ -8,6 +8,7 @@ import java.util.concurrent.CompletableFuture;
 import com.eerussianguy.firmalife.common.FLHelpers;
 import com.eerussianguy.firmalife.recipes.AlloyRecipes;
 import com.eerussianguy.firmalife.recipes.AnvilRecipes;
+import com.eerussianguy.firmalife.recipes.BakeryRecipes;
 import com.eerussianguy.firmalife.recipes.BarrelRecipes;
 import com.eerussianguy.firmalife.recipes.CastingRecipes;
 import com.eerussianguy.firmalife.recipes.CentrifugeRecipes;
@@ -20,6 +21,7 @@ import com.eerussianguy.firmalife.recipes.HeatingRecipes;
 import com.eerussianguy.firmalife.recipes.KnappingRecipes;
 import com.eerussianguy.firmalife.recipes.LoomRecipes;
 import com.eerussianguy.firmalife.recipes.MixingBowlRecipes;
+import com.eerussianguy.firmalife.recipes.NutRecipes;
 import com.eerussianguy.firmalife.recipes.OvenRecipes;
 import com.eerussianguy.firmalife.recipes.PotRecipes;
 import com.eerussianguy.firmalife.recipes.QuernRecipes;
@@ -44,10 +46,12 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.dries007.tfc.common.recipes.HeatingRecipe;
 import net.dries007.tfc.common.recipes.outputs.ItemStackProvider;
 import net.dries007.tfc.util.Helpers;
+import net.dries007.tfc.util.Metal;
 
 public class BuiltinRecipes extends RecipeProvider implements Recipes,
     AlloyRecipes,
     AnvilRecipes,
+    BakeryRecipes,
     BarrelRecipes,
     CastingRecipes,
     CentrifugeRecipes,
@@ -60,6 +64,7 @@ public class BuiltinRecipes extends RecipeProvider implements Recipes,
     KnappingRecipes,
     LoomRecipes,
     MixingBowlRecipes,
+    NutRecipes,
     OvenRecipes,
     PotRecipes,
     QuernRecipes,
@@ -80,6 +85,7 @@ public class BuiltinRecipes extends RecipeProvider implements Recipes,
     private RecipeOutput output;
     private HolderLookup.Provider lookup;
     private final List<BuiltinItemHeat.MeltingRecipe> meltingRecipes;
+    private final List<BuiltinItemHeat.TfcMeltingRecipe> tfcMeltingRecipes;
     final CompletableFuture<?> before;
 
     public BuiltinRecipes(PackOutput output, CompletableFuture<HolderLookup.Provider> registries, CompletableFuture<?> before, BuiltinItemHeat itemHeat)
@@ -87,6 +93,7 @@ public class BuiltinRecipes extends RecipeProvider implements Recipes,
         super(output, registries);
         this.before = CompletableFuture.allOf(before, itemHeat.output());
         this.meltingRecipes = itemHeat.meltingRecipes;
+        this.tfcMeltingRecipes = itemHeat.tfcMeltingRecipes;
     }
 
     @Override
@@ -108,6 +115,7 @@ public class BuiltinRecipes extends RecipeProvider implements Recipes,
         this.output = output;
         alloyRecipes();
         anvilRecipes();
+        bakeryRecipes();
         barrelRecipes();
         castingRecipes();
         chiselRecipes();
@@ -119,6 +127,7 @@ public class BuiltinRecipes extends RecipeProvider implements Recipes,
         knappingRecipes();
         loomRecipes();
         mixingBowlRecipes();
+        nutRecipes();
         ovenRecipes();
         potRecipes();
         quernRecipes();
@@ -137,6 +146,17 @@ public class BuiltinRecipes extends RecipeProvider implements Recipes,
                 new FluidStack(fluidOf(melt.metal()), melt.units()),
                 temperatureOf(melt.metal()),
                 false
+            ));
+        }
+        for (BuiltinItemHeat.TfcMeltingRecipe melt : tfcMeltingRecipes)
+        {
+            final Metal fluidMetal = melt.metal() == Metal.WROUGHT_IRON ? Metal.CAST_IRON : melt.metal();
+            add(nameOf(melt.item()), new HeatingRecipe(
+                Ingredient.of(melt.item()),
+                ItemStackProvider.empty(),
+                new FluidStack(fluidOf(fluidMetal), melt.units()),
+                temperatureOf(melt.metal()),
+                melt.useDurability()
             ));
         }
     }

@@ -26,7 +26,6 @@ import com.eerussianguy.firmalife.common.blocks.KegSubBlock;
 import com.eerussianguy.firmalife.common.blocks.SolarDrierBlock;
 import com.eerussianguy.firmalife.common.blocks.StringBlock;
 import com.eerussianguy.firmalife.common.blocks.greenhouse.ClimateStationBlock;
-import com.eerussianguy.firmalife.common.blocks.greenhouse.PumpingStationBlock;
 import com.eerussianguy.firmalife.common.blocks.oven.AbstractOvenBlock;
 import com.eerussianguy.firmalife.common.blocks.oven.ICure;
 import com.eerussianguy.firmalife.common.blocks.oven.OvenBottomBlock;
@@ -82,7 +81,6 @@ public final class FLTooltips
             register(r, "climate_station", CLIMATE_STATION, ClimateStationBlock.class);
             register(r, "jarbnet", JARBNET, JarbnetBlock.class);
             register(r, "barrel_press", BARREL_PRESS, JarbnetBlock.class);
-            register(r, "pumping_station", BlockEntityTooltips.ROTATING, PumpingStationBlock.class);
             register(r, "pot", POT, StovetopPotBlock.class);
             register(r, "keg", KEG, KegCoreBlock.class);
             register(r, "keg_sub", KEG, KegSubBlock.class);

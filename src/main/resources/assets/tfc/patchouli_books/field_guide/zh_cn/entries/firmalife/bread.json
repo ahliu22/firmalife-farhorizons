@@ -6,24 +6,29 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "想要制作$(thing)面包$()，第一要务就是获取$(thing)酵母$()。要获取初始酵母，可将$(l:firmalife/drying)晒干的水果$()密封在一个装满$(thing)水$()的木桶中。三天后，便会形成$(thing)酵种$()。$(br)从现在起，你可以通过将酵种与$(thing)面粉$()一起密封在桶中来喂养酵母，使其增殖。每100mB酵母加入1份面粉，可以产出600mB酵母。这很划算！"
+      "text": "要制作$(thing)面包$()，首先需要获得$(thing)酵母$()。最初的酵母可以通过把$(l:firmalife/drying)干燥的水果$()密封在装满$(thing)水$()的大桶中来获得。三天后，就会形成$(thing)酵母$()。$(br)此后，只要把酵母和$(thing)面粉$()一起密封在大桶中，就可以喂养酵母并使其增殖：每 100mB 酵母加入 1 份面粉，可产出 600mB 酵母，非常划算！"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/food/barley_dough",
-      "text": "将酵种、甜味剂和面粉混合，可以制成$(thing)面团$()。像平常一样把面团烤熟，就能做出$(thing)面包$()了！"
+      "text": "将酵母、甜味剂和面粉混合，可以制成$(thing)发酵面团$()。像平常一样烤熟，即可做出$(thing)面包$()！"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/food/barley_slice",
       "title": "面包片",
-      "text": "面包烤好后，可以用$(thing)刀$()将其切成$(thing)面包片$()。这些面包片可用于$(l:tfc:mechanics/sandwiches)制作三明治$()，或者烤成$(thing)吐司$()，然后涂抹上$(thing)黄油$()或果酱。"
+      "text": "面包烤好后，可以用$(thing)刀$()切成$(thing)面包片$()。面包片可用于$(l:tfc:food/sandwiches)制作三明治$()，或者烤成$(thing)吐司$()后涂抹$(thing)黄油$()或果酱。"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "firmalife:crafting/food/toast_with_butter",
       "recipe2": "firmalife:crafting/food/toast_with_jam",
       "title": "吐司"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "水果面包与栗子面包",
+      "text": "Firmalife还添加了$(l:firmalife/chestnut_and_fruit_bread)栗子面包与水果面包$()。水果面包由任意发酵面团和任意水果制成，可以切片。栗子面粉由烤栗子磨成，可用于制作栗子面饼、栗子面包和栗子面包三明治。"
     }
   ],
   "read_by_default": true,

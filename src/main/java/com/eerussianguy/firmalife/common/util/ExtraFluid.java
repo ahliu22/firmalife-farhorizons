@@ -7,6 +7,7 @@ public enum ExtraFluid implements StringRepresentable
 {
     YEAST_STARTER(0xFFa79464),
     COCONUT_MILK(0xFFfcfae2),
+    COCONUT_WATER(0xFFe6f2df),
     YAK_MILK(0xFFfcfaec),
     GOAT_MILK(0xFFf6f6eb),
     CURDLED_YAK_MILK(0xFFf9f4d6),

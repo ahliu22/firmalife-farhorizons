@@ -5,7 +5,6 @@ import com.eerussianguy.firmalife.common.blocks.FLBlocks;
 import com.eerussianguy.firmalife.common.items.FLFood;
 import com.eerussianguy.firmalife.common.items.FLFoodTraits;
 import com.eerussianguy.firmalife.common.items.FLItems;
-import com.eerussianguy.firmalife.common.recipes.data.EmptyPanModifier;
 import com.eerussianguy.firmalife.common.util.ExtraFluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.common.NeoForgeMod;
@@ -151,12 +150,16 @@ public interface BarrelRecipes extends Recipes
             .input(fluidOf(ExtraFluid.YEAST_STARTER), 100)
             .output(FLItems.TIRAGE_MIXTURE)
             .instant();
-
-        barrel("wash_foods")
-            .input(FLTags.Items.WASHABLE_FOODS)
-            .input(Fluids.WATER, 100)
-            .output(ItemStackProvider.of(EmptyPanModifier.INSTANCE))
+        barrel()
+            .input(FLTags.Fluids.MILKS, 9)
+            .output(fluidOf(ExtraFluid.COCONUT_MILK), 10)
+            .instantOnAdd(fluidOf(ExtraFluid.COCONUT_WATER));
+        barrel()
+            .input(notRotten(itemOf(FLFood.PINEAPPLE_CHUNKS)))
+            .input(fluidOf(ExtraFluid.COCONUT_MILK), 100)
+            .output(itemOf(FLFood.COCONUT_MILK_PINEAPPLE_CHUNKS))
             .instant();
+
         barrel()
             .input(sized(FLItems.OLIVINE_WINE_BOTTLE))
             .input(Fluids.WATER, 100)

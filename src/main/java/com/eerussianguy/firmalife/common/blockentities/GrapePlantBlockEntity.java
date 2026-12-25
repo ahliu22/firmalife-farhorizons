@@ -10,18 +10,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 import net.dries007.tfc.client.overworld.SolarCalculator;
-import net.dries007.tfc.common.TFCTags;
 import net.dries007.tfc.common.blockentities.TickableBlockEntity;
 import net.dries007.tfc.common.blocks.plant.fruit.Lifecycle;
 import net.dries007.tfc.common.component.food.FoodTrait;
-import net.dries007.tfc.util.Helpers;
 import net.dries007.tfc.util.calendar.Calendars;
 import net.dries007.tfc.util.calendar.ICalendar;
 import net.dries007.tfc.util.calendar.ICalendarTickable;
@@ -42,7 +38,6 @@ public class GrapePlantBlockEntity extends TickableBlockEntity implements ICalen
     private long lastUpdateTick; // The last tick this crop was ticked via the block entity's tick() method. A delta of > 1 is used to detect time skips
     private long lastGrowthTick; // The last tick the crop block was ticked via ICropBlock#growthTick()
     private float growth = 0f;
-    private int[] soilData = new int[] {0, 0, 0, 0, 0}; // grass, gravel, dirt, 0, -1
 
     private boolean hasBees = false;
 
@@ -160,11 +155,6 @@ public class GrapePlantBlockEntity extends TickableBlockEntity implements ICalen
             }
         }
 
-        int dirtCount = soilData[0];
-        int grassCount = soilData[1];
-        int gravelCount = soilData[2];
-        int countAtMinus1 = soilData[3];
-        int countAtZero = soilData[4];
         boolean anyBees = hasBees;
 
         final Direction dir = getStringDirection(level.getBlockState(worldPosition)).getOpposite();
@@ -175,11 +165,6 @@ public class GrapePlantBlockEntity extends TickableBlockEntity implements ICalen
             cursor.move(dir, 2);
             if (level.getBlockEntity(cursor) instanceof GrapePlantBlockEntity plant)
             {
-                dirtCount += plant.soilData[0];
-                grassCount += plant.soilData[1];
-                gravelCount += plant.soilData[2];
-                countAtMinus1 += plant.soilData[3];
-                countAtZero += plant.soilData[4];
                 anyBees |= plant.hasBees;
             }
             else
@@ -193,22 +178,6 @@ public class GrapePlantBlockEntity extends TickableBlockEntity implements ICalen
         {
             traits.add(FLFoodTraits.BEE_POLLINATED);
         }
-        if (dirtCount > gravelCount && dirtCount > grassCount)
-        {
-            traits.add(FLFoodTraits.DIRT_GROWN);
-        }
-        if (gravelCount > dirtCount && gravelCount > grassCount)
-        {
-            traits.add(FLFoodTraits.GRAVEL_GROWN);
-        }
-        // a little bit about the math
-        // each level has 49 blocks
-        // we can say there's probably a slope if there's a bit less blocks than 49 at the level below the plant
-        // and if there's at least some blocks that *are* at the level of the plant
-        if (countAtMinus1 < 33 && countAtZero > 20)
-        {
-            traits.add(FLFoodTraits.SLOPE_GROWN);
-        }
         return traits;
     }
 
@@ -217,65 +186,30 @@ public class GrapePlantBlockEntity extends TickableBlockEntity implements ICalen
         assert level != null;
         final BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
 
-        int dirtCount = 0;
-        int grassCount = 0;
-        int gravelCount = 0;
-        int countAtMinus1 = 0;
-        int countAtZero = 0;
-
         boolean bees = false;
 
-        for (int x = -3; x <= 3; x++)
+        for (int x = -3; x <= 3 && !bees; x++)
         {
-            for (int z = -3; z <= 3; z++)
+            for (int z = -3; z <= 3 && !bees; z++)
             {
                 for (int y = -1; y <= 0; y++)
                 {
                     cursor.setWithOffset(worldPosition, x, y, z);
-                    if (level.isLoaded(cursor))
+                    if (level.isLoaded(cursor) && level.getBlockEntity(cursor) instanceof FLBeehiveBlockEntity hive && hive.getBee().hasQueen())
                     {
-                        final BlockState state = level.getBlockState(cursor);
-                        if (!state.isAir())
-                        {
-                            if (y == -1)
-                                countAtMinus1 += 1;
-                            else
-                                countAtZero += 1;
-                        }
-                        if (Helpers.isBlock(state, TFCTags.Blocks.GRASS))
-                        {
-                            grassCount += 1;
-                        }
-                        else if (Helpers.isBlock(state, BlockTags.DIRT))
-                        {
-                            dirtCount += 1;
-                        }
-                        else if (Helpers.isBlock(state, Tags.Blocks.GRAVELS))
-                        {
-                            gravelCount += 1;
-                        }
-                        else if (!bees && level.getBlockEntity(cursor) instanceof FLBeehiveBlockEntity hive && hive.getBee().hasQueen())
-                        {
-                            bees = true;
-                        }
+                        bees = true;
+                        break;
                     }
-
                 }
             }
         }
 
         hasBees = bees;
-        this.soilData = new int[] {dirtCount, grassCount, gravelCount, countAtMinus1, countAtZero};
     }
 
     public boolean isBrain()
     {
         return getBrainPos().equals(worldPosition);
-    }
-
-    public int[] debugViewOfSoilData()
-    {
-        return soilData;
     }
 
     public boolean debugHasBees()
@@ -321,7 +255,6 @@ public class GrapePlantBlockEntity extends TickableBlockEntity implements ICalen
         lastGrowthTick = nbt.getLong("lastGrowthTick");
         growth = nbt.getFloat("growth");
         hasBees = nbt.getBoolean("hasBees");
-        soilData = nbt.getIntArray("soilData");
         super.loadAdditional(nbt, access);
     }
 
@@ -332,7 +265,6 @@ public class GrapePlantBlockEntity extends TickableBlockEntity implements ICalen
         nbt.putLong("lastGrowthTick", lastGrowthTick);
         nbt.putFloat("growth", growth);
         nbt.putBoolean("hasBees", hasBees);
-        nbt.putIntArray("soilData", soilData);
         super.saveAdditional(nbt, access);
     }
 }

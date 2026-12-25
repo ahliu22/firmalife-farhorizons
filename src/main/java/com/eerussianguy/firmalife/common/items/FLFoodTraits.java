@@ -23,12 +23,13 @@ public class FLFoodTraits
         OVEN_BAKED(0.9f),
         SMOKED(0.7f),
         RANCID_SMOKED(2.0f),
+        CELLAR(0.5f),
         SHELVED(0.4f),
-        SHELVED_2(0.35f),
-        SHELVED_3(0.25f),
-        HUNG(0.35f),
-        HUNG_2(0.3f),
-        HUNG_3(0.25f),
+        SHELVED_2(0.4f),
+        SHELVED_3(0.4f),
+        HUNG(0.4f),
+        HUNG_2(0.4f),
+        HUNG_3(0.4f),
         FERMENTED(0.25f),
         BEE_POLLINATED(0.8f),
         DIRT_GROWN(0.9f),
@@ -71,6 +72,7 @@ public class FLFoodTraits
     public static final DeferredHolder<FoodTrait, FoodTrait> OVEN_BAKED = register(Default.OVEN_BAKED);
     public static final DeferredHolder<FoodTrait, FoodTrait> SMOKED = register(Default.SMOKED);
     public static final DeferredHolder<FoodTrait, FoodTrait> RANCID_SMOKED = register(Default.RANCID_SMOKED);
+    public static final DeferredHolder<FoodTrait, FoodTrait> CELLAR = register(Default.CELLAR);
     public static final DeferredHolder<FoodTrait, FoodTrait> SHELVED = register(Default.SHELVED);
     public static final DeferredHolder<FoodTrait, FoodTrait> SHELVED_2 = register(Default.SHELVED_2);
     public static final DeferredHolder<FoodTrait, FoodTrait> SHELVED_3 = register(Default.SHELVED_3);

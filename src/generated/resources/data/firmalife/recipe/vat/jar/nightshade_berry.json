@@ -1,0 +1,30 @@
+{
+  "type": "firmalife:vat",
+  "input_fluid": {
+    "amount": 500,
+    "fluid": "firmalife:sugar_water"
+  },
+  "input_item": {
+    "type": "tfc:and",
+    "children": [
+      {
+        "item": "firmalife:food/nightshade_berry"
+      },
+      {
+        "type": "tfc:lacks_trait",
+        "trait": "firmalife:dried"
+      },
+      {
+        "type": "tfc:not_rotten"
+      }
+    ],
+    "count": 1
+  },
+  "jar_output": {
+    "count": 1,
+    "id": "firmalife:jar/nightshade_berry"
+  },
+  "length": 600,
+  "output_texture": "firmalife:block/jar/nightshade_berry",
+  "temperature": 300.0
+}

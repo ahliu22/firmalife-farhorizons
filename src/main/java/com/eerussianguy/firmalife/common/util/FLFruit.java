@@ -8,7 +8,8 @@ public enum FLFruit
     FIG,
     PINEAPPLE,
     RED_GRAPES,
-    WHITE_GRAPES
+    WHITE_GRAPES,
+    NIGHTSHADE_BERRY
     ;
 
     private final String name;

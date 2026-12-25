@@ -1,21 +1,21 @@
 {
   "__comment__": "This file was automatically created by mcresources",
-  "name": "群峦生活模组中的水果",
+  "name": "Firmalife的水果",
   "category": "tfc:firmalife",
   "icon": "firmalife:plant/fig_sapling",
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "群峦生活模组在群峦传说原有的基础上新增了一些结果植物。"
+      "text": "Firmalife在群峦传说原有基础上新增了一些结果植物。"
     },
     {
       "type": "patchouli:text",
-      "text": "为了提高可读性，正文将从下一页开始。"
+      "text": "为提高可读性，正文从下一页开始。"
     },
     {
       "type": "patchouli:text",
       "anchor": "cocoa",
-      "text": "Can be found in regions with:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:temperature:20) - $(cfg:temperature:35)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Rainfall$(): 220 - 400mm$(br2)Conditions required for growth:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(flcfg:climate.cocoa.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(flcfg:climate.cocoa.hydration)%$(br2)Cocoa trees are used to make $(l:firmalife/chocolate)Chocolate$(). They fruit in June.",
+      "text": "可在以下区域找到：$(br)$(bold)$(l:core_mechanics/climate#temperature)温度$()：$(cfg:temperature:20) - $(cfg:temperature:35)$(br)$(bold)$(l:core_mechanics/climate#rainfall)降雨量$()：220 - 400mm$(br2)生长所需条件：$(br)$(bold)$(l:core_mechanics/climate#temperature)温度$()：$(flcfg:climate.cocoa.temperature)$(br)$(bold)$(l:food/hydration)水分$()：$(flcfg:climate.cocoa.hydration)%$(br2)可可树用于制作$(l:firmalife/chocolate)巧克力$()。它们在六月结果。",
       "title": "可可树"
     },
     {
@@ -95,7 +95,7 @@
     {
       "type": "patchouli:text",
       "anchor": "fig",
-      "text": "Can be found in regions with:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(cfg:temperature:20) - $(cfg:temperature:35)$(br)$(bold)$(l:core_mechanics/climate#rainfall)Rainfall$(): 125 - 215mm$(br2)Conditions required for growth:$(br)$(bold)$(l:core_mechanics/climate#temperature)Temperature$(): $(flcfg:climate.fig.temperature)$(br)$(bold)$(l:food/hydration)Hydration$(): $(flcfg:climate.fig.hydration)%$(br2)They fruit in May.",
+      "text": "可在以下区域找到：$(br)$(bold)$(l:core_mechanics/climate#temperature)温度$()：$(cfg:temperature:20) - $(cfg:temperature:35)$(br)$(bold)$(l:core_mechanics/climate#rainfall)降雨量$()：125 - 215mm$(br2)生长所需条件：$(br)$(bold)$(l:core_mechanics/climate#temperature)温度$()：$(flcfg:climate.fig.temperature)$(br)$(bold)$(l:food/hydration)水分$()：$(flcfg:climate.fig.hydration)%$(br2)它们在五月结果。",
       "title": "无花果树"
     },
     {
