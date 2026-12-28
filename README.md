@@ -1,4 +1,107 @@
+[中文](#chinese) | [English](#english)
+
+<a id="english"></a>
+
 # Firmalife-Far Horizons Edition
+
+**Firmalife-Far Horizons Edition** is a modified edition based on EERussianguy's **Firmalife 3.0.16**. It expands content around nuts, chestnuts, breads, herbs, and coconuts, reworks parts of the greenhouse, cellar, and beekeeping mechanics, adjusts several unreasonable features.
+
+- **In-game Mod List Name**: `Firmalife-Far Horizons Edition`
+- **Mod ID**: `firmalife` (internal namespace and registry names of retained content remain unchanged)
+- **Short Name in Patchouli Field Guide / Creative Tab / Advancements**: `Firmalife`
+
+## Basic Information
+
+| Item | Details |
+|---|---|
+| Minecraft | 1.21.1 |
+| Mod Loader | NeoForge 21.1.234+ |
+| Required Dependencies | TerraFirmaCraft 4.2.13+, Patchouli 1.21.1-92+ |
+| Optional Dependencies | JEI 19.25+ |
+| Java | 21 |
+| Current Version | 3.0.16 |
+| Fork Author | ah_liu22 |
+| Original Authors | EERussianguy, Charnuz, Dodo, Indi, Peffern, Lumintorious |
+| Special Thanks | The nut-related code in this mod is based on lepidocrocite's *A Handful of Acorns* mod |
+| License | MIT |
+
+## Changes in This Edition
+
+### Greenhouse, Cellar, and Beekeeping Rework
+
+- **Greenhouse Rework**:
+  - Removed planters, sprinklers/irrigation, pickers, and other greenhouse automation devices.
+  - Plants are now grown directly on farmland or soil inside the greenhouse; greenhouses only provide a temperature bonus, while hydration and nutrients must still be managed normally.
+  - Temperature bonuses by greenhouse tier: Treated Wood ±5°C, Copper ±10°C, Iron ±20°C, Stainless Steel ±35°C.
+  - Greenhouses apply to farmland crops, berry bushes, and fruit trees.
+- **Cellar Compatibility**:
+  - Added the `CELLAR` food preservation trait (0.5x decay rate).
+  - Unified the Shelved and Hung food traits to 0.4x decay rate.
+  - Extended cellar preservation support to Food Shelves, Hangers, TFC Barrels, TFC Large Vessels, Firmalife Kegs, and item barrels from the TFC Wooden Item Barrels addon.
+- **Beekeeping Simplification**:
+  - Removed bee diseases and related mechanics.
+  - Removed bee starvation and related death mechanics; when temperatures are unsuitable, bees simply hibernate instead of dying.
+
+### Nuts
+
+- **Nuts and Mallets**:
+  - Added metal Mallets for harvesting nuts.
+  - Right-click **natural logs** with a Mallet to harvest; Oak, Chestnut, Hickory, Pine, and Palm trees drop Acorns, Chestnuts, Pecans, Pine Nuts, and Coconuts respectively.
+  - Only natural logs work; player-placed logs cannot be harvested.
+  - Nuts can only be harvested in autumn.
+
+### Herbs and Crops
+
+- Herbs can be planted as crops on farmland, consuming nitrogen, phosphorous, and potassium during growth, and benefit from greenhouse temperature bonuses.
+- Cocoa trees, fig trees, pineapple bushes, and nightshade bushes can generate naturally and be planted.
+- Nightshade Berries are now normal edible fruits and can also be made into jam. Removed Stinky Soup and related content.
+
+### Food and Recipes
+
+- **Fermented Dough Tag**: Added `firmalife:foods/fermented_doughs`, containing seven fermented doughs (Wheat, Rye, Barley, Rice, Maize, Oat, and Chestnut); Fruit Bread Dough can only be crafted using doughs from this tag.
+- **Fallback Sandwich**:
+  - Added the `firmalife:fallback_sandwich` recipe.
+  - All bread variants, including Toast with Jam and Garlic Bread, can be used to craft a generic Sandwich.
+  - Only used when no specific sandwich recipe matches; for example, 2 Rye Bread slices still craft a Rye Bread Sandwich, whereas mixing Rye Bread with Toast with Jam crafts a generic Sandwich.
+- **New Foods**:
+  - Chestnut Flour, Chestnut Flatbread, Chestnut Bread, Chestnut Slice, Chestnut Sandwich, and Chestnut Jam Sandwich.
+  - Fruit Bread, Fruit Bread Dough, and Fruit Bread Slice.
+  - Generic Sandwich.
+  - Acorns, Chestnuts, Pecans, Pine Nuts, their roasted variants, and Trail Mix.
+  - Sunflower Seeds, Melon Seeds, Pumpkin Seeds, and their roasted variants.
+  - Coconut, Cracked Coconut, Coconut Water, Coconut Milk, Shredded Coconut, Coconut Milk Pineapple Chunks, and Pineapple Chunks.
+- **Simplifications and Removals**:
+  - Removed Pie Pans and pan-return mechanics; pie and pizza recipes no longer require special pans.
+  - Removed Stinky Soup and food washing mechanics; smoking meats no longer requires salting/brining first.
+
+### Bug Fixes
+
+- **Plantable Tooltips**:
+  - Added Shift `PlantableInfo` tooltips (climate and lifecycle; plus growth period for saplings) for Cocoa Saplings, Fig Saplings, Pineapple Bushes, and Nightshade Bushes, matching TFC crops and other herbs.
+- **Other Fixes**:
+  - Fixed Beehive Frame model registration issues.
+  - Fixed and unified food preservation traits, container compatibility, and greenhouse/cellar mechanics.
+
+
+## Authors and Credits
+
+- **Fork Author & Maintainer**: ah_liu22
+- **Original Authors**: EERussianguy, Charnuz, Dodo, Indi, Peffern, Lumintorious
+- **Special Thanks**: lepidocrocite
+- **Original Project**: [Firmalife](https://github.com/eerussianguy/firmalife)
+- **Required Mod**: [TerraFirmaCraft](https://github.com/TerraFirmaCraft/TerraFirmaCraft)
+- **Nut Mechanics Code**: [A Handful of Acorns](https://github.com/Lepidocrocite/ahandfulofacorns)
+
+
+## License
+
+This mod continues to use the original Firmalife project's **MIT License**. Copyright for the original Firmalife project belongs to EERussianguy; modifications in this edition are maintained by ah_liu22. Copyright for the nut-related code belongs to lepidocrocite.
+
+---
+
+<a id="chinese"></a>
+
+# Firmalife-野望版
 
 **Firmalife-Far Horizons Edition** 是基于 EERussianguy 的 **Firmalife 3.0.16** 制作的改版，对原版内容有所调整：扩充坚果、栗子、面包、香草与椰子等内容，重做温室、地窖和养蜂的部分机制，修改部分不合理内容，并重新翻译了简体中文与帕秋莉手册。
 

@@ -30,6 +30,17 @@ public class FLServerConfig extends BaseConfig
     public final Supplier<Integer> greenhouseRadius;
     public final Supplier<Boolean> mechanicalPowerCheatMode;
 
+    // Retained without TOML entries for binary compatibility with addons compiled against upstream Firmalife
+    @Deprecated public final Supplier<Boolean> enableSeedBalls = () -> true;
+    @Deprecated public final Supplier<Integer> beeUseHoneyDays = () -> 12;
+    @Deprecated public final Supplier<Double> cellarLevel2Temperature = () -> Double.NEGATIVE_INFINITY;
+    @Deprecated public final Supplier<Double> cellarLevel3Temperature = () -> Double.NEGATIVE_INFINITY;
+    @Deprecated public final Supplier<Double> greenhouseGrowthModifier = () -> 1d;
+    @Deprecated public final Supplier<Double> greenhouseWaterDays = () -> 14d;
+    @Deprecated public final Supplier<Double> greenhouseNutrientDays = () -> 8d;
+    @Deprecated public final Supplier<Integer> cellarRadius;
+    @Deprecated public final Supplier<Boolean> usePipesForSprinklers = () -> false;
+
 
     FLServerConfig(ConfigBuilder builder)
     {
@@ -52,6 +63,7 @@ public class FLServerConfig extends BaseConfig
         hollowShellCapacity = builder.comment("The capacity in mB of the hollow shell. Default 100").define("hollowShellCapacity", 100, 1, Integer.MAX_VALUE);
         wineGlassCapacity = builder.comment("The capacity in mB of the wine glass. Default 250").define("wineGlassCapacity", 250, 1, Integer.MAX_VALUE);
         greenhouseRadius = builder.comment("The max bounded distance from the climate station a greenhouse or cellar wall can be. Applies to both greenhouses and cellars. Higher numbers = more lag.").define("greenhouseRadius", 15, 1, 128);
+        cellarRadius = greenhouseRadius;
         mechanicalPowerCheatMode = builder.comment("If true, the compost tumbler works magically with a redstone signal and no power required.").define("mechanicalPowerCheatMode", false);
 
         builder.pop().push("foodTraits");
