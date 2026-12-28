@@ -17,7 +17,7 @@ SIMPLE_ITEMS = ('fruit_leaf', 'beeswax', 'pineapple_fiber', 'pineapple_leather',
                 'coconut', 'cracked_coconut', 'cracked_coconut_empty')
 MALLET_METALS = ('bismuth_bronze', 'black_bronze', 'bronze', 'copper', 'wrought_iron', 'steel', 'black_steel', 'blue_steel', 'red_steel')
 MALLET_MOLDS = ('mallet_mold', 'unfired_mallet_mold')
-SIMPLE_FOODS = ('frothy_coconut', 'white_chocolate_blend', 'dark_chocolate_blend', 'milk_chocolate_blend', 'tofu', 'soy_mixture', 'yak_curd', 'goat_curd', 'milk_curd', 'ricotta', 'mozzarella', 'cheddar', 'chevre', 'rajya_metok', 'gouda', 'feta', 'shosha', 'blue_cheese', 'butter',
+SIMPLE_FOODS = ('white_chocolate_blend', 'dark_chocolate_blend', 'milk_chocolate_blend', 'tofu', 'soy_mixture', 'yak_curd', 'goat_curd', 'milk_curd', 'ricotta', 'mozzarella', 'cheddar', 'chevre', 'rajya_metok', 'gouda', 'feta', 'shosha', 'blue_cheese', 'butter',
                 'pie_dough', 'filled_pie', 'cooked_pie', 'pizza_dough', 'raw_pizza', 'cooked_pizza', 'shredded_cheese', 'pickled_egg', 'pumpkin_pie_dough', 'raw_pumpkin_pie', 'cooked_pumpkin_pie', 'cocoa_beans', 'roasted_cocoa_beans',
                 'cocoa_butter', 'cocoa_powder', 'toast', 'dark_chocolate', 'milk_chocolate', 'white_chocolate', 'garlic_bread', 'cured_maize', 'nixtamal', 'masa', 'masa_flour', 'corn_tortilla', 'taco_shell', 'burrito', 'taco', 'salsa',
                 'tomato_sauce', 'toast_with_jam', 'toast_with_butter', 'bacon', 'cooked_bacon', 'tomato_sauce_mix', 'vanilla_ice_cream', 'strawberry_ice_cream', 'chocolate_ice_cream', 'banana_split',

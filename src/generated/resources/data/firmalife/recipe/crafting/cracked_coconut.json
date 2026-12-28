@@ -5,7 +5,15 @@
       "tag": "c:tools/chisel"
     },
     {
-      "item": "firmalife:coconut"
+      "type": "tfc:and",
+      "children": [
+        {
+          "item": "firmalife:coconut"
+        },
+        {
+          "type": "tfc:not_rotten"
+        }
+      ]
     }
   ],
   "primary_ingredient": {
@@ -19,7 +27,17 @@
     ]
   },
   "result": {
-    "count": 1,
-    "id": "firmalife:cracked_coconut"
+    "modifiers": [
+      {
+        "type": "tfc:copy_oldest_food"
+      },
+      {
+        "type": "tfc:round_creation_date"
+      }
+    ],
+    "stack": {
+      "count": 1,
+      "id": "firmalife:cracked_coconut"
+    }
   }
 }

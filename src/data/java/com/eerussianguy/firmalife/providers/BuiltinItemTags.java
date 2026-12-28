@@ -101,8 +101,8 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         tag(TFCTags.Items.FIRED_MOLDS).add(FLItems.MALLET_MOLD);
         tag(TFCTags.Items.MOLDS).add(FLItems.UNFIRED_MALLET_MOLD, FLItems.MALLET_MOLD);
         tag(TFCTags.Items.USABLE_IN_MOLD_TABLE).add(FLItems.MALLET_MOLD);
-        tag(TFCTags.Items.TOOL_RACK_TOOLS).add(FLItems.SPOON, FLItems.PEEL);
-        tag(TFCTags.Items.TOOL_RACK_TOOLS).add(FLItems.MALLETS.values().stream());
+        tag(FLTags.Items.MALLETS).add(FLItems.MALLETS);
+        tag(TFCTags.Items.TOOL_RACK_TOOLS).add(FLItems.SPOON, FLItems.PEEL).addTag(FLTags.Items.MALLETS);
         tag(TFCTags.Items.JAM)
             .add(FLItems.JAM);
         tag(FLTags.Items.FOOD_SHELVES).add(FLBlocks.FOOD_SHELVES.values().stream().map(block -> block::asItem));

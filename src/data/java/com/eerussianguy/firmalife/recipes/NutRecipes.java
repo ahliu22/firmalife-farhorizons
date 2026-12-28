@@ -10,7 +10,9 @@ import com.eerussianguy.firmalife.common.items.FLItems;
 import com.eerussianguy.firmalife.common.recipes.ItemOnlyBarrelRecipe;
 import com.eerussianguy.firmalife.common.recipes.OvenRecipe;
 import com.eerussianguy.firmalife.common.util.ExtraFluid;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -139,18 +141,23 @@ public interface NutRecipes extends Recipes
     {
         recipe()
             .inputIsPrimary(TFCTags.Items.TOOLS_CHISEL)
-            .input(FLItems.COCONUT)
+            .input(notRotten(FLItems.COCONUT))
             .damageInputs()
+            .copyOldestFood()
+            .roundCreationDate()
             .shapeless(FLItems.CRACKED_COCONUT);
         add(nameOf(FLItems.CRACKED_COCONUT_EMPTY), new ItemOnlyBarrelRecipe(
-            FLItems.CRACKED_COCONUT,
-            FLItems.CRACKED_COCONUT_EMPTY,
-            new FluidStack(fluidOf(ExtraFluid.COCONUT_WATER), COCONUT_WATER_AMOUNT)
+            sized(notRotten(FLItems.CRACKED_COCONUT)),
+            copyFood(FLItems.CRACKED_COCONUT_EMPTY),
+            new FluidStack(fluidOf(ExtraFluid.COCONUT_WATER), COCONUT_WATER_AMOUNT),
+            Holder.direct(SoundEvents.BREWING_STAND_BREW)
         ));
         recipe()
             .inputIsPrimary(TFCTags.Items.TOOLS_CHISEL)
-            .input(FLItems.CRACKED_COCONUT_EMPTY)
+            .input(notRotten(FLItems.CRACKED_COCONUT_EMPTY))
             .damageInputs()
+            .copyOldestFood()
+            .roundCreationDate()
             .shapeless(itemOf(FLFood.SHREDDED_COCONUT), SHREDDED_COCONUT_COUNT);
     }
 

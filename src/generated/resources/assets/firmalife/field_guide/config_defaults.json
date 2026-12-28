@@ -1,24 +1,4 @@
 {
-  "beeUseHoneyDays": {
-    "translate": "tfc.tooltip.time_delta_days",
-    "with": [
-      "12"
-    ]
-  },
-  "cellarLevel2Temperature": {
-    "translate": "tfc.tooltip.temperature_celsius",
-    "with": [
-      "0.0"
-    ]
-  },
-  "cellarLevel3Temperature": {
-    "translate": "tfc.tooltip.temperature_celsius",
-    "with": [
-      "-12.0"
-    ]
-  },
-  "cellarRadius": "15",
-  "cellarSize": "31",
   "cheeseAgedDays": {
     "translate": "tfc.tooltip.time_delta_days",
     "with": [
@@ -163,21 +143,8 @@
       10
     ]
   },
-  "greenhouseGrowthModifier": "1",
-  "greenhouseNutrientDays": {
-    "translate": "tfc.tooltip.time_delta_days",
-    "with": [
-      "8"
-    ]
-  },
   "greenhouseRadius": "15",
   "greenhouseSize": "31",
-  "greenhouseWaterDays": {
-    "translate": "tfc.tooltip.time_delta_days",
-    "with": [
-      "14"
-    ]
-  },
   "hollowShellCapacity": {
     "translate": "tfc.tooltip.fluid_units",
     "with": [
@@ -218,20 +185,13 @@
   "trait.aged": "90%",
   "trait.bee_pollinated": "80%",
   "trait.cellar": "50%",
-  "trait.dirt_grown": "90%",
   "trait.dried": "50%",
   "trait.fermented": "25%",
   "trait.fresh": "110%",
-  "trait.gravel_grown": "80%",
   "trait.hung": "40%",
-  "trait.hung_2": "40%",
-  "trait.hung_3": "40%",
   "trait.oven_baked": "90%",
   "trait.rancid_smoked": "200%",
   "trait.shelved": "40%",
-  "trait.shelved_2": "40%",
-  "trait.shelved_3": "40%",
-  "trait.slope_grown": "80%",
   "trait.smoked": "70%",
   "trait.vintage": "60%",
   "wineGlassCapacity": {

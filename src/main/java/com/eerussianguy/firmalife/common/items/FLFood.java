@@ -5,7 +5,6 @@ import net.minecraft.world.item.Item;
 
 public enum FLFood
 {
-    FROTHY_COCONUT,
     TOFU,
     SOY_MIXTURE,
     YAK_CURD,

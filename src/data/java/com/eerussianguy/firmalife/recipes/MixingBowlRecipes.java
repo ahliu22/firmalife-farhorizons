@@ -154,6 +154,12 @@ public interface MixingBowlRecipes extends Recipes
             SizedFluidIngredient.of(FLTags.Fluids.MILKS, 1000),
             new ItemStack(itemOf(FLFood.RAW_RICE_NOODLES), 2)
         );
+        final Ingredient apple = notRotten(Ingredient.of(itemOf(Food.GREEN_APPLE), itemOf(Food.RED_APPLE)));
+        mix(
+            List.of(apple, apple, apple, apple, apple),
+            SizedFluidIngredient.of(fluidOf(ExtraFluid.CARAMEL), 1000),
+            new ItemStack(itemOf(FLFood.CARAMEL_APPLE), 5)
+        );
     }
 
     private void mix(ItemLike input, SizedFluidIngredient inputFluid, ItemStack output)

@@ -2,6 +2,7 @@ package com.eerussianguy.firmalife.common.recipes;
 
 import java.util.function.Function;
 
+import com.eerussianguy.firmalife.config.FLConfig;
 import net.minecraft.world.item.ItemStack;
 
 import net.dries007.tfc.common.recipes.HeatingRecipe;
@@ -23,7 +24,7 @@ public record WrappedHeatingRecipe(Function<ItemStack, ItemStack> output, float 
 
     public static WrappedHeatingRecipe of(HeatingRecipe recipe)
     {
-        return new WrappedHeatingRecipe(recipe::assembleItem, recipe.getTemperature(), 20 * 50, false);
+        return new WrappedHeatingRecipe(recipe::assembleItem, recipe.getTemperature(), FLConfig.SERVER.ovenHeatingTicks.get(), false);
     }
 
     public static WrappedHeatingRecipe of(OvenRecipe recipe)

@@ -35,7 +35,7 @@ public interface BarrelRecipes extends Recipes
             .output(fluidOf(ExtraFluid.YEAST_STARTER), 600)
             .sealed(12000);
         barrel()
-            .input(notRotten(itemOf(FLFood.FROTHY_COCONUT)))
+            .input(notRotten(itemOf(FLFood.COCONUT_MILK_PINEAPPLE_CHUNKS)))
             .input(fluidOf(SimpleFluid.RUM), 1000)
             .output(fluidOf(ExtraFluid.PINA_COLADA), 1000)
             .sealed(1000);

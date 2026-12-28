@@ -9,7 +9,7 @@
     "type": "tfc:and",
     "children": [
       {
-        "item": "firmalife:food/frothy_coconut"
+        "item": "firmalife:food/coconut_milk_pineapple_chunks"
       },
       {
         "type": "tfc:not_rotten"

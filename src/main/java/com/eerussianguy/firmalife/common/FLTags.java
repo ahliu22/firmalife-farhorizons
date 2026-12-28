@@ -105,6 +105,7 @@ public class FLTags
         public static final TagKey<Item> COOKED_POULTRY = create("foods/cooked_poultry");
         public static final TagKey<Item> NUTS = create("foods/nuts");
         public static final TagKey<Item> ROASTED_NUTS = create("foods/roasted_nuts");
+        public static final TagKey<Item> MALLETS = create("mallets");
 
         private static TagKey<Item> create(String id)
         {

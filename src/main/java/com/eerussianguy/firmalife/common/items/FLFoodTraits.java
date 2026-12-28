@@ -25,16 +25,9 @@ public class FLFoodTraits
         RANCID_SMOKED(2.0f),
         CELLAR(0.5f),
         SHELVED(0.4f),
-        SHELVED_2(0.4f),
-        SHELVED_3(0.4f),
         HUNG(0.4f),
-        HUNG_2(0.4f),
-        HUNG_3(0.4f),
         FERMENTED(0.25f),
         BEE_POLLINATED(0.8f),
-        DIRT_GROWN(0.9f),
-        GRAVEL_GROWN(0.8f),
-        SLOPE_GROWN(0.8f),
         ;
 
         private final float mod;
@@ -74,20 +67,30 @@ public class FLFoodTraits
     public static final DeferredHolder<FoodTrait, FoodTrait> RANCID_SMOKED = register(Default.RANCID_SMOKED);
     public static final DeferredHolder<FoodTrait, FoodTrait> CELLAR = register(Default.CELLAR);
     public static final DeferredHolder<FoodTrait, FoodTrait> SHELVED = register(Default.SHELVED);
-    public static final DeferredHolder<FoodTrait, FoodTrait> SHELVED_2 = register(Default.SHELVED_2);
-    public static final DeferredHolder<FoodTrait, FoodTrait> SHELVED_3 = register(Default.SHELVED_3);
+    public static final DeferredHolder<FoodTrait, FoodTrait> SHELVED_2 = register("shelved_2", Default.SHELVED);
+    public static final DeferredHolder<FoodTrait, FoodTrait> SHELVED_3 = register("shelved_3", Default.SHELVED);
     public static final DeferredHolder<FoodTrait, FoodTrait> HUNG = register(Default.HUNG);
-    public static final DeferredHolder<FoodTrait, FoodTrait> HUNG_2 = register(Default.HUNG_2);
-    public static final DeferredHolder<FoodTrait, FoodTrait> HUNG_3 = register(Default.HUNG_3);
+    public static final DeferredHolder<FoodTrait, FoodTrait> HUNG_2 = register("hung_2", Default.HUNG);
+    public static final DeferredHolder<FoodTrait, FoodTrait> HUNG_3 = register("hung_3", Default.HUNG);
     public static final DeferredHolder<FoodTrait, FoodTrait> FERMENTED = register(Default.FERMENTED);
     public static final DeferredHolder<FoodTrait, FoodTrait> BEE_POLLINATED = register(Default.BEE_POLLINATED);
-    public static final DeferredHolder<FoodTrait, FoodTrait> DIRT_GROWN = register(Default.DIRT_GROWN);
-    public static final DeferredHolder<FoodTrait, FoodTrait> GRAVEL_GROWN = register(Default.GRAVEL_GROWN);
-    public static final DeferredHolder<FoodTrait, FoodTrait> SLOPE_GROWN = register(Default.SLOPE_GROWN);
+    public static final DeferredHolder<FoodTrait, FoodTrait> DIRT_GROWN = register("dirt_grown", 0.9);
+    public static final DeferredHolder<FoodTrait, FoodTrait> GRAVEL_GROWN = register("gravel_grown", 0.8);
+    public static final DeferredHolder<FoodTrait, FoodTrait> SLOPE_GROWN = register("slope_grown", 0.8);
 
     private static DeferredHolder<FoodTrait, FoodTrait> register(FLFoodTraits.Default trait)
     {
-        return TRAITS.register(trait.name.toLowerCase(Locale.ROOT), () -> new FoodTrait(FLConfig.SERVER.foodTraits.get(trait), MOD_ID + ".tooltip.food_trait." + trait.name.toLowerCase(Locale.ROOT)));
+        return register(trait.name.toLowerCase(Locale.ROOT), trait);
+    }
+
+    private static DeferredHolder<FoodTrait, FoodTrait> register(String name, FLFoodTraits.Default configTrait)
+    {
+        return TRAITS.register(name, () -> new FoodTrait(FLConfig.SERVER.foodTraits.get(configTrait), MOD_ID + ".tooltip.food_trait." + name));
+    }
+
+    private static DeferredHolder<FoodTrait, FoodTrait> register(String name, double decayModifier)
+    {
+        return TRAITS.register(name, () -> new FoodTrait(() -> decayModifier, MOD_ID + ".tooltip.food_trait." + name));
     }
 
 }

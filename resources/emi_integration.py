@@ -40,6 +40,7 @@ def generate(rm: ResourceManager):
     fl_item('herbs')
     fl_item('jarbnets')
     fl_item('kegs')
+    fl_item('mallets')
     fl_item('oven_fuel', 'Oven Fuels')
     fl_item('pumpkin_knapping', 'Knappable Pumpkins')
     fl_item('shelves', 'Food Shelves')

@@ -33,7 +33,6 @@ public class BuiltinFoods extends DataManagerProvider<FoodDefinition> implements
     @Override
     protected void addData(HolderLookup.Provider provider)
     {
-        add(FLFood.FROTHY_COCONUT, FoodData.of(3f));
         add(FLFood.SOY_MIXTURE, FoodData.of(3f));
         add(FLFood.YAK_CURD, FoodData.of(3f).dairy(0.2f));
         add(FLFood.GOAT_CURD, FoodData.of(3f).dairy(0.2f));
@@ -90,6 +89,9 @@ public class BuiltinFoods extends DataManagerProvider<FoodDefinition> implements
         add(FLFood.PINE_NUTS, ofFood(0.5f, 0.5f, 0.5f).grain(0.2f));
         add(FLFood.ROASTED_PINE_NUTS, ofFood(2.5f, 0.5f, 1f).grain(0.5f));
         add(FLFood.TRAIL_MIX, ofFood(4f, 1f, 2f).grain(0.5f).fruit(1f));
+        add(FLItems.COCONUT, FoodData.of(0.5f), false);
+        add(FLItems.CRACKED_COCONUT, FoodData.of(5f), false);
+        add(FLItems.CRACKED_COCONUT_EMPTY, FoodData.of(5f), false);
         add(FLFood.SHREDDED_COCONUT, ofFood(1f, 0, 1f).fruit(0.5f));
         add(FLFood.CHESTNUT_FLOUR, FoodData.of(0.8f));
         add(FLFood.CHESTNUT_FLATBREAD_DOUGH, FoodData.of(3f));

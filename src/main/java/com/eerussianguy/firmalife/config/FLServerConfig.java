@@ -22,19 +22,12 @@ public class FLServerConfig extends BaseConfig
     public final Supplier<Integer> ovenCureTemperature;
     public final Supplier<Double> ovenAshChance;
     public final Supplier<Boolean> ovenRequirePeel;
-    public final Supplier<Boolean> enableSeedBalls;
+    public final Supplier<Integer> ovenHeatingTicks;
     public final Supplier<Boolean> enableBeeAttack;
-    public final Supplier<Integer> beeUseHoneyDays;
     public final Supplier<Integer> hollowShellCapacity;
     public final Supplier<Integer> wineGlassCapacity;
-    public final Supplier<Double> cellarLevel2Temperature;
-    public final Supplier<Double> cellarLevel3Temperature;
-    public final Supplier<Double> greenhouseGrowthModifier;
-    public final Supplier<Double> greenhouseWaterDays;
-    public final Supplier<Double> greenhouseNutrientDays;
     public final Map<FLFoodTraits.Default, Supplier<Double>> foodTraits;
     public final Supplier<Integer> greenhouseRadius;
-    public final Supplier<Integer> cellarRadius;
     public final Supplier<Boolean> mechanicalPowerCheatMode;
 
 
@@ -54,18 +47,11 @@ public class FLServerConfig extends BaseConfig
         ovenCureTemperature = builder.comment("Minimum temperature for an oven to start the curing process (24000 ticks = 1 day)").define("ovenCureTemperature", 600, 1, Integer.MAX_VALUE);
         ovenRequirePeel = builder.comment("If true, ovens will hurt the player if they touch it without a peel in hand.").define("ovenRequirePeel", true);
         ovenAshChance = builder.comment("The chance for fuel burning in an oven to drop an ash block into an ashtray.").define("ovenAshChance", 0.5, 0, 1);
-        enableSeedBalls = builder.comment("If true, players can throw seed balls.").define("enableSeedBalls", true);
+        ovenHeatingTicks = builder.comment("Ticks for an oven to cook fallback heating recipes such as meat (20 ticks = 1 second, 24000 ticks = 1 day)").define("ovenHeatingTicks", 1000, 1, Integer.MAX_VALUE);
         enableBeeAttack = builder.comment("If true, bees can swarm and hurt the player if provoked.").define("enableBeeAttack", true);
-        beeUseHoneyDays = builder.comment("The amount of 24000 tick periods it takes for bees that cannot produce honey to use up 1 item of available honey.").define("beeUseHoneyDays", 12);
         hollowShellCapacity = builder.comment("The capacity in mB of the hollow shell. Default 100").define("hollowShellCapacity", 100, 1, Integer.MAX_VALUE);
         wineGlassCapacity = builder.comment("The capacity in mB of the wine glass. Default 250").define("wineGlassCapacity", 250, 1, Integer.MAX_VALUE);
-        cellarLevel2Temperature = builder.comment("The average temperature below which stronger decay modifiers apply to cellar blocks.").define("cellarLevel2Temperature", 0d, -Double.MAX_VALUE, Double.MAX_VALUE);
-        cellarLevel3Temperature = builder.comment("The average temperature below which even stronger decay modifiers apply to cellar blocks.").define("cellarLevel3Temperature", -12d, -Double.MAX_VALUE, Double.MAX_VALUE);
-        greenhouseGrowthModifier = builder.comment("Modifier applied to the growth time of every crop in a greenhouse. The modifier multiplies the ticks it takes to grow, so larger values cause longer growth times. For example, a value of 2 doubles the growth time.").define("greenhouseGrowthModifier", 1, 0.001, 1000);
-        greenhouseWaterDays = builder.comment("The average amount of days for a crop in a greenhouse to consume all its water.").define("greenhouseWaterDays", 14d, 0, Double.MAX_VALUE);
-        greenhouseNutrientDays = builder.comment("The average amount of days for a crop to consume all of a nutrient. You should probably not configure this value unless you know what it does in the code. For regular crops this value is 12.").define("greenhouseNutrientDays", 8d, 0, Double.MAX_VALUE);
-        greenhouseRadius = builder.comment("The max bounded distance from the climate station a greenhouse wall can be. Higher numbers = more lag.").define("greenhouseRadius", 15, 1, 128);
-        cellarRadius = builder.comment("The max bounded distance from the climate station a cellar wall can be. Higher numbers = more lag.").define("cellarRadius", 15, 1, 128);
+        greenhouseRadius = builder.comment("The max bounded distance from the climate station a greenhouse or cellar wall can be. Applies to both greenhouses and cellars. Higher numbers = more lag.").define("greenhouseRadius", 15, 1, 128);
         mechanicalPowerCheatMode = builder.comment("If true, the compost tumbler works magically with a redstone signal and no power required.").define("mechanicalPowerCheatMode", false);
 
         builder.pop().push("foodTraits");

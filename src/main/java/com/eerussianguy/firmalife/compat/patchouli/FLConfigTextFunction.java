@@ -57,18 +57,10 @@ public final class FLConfigTextFunction
         map.put("ovenCureTemperature", () -> temperature(FLConfig.SERVER.ovenCureTemperature.get()));
         map.put("ovenCureHeat", () -> heat(FLConfig.SERVER.ovenCureTemperature.get()));
         map.put("ovenAshChance", () -> percent(FLConfig.SERVER.ovenAshChance.get()));
-        map.put("beeUseHoneyDays", () -> days(FLConfig.SERVER.beeUseHoneyDays.get()));
         map.put("hollowShellCapacity", () -> Tooltips.fluidUnits(FLConfig.SERVER.hollowShellCapacity.get()));
         map.put("wineGlassCapacity", () -> Tooltips.fluidUnits(FLConfig.SERVER.wineGlassCapacity.get()));
-        map.put("cellarLevel2Temperature", () -> climateTemperature(FLConfig.SERVER.cellarLevel2Temperature.get().floatValue()));
-        map.put("cellarLevel3Temperature", () -> climateTemperature(FLConfig.SERVER.cellarLevel3Temperature.get().floatValue()));
         map.put("greenhouseRadius", () -> count(FLConfig.SERVER.greenhouseRadius.get()));
         map.put("greenhouseSize", () -> count(2 * FLConfig.SERVER.greenhouseRadius.get() + 1));
-        map.put("cellarRadius", () -> count(FLConfig.SERVER.cellarRadius.get()));
-        map.put("cellarSize", () -> count(2 * FLConfig.SERVER.cellarRadius.get() + 1));
-        map.put("greenhouseGrowthModifier", () -> multiplier(FLConfig.SERVER.greenhouseGrowthModifier.get()));
-        map.put("greenhouseWaterDays", () -> days(FLConfig.SERVER.greenhouseWaterDays.get()));
-        map.put("greenhouseNutrientDays", () -> days(FLConfig.SERVER.greenhouseNutrientDays.get()));
 
         for (FLFoodTraits.Default trait : FLFoodTraits.Default.values())
         {

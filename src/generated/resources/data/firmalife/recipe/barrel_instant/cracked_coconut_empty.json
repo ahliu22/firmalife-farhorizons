@@ -1,15 +1,30 @@
 {
   "type": "firmalife:item_only_barrel",
   "input_item": {
-    "count": 1,
-    "item": "firmalife:cracked_coconut"
+    "type": "tfc:and",
+    "children": [
+      {
+        "item": "firmalife:cracked_coconut"
+      },
+      {
+        "type": "tfc:not_rotten"
+      }
+    ],
+    "count": 1
   },
   "output_fluid": {
     "amount": 100,
     "id": "firmalife:coconut_water"
   },
   "output_item": {
-    "count": 1,
-    "id": "firmalife:cracked_coconut_empty"
+    "modifiers": [
+      {
+        "type": "tfc:copy_food"
+      }
+    ],
+    "stack": {
+      "count": 1,
+      "id": "firmalife:cracked_coconut_empty"
+    }
   }
 }
