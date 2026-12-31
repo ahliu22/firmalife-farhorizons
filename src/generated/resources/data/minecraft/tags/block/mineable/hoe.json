@@ -43,6 +43,14 @@
     "firmalife:crop/cumin",
     "firmalife:crop/oregano",
     "firmalife:crop/pimento",
-    "firmalife:crop/vanilla"
+    "firmalife:crop/vanilla",
+    "firmalife:dead_crop/basil",
+    "firmalife:dead_crop/bay_laurel",
+    "firmalife:dead_crop/cardamom",
+    "firmalife:dead_crop/cilantro",
+    "firmalife:dead_crop/cumin",
+    "firmalife:dead_crop/oregano",
+    "firmalife:dead_crop/pimento",
+    "firmalife:dead_crop/vanilla"
   ]
 }

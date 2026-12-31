@@ -23,10 +23,33 @@
           "functions": [
             {
               "add": false,
-              "count": 4.0,
+              "count": {
+                "type": "tfc:crop_yield_uniform",
+                "max": {
+                  "type": "minecraft:uniform",
+                  "max": 10.0,
+                  "min": 6.0
+                },
+                "min": 0.0
+              },
               "function": "minecraft:set_count"
             }
           ],
+          "name": "firmalife:plant/cumin"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
           "name": "firmalife:plant/cumin"
         }
       ],

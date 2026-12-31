@@ -98,8 +98,8 @@ public class BuiltinBlockTags extends TagsProvider<Block> implements Accessors
 
         tag(BlockTags.CLIMBABLE).add(FLBlocks.SEALED_BRICK_LADDER);
         tag(BlockTags.STONE_BRICKS).add(FLBlocks.TILE_BRICKS, FLBlocks.RUSTIC_BRICKS, FLBlocks.SEALED_BRICKS);
-        tag(BlockTags.CROPS).add(FLBlocks.HERB_CROPS);
-        tag(BlockTags.MINEABLE_WITH_HOE).add(FLBlocks.HERB_CROPS);
+        tag(BlockTags.CROPS).add(FLBlocks.HERB_CROPS).add(FLBlocks.DEAD_HERB_CROPS);
+        tag(BlockTags.MINEABLE_WITH_HOE).add(FLBlocks.HERB_CROPS).add(FLBlocks.DEAD_HERB_CROPS);
 
         tag(TFCTags.Blocks.THORNY_BUSHES).add(FLBlocks.STATIONARY_BUSHES.get(FLFruitBlocks.StationaryBush.PINEAPPLE));
         tag(TFCTags.Blocks.SINGLE_BLOCK_REPLACEABLE)

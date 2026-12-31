@@ -1,0 +1,59 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "block": "firmalife:dead_crop/cardamom",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "mature": "true"
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "add": false,
+                  "count": {
+                    "type": "minecraft:uniform",
+                    "max": 3.0,
+                    "min": 1.0
+                  },
+                  "function": "minecraft:set_count"
+                }
+              ],
+              "name": "firmalife:plant/cardamom"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "block": "firmalife:dead_crop/cardamom",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "mature": "false"
+                  }
+                }
+              ],
+              "name": "firmalife:plant/cardamom"
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "firmalife:blocks/dead_crop/cardamom"
+}

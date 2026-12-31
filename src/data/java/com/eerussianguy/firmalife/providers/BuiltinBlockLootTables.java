@@ -72,12 +72,14 @@ import net.dries007.tfc.common.TFCTags;
 import net.dries007.tfc.common.blocks.DecorationBlockHolder;
 import net.dries007.tfc.common.blocks.TFCBlockStateProperties;
 import net.dries007.tfc.common.blocks.TFCBlocks;
+import net.dries007.tfc.common.blocks.crop.DeadCropBlock;
 import net.dries007.tfc.common.blocks.crop.WildCropBlock;
 import net.dries007.tfc.common.blocks.plant.fruit.FruitTreeLeavesBlock;
 import net.dries007.tfc.common.blocks.plant.fruit.Lifecycle;
 import net.dries007.tfc.common.items.TFCItems;
 import net.dries007.tfc.util.Metal;
 import net.dries007.tfc.util.loot.ApplyStackSizeFunction;
+import net.dries007.tfc.util.loot.CropYieldProvider;
 
 import static net.minecraft.world.level.storage.loot.LootPool.*;
 import static net.minecraft.world.level.storage.loot.entries.LootItem.*;
@@ -241,6 +243,9 @@ public class BuiltinBlockLootTables extends BlockLootSubProvider implements Acce
         });
         FLBlocks.HERB_CROPS.forEach((herb, block) -> {
             add(block.get(), createHerbCrop(block, itemOf(herb)));
+        });
+        FLBlocks.DEAD_HERB_CROPS.forEach((herb, block) -> {
+            add(block.get(), createDeadHerbCrop(block, itemOf(herb)));
         });
         FLBlocks.STATIONARY_BUSHES.forEach((bush, block) -> {
             dropRequiresTool(block, block.asItem(), TFCTags.Items.TOOLS_SHARP);
@@ -418,7 +423,30 @@ public class BuiltinBlockLootTables extends BlockLootSubProvider implements Acce
                     .add(
                         lootTableItem(result)
                             .when(hasProperty(block.get(), TFCBlockStateProperties.AGE_1, 1))
-                            .apply(setCount(4))
+                            .apply(SetItemCountFunction.setCount(new CropYieldProvider(ConstantValue.exactly(0), UniformGenerator.between(6, 10))))
+                    )
+                    .when(survivesExplosion())
+            )
+            .withPool(
+                lootPool()
+                    .add(lootTableItem(result))
+                    .when(survivesExplosion())
+            );
+    }
+
+    private static LootTable.Builder createDeadHerbCrop(Supplier<Block> block, ItemLike result)
+    {
+        return LootTable.lootTable()
+            .withPool(
+                lootPool()
+                    .add(
+                        AlternativesEntry.alternatives(
+                            lootTableItem(result)
+                                .when(hasProperty(block.get(), DeadCropBlock.MATURE, true))
+                                .apply(setCount(1, 3)),
+                            lootTableItem(result)
+                                .when(hasProperty(block.get(), DeadCropBlock.MATURE, false))
+                        )
                     )
                     .when(survivesExplosion())
             );

@@ -1,0 +1,11 @@
+{
+  "__comment__": "This file was automatically created by mcresources",
+  "variants": {
+    "mature=false": {
+      "model": "firmalife:block/dead_crop/basil_young"
+    },
+    "mature=true": {
+      "model": "firmalife:block/dead_crop/basil"
+    }
+  }
+}

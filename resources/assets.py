@@ -337,8 +337,11 @@ def generate(rm: ResourceManager):
     for herb in HERBS.keys():
         for stage in ('0', '1'):
             rm.block_model('plant/%s_%s' % (herb, stage), parent='minecraft:block/cross', textures={'cross': 'firmalife:block/plant/%s/%s' % (herb, stage)})
+        rm.block_model('dead_crop/%s_young' % herb, parent='minecraft:block/cross', textures={'cross': 'firmalife:block/plant/%s/dead_0' % herb})
+        rm.block_model('dead_crop/%s' % herb, parent='minecraft:block/cross', textures={'cross': 'firmalife:block/plant/%s/dead_1' % herb})
         rm.blockstate('plant/%s' % herb, variants={'age=0': {'model': 'firmalife:block/plant/%s_0' % herb}, 'age=1': {'model': 'firmalife:block/plant/%s_1' % herb}}).with_lang(lang(herb))
         rm.blockstate('crop/%s' % herb, variants={'age=0': {'model': 'firmalife:block/plant/%s_0' % herb}, 'age=1': {'model': 'firmalife:block/plant/%s_1' % herb}}).with_lang(lang('%s crop', herb))
+        rm.blockstate('dead_crop/%s' % herb, variants={'mature=false': {'model': 'firmalife:block/dead_crop/%s_young' % herb}, 'mature=true': {'model': 'firmalife:block/dead_crop/%s' % herb}}).with_lang(lang('dead %s', herb))
         rm.item_model('plant/%s' % herb, 'firmalife:block/plant/%s/1' % herb).with_lang(lang(herb))
         flower_pot_cross(rm, herb, 'firmalife:plant/potted/%s' % herb, 'plant/flowerpot/%s' % herb, 'firmalife:block/plant/%s/1' % herb)
 

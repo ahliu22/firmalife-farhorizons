@@ -10,7 +10,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Herbs no longer have seeds. Harvest a wild herb plant and use the plant item on $(thing)farmland$() to plant it. A herb crop consumes 15 N, 15 P, and 15 K per growth cycle and cannot be bone-mealed. When mature, breaking the crop drops 4 wild plants; an immature crop drops nothing. Herbs can be grown in greenhouses and benefit from their temperature boosts.",
+      "text": "Herbs have no seeds; use a wild herb plant on $(thing)farmland$() to plant it. Each cycle consumes 15 N, 15 P, and 15 K, and bone meal does not work. Like standard crops, breaking one always returns 1 plant, plus nutrient-yield extra plants when mature. Unsuitable climates or expiry wither it into a dead crop (dropping 1 plant, or 1-3 if mature). Herbs also benefit from greenhouses.",
       "title": "Planting Herbs"
     },
     {

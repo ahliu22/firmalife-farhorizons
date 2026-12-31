@@ -1,13 +1,16 @@
 package com.eerussianguy.firmalife.common.items;
 
+import java.util.Map;
 import java.util.function.Supplier;
 import com.eerussianguy.firmalife.common.blocks.Herb;
 import com.eerussianguy.firmalife.common.util.FLClimateRanges;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
@@ -25,12 +28,31 @@ public class HerbPlantItem extends BlockItem implements PlantableInfo
 {
     private final Herb herb;
     private final Supplier<Block> cropBlock;
+    @Nullable
+    private final Supplier<Block> deadCropBlock;
 
     public HerbPlantItem(Block block, Properties properties, Herb herb, Supplier<Block> cropBlock)
+    {
+        this(block, properties, herb, cropBlock, null);
+    }
+
+    public HerbPlantItem(Block block, Properties properties, Herb herb, Supplier<Block> cropBlock, @Nullable Supplier<Block> deadCropBlock)
     {
         super(block, properties);
         this.herb = herb;
         this.cropBlock = cropBlock;
+        this.deadCropBlock = deadCropBlock;
+    }
+
+    @Override
+    public void registerBlocks(Map<Block, Item> blockToItemMap, Item item)
+    {
+        super.registerBlocks(blockToItemMap, item);
+        blockToItemMap.put(cropBlock.get(), item);
+        if (deadCropBlock != null)
+        {
+            blockToItemMap.put(deadCropBlock.get(), item);
+        }
     }
 
     @Override

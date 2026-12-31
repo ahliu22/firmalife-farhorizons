@@ -19,7 +19,7 @@ val patchouliVersion: String = "1.21.1-92-NEOFORGE"
 val tfcVersion: String = "4.2.13"
 
 val modId: String = "firmalife"
-val modVersion: String = System.getenv("VERSION") ?: "3.0.16.1"
+val modVersion: String = System.getenv("VERSION") ?: "3.0.16.2"
 val modJavaVersion: String = "21"
 val modIsInCI: Boolean = !modVersion.contains("-indev")
 val modDataOutput: String = "src/generated/resources"

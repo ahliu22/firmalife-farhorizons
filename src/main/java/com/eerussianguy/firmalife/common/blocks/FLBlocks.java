@@ -55,6 +55,7 @@ import com.eerussianguy.firmalife.common.items.FLItems;
 import com.eerussianguy.firmalife.common.items.HerbPlantItem;
 import com.eerussianguy.firmalife.common.util.Carving;
 import com.eerussianguy.firmalife.common.util.ExtraFluid;
+import com.eerussianguy.firmalife.common.util.FLClimateRanges;
 import com.eerussianguy.firmalife.common.util.FLFruit;
 import com.eerussianguy.firmalife.common.util.FLMetal;
 import com.eerussianguy.firmalife.common.util.FLPlant;
@@ -90,6 +91,7 @@ import net.dries007.tfc.common.blocks.ExtendedProperties;
 import net.dries007.tfc.common.blocks.GroundcoverBlock;
 import net.dries007.tfc.common.blocks.PouredGlassBlock;
 import net.dries007.tfc.common.blocks.TFCBlocks.Id;
+import net.dries007.tfc.common.blocks.crop.DeadCropBlock;
 import net.dries007.tfc.common.blocks.crop.WildCropBlock;
 import net.dries007.tfc.common.blocks.devices.JackOLanternBlock;
 import net.dries007.tfc.common.blocks.plant.PlantBlock;
@@ -179,8 +181,9 @@ public class FLBlocks
     public static final Id<Block> WILD_WHITE_GRAPES = register("plant/wild_white_grapes", () -> new WildCropBlock(ExtendedProperties.of(MapColor.PLANT).noCollission().randomTicks().strength(0.4F).sound(SoundType.CROP).flammable(60, 30).randomTicks()));
     public static final Id<Block> WILD_RED_GRAPES = register("plant/wild_red_grapes", () -> new WildCropBlock(ExtendedProperties.of(MapColor.PLANT).noCollission().randomTicks().strength(0.4F).sound(SoundType.CROP).flammable(60, 30).randomTicks()));
 
-    public static final Map<Herb, Id<Block>> HERBS = Helpers.mapOf(Herb.class, herb -> register("plant/" + herb.name(), () -> PlantBlock.create(FLPlant.HERB, FLPlant.HERB.nonSolidFire()), block -> new HerbPlantItem(block, new Item.Properties(), herb, () -> FLBlocks.HERB_CROPS.get(herb).get())));
+    public static final Map<Herb, Id<Block>> HERBS = Helpers.mapOf(Herb.class, herb -> register("plant/" + herb.name(), () -> PlantBlock.create(FLPlant.HERB, FLPlant.HERB.nonSolidFire()), block -> new HerbPlantItem(block, new Item.Properties(), herb, () -> FLBlocks.HERB_CROPS.get(herb).get(), () -> FLBlocks.DEAD_HERB_CROPS.get(herb).get())));
     public static final Map<Herb, Id<Block>> HERB_CROPS = Helpers.mapOf(Herb.class, herb -> registerNoItem("crop/" + herb.name().toLowerCase(Locale.ROOT), () -> new FLHerbCropBlock(ExtendedProperties.of().mapColor(MapColor.PLANT).noCollission().randomTicks().strength(0.4F).sound(SoundType.CROP).flammable(60, 30).pushReaction(PushReaction.DESTROY).blockEntity(FLBlockEntities.HERB_CROP).serverTicks(FLHerbCropBlockEntity::serverTick), herb, () -> FLBlocks.HERBS.get(herb).asItem())));
+    public static final Map<Herb, Id<Block>> DEAD_HERB_CROPS = Helpers.mapOf(Herb.class, herb -> registerNoItem("dead_crop/" + herb.name().toLowerCase(Locale.ROOT), () -> new DeadCropBlock(ExtendedProperties.of(MapColor.PLANT).noCollission().randomTicks().strength(0.4F).sound(SoundType.CROP).flammable(60, 30).pushReaction(PushReaction.DESTROY), FLClimateRanges.HERBS.get(herb))));
     public static final Map<Herb, Id<Block>> POTTED_HERBS = Helpers.mapOf(Herb.class, herb -> registerNoItem("plant/potted/" + herb.name(), () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, HERBS.get(herb), Properties.of().instabreak().noOcclusion())));
 
     public static final Map<FLFruitBlocks.Tree, Id<Block>> FRUIT_TREE_LEAVES = Helpers.mapOf(FLFruitBlocks.Tree.class, tree -> register("plant/" + tree.name() + "_leaves", tree::createLeaves));
